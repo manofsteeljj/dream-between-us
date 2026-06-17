@@ -24,3 +24,9 @@ func _physics_process(delta):
 	velocity.z = direction.z * SPEED
 
 	move_and_slide()
+
+
+func _on_dreamdoor_body_entered(body: Node3D) -> void:
+	if body.name == "Justin":
+		get_tree().change_scene_to_file("res://chapters/world.tscn")	
+	pass # Replace with function body.

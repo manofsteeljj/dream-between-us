@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://ca8ik5tlgkt4f"]
+
+[ext_resource type="Script" uid="uid://buyvvyukxhsu8" path="res://apartment/code/justin.gd" id="1_n6plh"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j1806"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n6plh"]
+size = Vector3(2.0014648, 0.07788086, 2.0131226)
+
+[sub_resource type="Environment" id="Environment_j1806"]
+background_mode = 1
+background_color = Color(0.44617426, 0.5402664, 0.6856295, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_otb4e"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_up7xx"]
+
+[node name="World" type="Node3D" unique_id=1148922417]
+
+[node name="floor" type="MeshInstance3D" parent="." unique_id=1048626648]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+mesh = SubResource("PlaneMesh_j1806")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="floor" unique_id=245724434]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor/StaticBody3D" unique_id=583831411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009033203, -0.036499023, -0.0016174316)
+shape = SubResource("BoxShape3D_n6plh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1075317339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.03533, -9.918253)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2088300692]
+environment = SubResource("Environment_j1806")
+
+[node name="Justin" type="CharacterBody3D" parent="." unique_id=812285669]
+script = ExtResource("1_n6plh")
+
+[node name="body" type="MeshInstance3D" parent="Justin" unique_id=1985132458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92326474, 0)
+mesh = SubResource("CapsuleMesh_otb4e")
+
+[node name="shape" type="CollisionShape3D" parent="Justin" unique_id=46851905]
+shape = SubResource("CapsuleShape3D_up7xx")
+
+[node name="Camera3D" type="Camera3D" parent="Justin" unique_id=1535063797]
+transform = Transform3D(0.70710677, 0.1830127, -0.68301266, 0, 0.9659258, 0.25881904, 0.70710677, -0.1830127, 0.68301266, -8, 4, 8)
