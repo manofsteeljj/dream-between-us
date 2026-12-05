@@ -16,7 +16,11 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
-		camera_pitch = clampf(camera_pitch - event.relative.y * mouse_sensitivity, deg_to_rad(-55.0), deg_to_rad(35.0))
+		camera_pitch = clampf(
+			camera_pitch - event.relative.y * mouse_sensitivity,
+			deg_to_rad(-55.0),
+			deg_to_rad(35.0)
+		)
 		camera_pivot.rotation.x = camera_pitch
 
 	if event.is_action_pressed("ui_cancel"):
@@ -31,7 +35,20 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = jump_velocity
 
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	# Read both WASD and the arrow-key actions directly.
+	var horizontal := Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+	var vertical := Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+
+	if Input.is_key_pressed(KEY_D):
+		horizontal += 1.0
+	if Input.is_key_pressed(KEY_A):
+		horizontal -= 1.0
+	if Input.is_key_pressed(KEY_S):
+		vertical += 1.0
+	if Input.is_key_pressed(KEY_W):
+		vertical -= 1.0
+
+	var input_dir := Vector2(horizontal, vertical).normalized()
 	var move_direction := (global_transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
 	if move_direction.length_squared() > 0.0:
