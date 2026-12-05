@@ -7,9 +7,13 @@ extends CharacterBody3D
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var camera_pitch: float = -0.18
 
-@onready var camera_pivot: Node3D = $CameraPivot
+@onready var camera_pivot: Node3D = get_node_or_null("CameraPivot")
 
 func _ready() -> void:
+	if (camera_pivot == null):
+		push_error("CameraPivot not found! Check the Justin Scene hierarchy")
+		return
+	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_pivot.rotation.x = camera_pitch
 
