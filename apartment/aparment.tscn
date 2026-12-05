@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bryxgdgi6e5rn"]
 
 [ext_resource type="Script" uid="uid://buyvvyukxhsu8" path="res://apartment/code/justin.gd" id="1_apbky"]
+[ext_resource type="Script" path="res://apartment/apartment_dressing.gd" id="2_dressing"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_mkb1g"]
 
@@ -18,6 +19,7 @@ size = Vector3(2.0014648, 0.07788086, 2.0131226)
 [sub_resource type="BoxShape3D" id="BoxShape3D_apbky"]
 
 [node name="Aparment" type="Node3D" unique_id=1152852813]
+script = ExtResource("2_dressing")
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=694514936]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.34861755, -0.11909342, -0.5223441)
