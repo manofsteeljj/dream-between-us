@@ -10,10 +10,23 @@ var camera_pitch: float = -0.18
 @onready var camera_pivot: Node3D = get_node_or_null("CameraPivot")
 
 func _ready() -> void:
-	if (camera_pivot == null):
-		push_error("CameraPivot not found! Check the Justin Scene hierarchy")
-		return
-	
+	# Some scenes (such as the dream world) may have a Camera3D directly
+	# under Justin instead of using the CameraPivot hierarchy.
+	if camera_pivot == null:
+		camera_pivot = Node3D.new()
+		camera_pivot.name = "CameraPivot"
+		camera_pivot.position = Vector3(0.0, 1.5, 0.0)
+		add_child(camera_pivot)
+
+		var existing_camera := get_node_or_null("Camera3D") as Camera3D
+		if existing_camera != null:
+			existing_camera.reparent(camera_pivot, true)
+		else:
+			var new_camera := Camera3D.new()
+			new_camera.position = Vector3(0.0, 2.0, 7.0)
+			camera_pivot.add_child(new_camera)
+			new_camera.make_current()
+
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_pivot.rotation.x = camera_pitch
 
@@ -25,7 +38,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			deg_to_rad(-55.0),
 			deg_to_rad(35.0)
 		)
-		camera_pivot.rotation.x = camera_pitch
+		if camera_pivot != null:
+			camera_pivot.rotation.x = camera_pitch
 
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
