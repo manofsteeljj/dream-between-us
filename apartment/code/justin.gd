@@ -1,32 +1,48 @@
 extends CharacterBody3D
 
-const SPEED = 5.0
-const JUMP_VELOCITY = 6.0
+@export var move_speed: float = 5.0
+@export var jump_velocity: float = 5.5
+@export var mouse_sensitivity: float = 0.0025
 
-var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+var camera_pitch: float = -0.18
 
-func _physics_process(delta):
+@onready var camera_pivot: Node3D = $CameraPivot
 
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera_pivot.rotation.x = camera_pitch
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		camera_pitch = clampf(camera_pitch - event.relative.y * mouse_sensitivity, deg_to_rad(-55.0), deg_to_rad(35.0))
+		camera_pivot.rotation.x = camera_pitch
+
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif event is InputEventMouseButton and event.pressed:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
 
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = jump_velocity
 
-	var input_dir = Vector2.ZERO
+	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var move_direction := (global_transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 
-	input_dir.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
-	input_dir.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
-
-	var direction = Vector3(input_dir.x, 0, input_dir.y)
-
-	velocity.x = direction.x * SPEED
-	velocity.z = direction.z * SPEED
+	if move_direction.length_squared() > 0.0:
+		velocity.x = move_direction.x * move_speed
+		velocity.z = move_direction.z * move_speed
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, move_speed * 8.0 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
 
 	move_and_slide()
 
-
 func _on_dreamdoor_body_entered(body: Node3D) -> void:
-	if body.name == "Justin":
-		get_tree().change_scene_to_file("res://chapters/world.tscn")	
-	pass # Replace with function body.
+	if body == self:
+		get_tree().change_scene_to_file("res://chapters/world.tscn")
