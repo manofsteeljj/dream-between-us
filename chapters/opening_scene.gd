@@ -94,6 +94,8 @@ func _start_dialogue() -> void:
 		if manager.has_method("show_dialogue_balloon"):
 			dialogue_started = true
 			visible = false
+			if manager.has_signal("dialogue_ended"):
+				manager.connect("dialogue_ended", _on_dialogue_ended, CONNECT_ONE_SHOT)
 			manager.call("show_dialogue_balloon", resource, "start")
 			return
 	_show_next_line()
@@ -108,9 +110,15 @@ func _show_next_line() -> void:
 	line_index += 1
 	continue_button.text = "WAKE UP  →" if line_index == fallback_lines.size() else "CONTINUE  →"
 
+func _on_dialogue_ended(_resource: Resource = null) -> void:
+	_finish_opening()
+
 func _finish_opening() -> void:
-	# The story opening ends with Justin falling asleep; hand off to the
-	# existing apartment gameplay scene as the next playable section.
+	# The story opening ends with Justin falling asleep; record that the
+	# opening has been completed, then hand off to the apartment scene.
+	var save_file := FileAccess.open("user://savegame.save", FileAccess.WRITE)
+	if save_file:
+		save_file.store_line("opening_complete=true")
 	get_tree().change_scene_to_file(APARTMENT_SCENE)
 
 func _unhandled_input(event: InputEvent) -> void:
