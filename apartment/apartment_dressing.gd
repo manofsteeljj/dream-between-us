@@ -1,0 +1,186 @@
+extends Node3D
+## Adds the first stylized-realistic apartment dressing pass.
+## All props are built from native Godot meshes so the project needs no external asset packs.
+
+const WOOD_DARK := Color(0.20, 0.12, 0.10)
+const WOOD_MID := Color(0.36, 0.22, 0.16)
+const WOOD_LIGHT := Color(0.52, 0.35, 0.25)
+const FABRIC := Color(0.47, 0.48, 0.52)
+const CREAM := Color(0.82, 0.76, 0.66)
+const WALL := Color(0.56, 0.51, 0.48)
+
+func _ready() -> void:
+	_apply_room_materials()
+	_add_environment()
+	_build_bed_corner()
+	_build_study_corner()
+	_build_storage_and_decor()
+	_add_warm_lighting()
+
+func _material(color: Color, roughness: float = 0.82, metallic: float = 0.0) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = roughness
+	mat.metallic = metallic
+	return mat
+
+func _box(parent: Node3D, node_name: String, at: Vector3, dimensions: Vector3, color: Color, roughness: float = 0.82) -> MeshInstance3D:
+	var item := MeshInstance3D.new()
+	item.name = node_name
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	item.mesh = mesh
+	item.material_override = _material(color, roughness)
+	item.position = at
+	parent.add_child(item)
+	return item
+
+func _cylinder(parent: Node3D, node_name: String, at: Vector3, radius: float, height: float, color: Color) -> MeshInstance3D:
+	var item := MeshInstance3D.new()
+	item.name = node_name
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = height
+	item.mesh = mesh
+	item.material_override = _material(color)
+	item.position = at
+	parent.add_child(item)
+	return item
+
+func _apply_room_materials() -> void:
+	var floor := get_node_or_null("Floor") as MeshInstance3D
+	if floor:
+		floor.material_override = _material(Color(0.29, 0.22, 0.19), 0.92)
+	for wall_name in ["Wall1", "Wall2", "Wall3", "Wall4", "Wall5", "Wall6", "Wall7", "Wall8"]:
+		var wall := get_node_or_null(wall_name) as MeshInstance3D
+		if wall:
+			wall.material_override = _material(WALL, 0.95)
+
+func _add_environment() -> void:
+	var world := WorldEnvironment.new()
+	world.name = "ApartmentEnvironment"
+	var environment := Environment.new()
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color(0.055, 0.065, 0.10)
+	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.ambient_light_color = Color(0.48, 0.43, 0.42)
+	environment.ambient_light_energy = 0.62
+	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	world.environment = environment
+	add_child(world)
+
+func _build_bed_corner() -> void:
+	var bed := Node3D.new()
+	bed.name = "BedAndBedding"
+	bed.position = Vector3(-5.5, 0.0, -5.5)
+	add_child(bed)
+	_box(bed, "BedFrame", Vector3(0, 0.34, 0), Vector3(3.0, 0.48, 4.0), WOOD_DARK)
+	_box(bed, "Mattress", Vector3(0, 0.68, 0), Vector3(2.92, 0.28, 3.88), CREAM)
+	_box(bed, "Headboard", Vector3(0, 1.05, -1.92), Vector3(3.05, 1.35, 0.18), WOOD_MID)
+	_box(bed, "FoldedBlanket", Vector3(0, 0.86, 1.0), Vector3(2.94, 0.12, 1.55), Color(0.28, 0.36, 0.43))
+	_box(bed, "PillowLeft", Vector3(-0.78, 0.91, -1.25), Vector3(1.05, 0.20, 0.72), Color(0.91, 0.87, 0.79))
+	_box(bed, "PillowRight", Vector3(0.78, 0.91, -1.25), Vector3(1.05, 0.20, 0.72), Color(0.91, 0.87, 0.79))
+	for x in [-1.25, 1.25]:
+		for z in [-1.65, 1.65]:
+			_box(bed, "BedLeg", Vector3(x, 0.12, z), Vector3(0.18, 0.30, 0.18), WOOD_DARK)
+
+	var rug := _box(self, "SoftBedroomRug", Vector3(-5.5, 0.015, -2.4), Vector3(4.5, 0.035, 3.0), Color(0.36, 0.32, 0.34))
+	rug.material_override = _material(Color(0.36, 0.32, 0.34), 1.0)
+
+	var nightstand := Node3D.new()
+	nightstand.name = "Nightstand"
+	nightstand.position = Vector3(-7.55, 0.0, -5.5)
+	add_child(nightstand)
+	_box(nightstand, "Cabinet", Vector3(0, 0.55, 0), Vector3(1.0, 1.1, 0.9), WOOD_MID)
+	_box(nightstand, "DrawerFront", Vector3(0, 0.72, 0.47), Vector3(0.82, 0.28, 0.035), WOOD_LIGHT)
+	_box(nightstand, "DrawerHandle", Vector3(0, 0.72, 0.51), Vector3(0.18, 0.045, 0.045), Color(0.67, 0.54, 0.34), 0.35)
+	_cylinder(nightstand, "LampBase", Vector3(0, 1.18, 0), 0.18, 0.08, WOOD_DARK)
+	_cylinder(nightstand, "LampStem", Vector3(0, 1.43, 0), 0.035, 0.48, Color(0.22, 0.20, 0.19))
+	_box(nightstand, "LampShade", Vector3(0, 1.72, 0), Vector3(0.42, 0.32, 0.42), Color(0.88, 0.70, 0.48))
+
+func _build_study_corner() -> void:
+	var desk := Node3D.new()
+	desk.name = "StudyDesk"
+	desk.position = Vector3(4.4, 0.0, -6.0)
+	add_child(desk)
+	_box(desk, "Desktop", Vector3(0, 1.15, 0), Vector3(3.6, 0.16, 1.45), WOOD_LIGHT)
+	for x in [-1.55, 1.55]:
+		for z in [-0.55, 0.55]:
+			_box(desk, "DeskLeg", Vector3(x, 0.55, z), Vector3(0.13, 1.1, 0.13), WOOD_DARK)
+	_box(desk, "MonitorBody", Vector3(0, 1.95, -0.42), Vector3(1.45, 0.88, 0.10), Color(0.055, 0.065, 0.08), 0.35)
+	_box(desk, "MonitorScreen", Vector3(0, 1.96, -0.355), Vector3(1.30, 0.72, 0.018), Color(0.12, 0.17, 0.23), 0.25)
+	_box(desk, "MonitorStand", Vector3(0, 1.55, -0.42), Vector3(0.12, 0.45, 0.12), Color(0.12, 0.13, 0.15), 0.35)
+	_box(desk, "Keyboard", Vector3(0, 1.26, 0.34), Vector3(1.0, 0.045, 0.34), Color(0.12, 0.13, 0.15), 0.5)
+	_box(desk, "Notebook", Vector3(-1.12, 1.26, 0.22), Vector3(0.55, 0.045, 0.72), Color(0.68, 0.48, 0.34))
+	_box(desk, "NotebookPages", Vector3(-1.12, 1.287, 0.22), Vector3(0.51, 0.012, 0.68), CREAM)
+	_box(desk, "DeskDrawer", Vector3(0.9, 0.88, 0.0), Vector3(0.95, 0.32, 1.15), WOOD_MID)
+
+	var chair := Node3D.new()
+	chair.name = "DeskChair"
+	chair.position = Vector3(4.4, 0.0, -3.8)
+	add_child(chair)
+	_box(chair, "Seat", Vector3(0, 0.72, 0), Vector3(1.05, 0.18, 1.0), Color(0.19, 0.21, 0.25))
+	_box(chair, "Backrest", Vector3(0, 1.35, -0.42), Vector3(1.05, 1.15, 0.18), Color(0.19, 0.21, 0.25))
+	_cylinder(chair, "ChairStem", Vector3(0, 0.34, 0), 0.09, 0.58, Color(0.16, 0.17, 0.18))
+	for angle in [0.0, 1.256, 2.512, 3.768, 5.024]:
+		var leg := _box(chair, "ChairBaseLeg", Vector3(cos(angle) * 0.38, 0.08, sin(angle) * 0.38), Vector3(0.62, 0.08, 0.10), Color(0.16, 0.17, 0.18))
+		leg.rotation.y = -angle
+
+func _build_storage_and_decor() -> void:
+	var wardrobe := Node3D.new()
+	wardrobe.name = "Wardrobe"
+	wardrobe.position = Vector3(8.0, 0.0, -5.8)
+	add_child(wardrobe)
+	_box(wardrobe, "WardrobeBody", Vector3(0, 1.45, 0), Vector3(2.0, 2.9, 1.0), WOOD_DARK)
+	_box(wardrobe, "LeftDoor", Vector3(-0.49, 1.45, 0.53), Vector3(0.94, 2.72, 0.06), WOOD_MID)
+	_box(wardrobe, "RightDoor", Vector3(0.49, 1.45, 0.53), Vector3(0.94, 2.72, 0.06), WOOD_MID)
+	_box(wardrobe, "LeftHandle", Vector3(-0.08, 1.45, 0.59), Vector3(0.045, 0.32, 0.045), Color(0.72, 0.59, 0.38), 0.35)
+	_box(wardrobe, "RightHandle", Vector3(0.08, 1.45, 0.59), Vector3(0.045, 0.32, 0.045), Color(0.72, 0.59, 0.38), 0.35)
+
+	var shelf := Node3D.new()
+	shelf.name = "MemoryBookshelf"
+	shelf.position = Vector3(-9.0, 0.0, -1.0)
+	add_child(shelf)
+	_box(shelf, "ShelfBack", Vector3(0, 1.3, 0), Vector3(1.8, 2.6, 0.12), WOOD_DARK)
+	_box(shelf, "ShelfLeft", Vector3(-0.84, 1.3, 0.28), Vector3(0.12, 2.6, 0.65), WOOD_MID)
+	_box(shelf, "ShelfRight", Vector3(0.84, 1.3, 0.28), Vector3(0.12, 2.6, 0.65), WOOD_MID)
+	for y in [0.35, 1.15, 1.95, 2.65]:
+		_box(shelf, "ShelfBoard", Vector3(0, y, 0.28), Vector3(1.8, 0.10, 0.65), WOOD_LIGHT)
+	for i in range(7):
+		var book_color := [Color(0.42, 0.25, 0.22), Color(0.25, 0.34, 0.39), Color(0.62, 0.48, 0.31)][i % 3]
+		var book := _box(shelf, "Book_%02d" % i, Vector3(-0.62 + float(i) * 0.19, 0.78, 0.25), Vector3(0.14, 0.65 + float(i % 3) * 0.08, 0.38), book_color)
+		book.rotation.z = deg_to_rad(-4.0 if i % 2 == 0 else 3.0)
+
+	# A framed keepsake photo on the wall-facing side of the desk.
+	_box(self, "MemoryPhotoFrame", Vector3(4.4, 2.55, -7.0), Vector3(1.25, 0.9, 0.10), WOOD_DARK)
+	_box(self, "MemoryPhotoMat", Vector3(4.4, 2.55, -6.94), Vector3(1.08, 0.73, 0.025), CREAM)
+	_box(self, "MemoryPhotoImage", Vector3(4.4, 2.55, -6.92), Vector3(0.92, 0.57, 0.02), Color(0.31, 0.39, 0.43))
+
+	# Small plant to soften the desk corner.
+	_cylinder(self, "PlantPot", Vector3(6.0, 1.34, -6.0), 0.22, 0.34, Color(0.48, 0.28, 0.22))
+	for i in range(5):
+		var leaf := _box(self, "PlantLeaf_%d" % i, Vector3(6.0 + cos(float(i) * 1.256) * 0.16, 1.72, -6.0 + sin(float(i) * 1.256) * 0.16), Vector3(0.12, 0.55, 0.10), Color(0.20, 0.34, 0.25))
+		leaf.rotation.z = deg_to_rad(-25.0 + float(i) * 12.0)
+
+func _add_warm_lighting() -> void:
+	var key_light := get_node_or_null("DirectionalLight3D") as DirectionalLight3D
+	if key_light:
+		key_light.light_energy = 0.72
+		key_light.light_color = Color(0.78, 0.79, 0.86)
+
+	var bedside := OmniLight3D.new()
+	bedside.name = "BedsideWarmLight"
+	bedside.position = Vector3(-7.55, 2.0, -5.5)
+	bedside.light_color = Color(1.0, 0.66, 0.39)
+	bedside.light_energy = 1.35
+	bedside.omni_range = 7.0
+	add_child(bedside)
+
+	var desk_light := OmniLight3D.new()
+	desk_light.name = "DeskWarmLight"
+	desk_light.position = Vector3(4.4, 2.35, -5.8)
+	desk_light.light_color = Color(1.0, 0.78, 0.57)
+	desk_light.light_energy = 0.85
+	desk_light.omni_range = 5.0
+	add_child(desk_light)
