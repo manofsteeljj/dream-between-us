@@ -148,7 +148,7 @@ func _build_storage_and_decor() -> void:
 	for y in [0.35, 1.15, 1.95, 2.65]:
 		_box(shelf, "ShelfBoard", Vector3(0, y, 0.28), Vector3(1.8, 0.10, 0.65), WOOD_LIGHT)
 	for i in range(7):
-		var book_color := [Color(0.42, 0.25, 0.22), Color(0.25, 0.34, 0.39), Color(0.62, 0.48, 0.31)][i % 3]
+		var book_color: Color = [Color(0.42, 0.25, 0.22), Color(0.25, 0.34, 0.39), Color(0.62, 0.48, 0.31)][i % 3]
 		var book := _box(shelf, "Book_%02d" % i, Vector3(-0.62 + float(i) * 0.19, 0.78, 0.25), Vector3(0.14, 0.65 + float(i % 3) * 0.08, 0.38), book_color)
 		book.rotation.z = deg_to_rad(-4.0 if i % 2 == 0 else 3.0)
 
