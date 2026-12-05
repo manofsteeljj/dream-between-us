@@ -43,5 +43,8 @@ mesh = SubResource("CapsuleMesh_otb4e")
 [node name="shape" type="CollisionShape3D" parent="Justin" unique_id=46851905]
 shape = SubResource("CapsuleShape3D_up7xx")
 
-[node name="Camera3D" type="Camera3D" parent="Justin" unique_id=1535063797]
-transform = Transform3D(0.70710677, 0.1830127, -0.68301266, 0, 0.9659258, 0.25881904, 0.70710677, -0.1830127, 0.68301266, -8, 4, 8)
+[node name="CameraPivot" type="Node3D" parent="Justin"]
+position = Vector3(0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Justin/CameraPivot" unique_id=1535063797]
+transform = Transform3D(0.70710677, 0.1830127, -0.68301266, 0, 0.9659258, 0.25881904, 0.70710677, -0.1830127, 0.68301266, -8, 2.5, 8)
