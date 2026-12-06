@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3]
+[gd_scene load_steps=109 format=3]
 
 [sub_resource type="BoxMesh" id="BedFrameMesh"]
 size = Vector3(3,.48,4)
