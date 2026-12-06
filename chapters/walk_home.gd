@@ -9,6 +9,8 @@ func _ready() -> void:
 	entrance.body_entered.connect(_on_enter)
 	_build_hud()
 	_build_opening_phone()
+	_build_playable_block_limits()
+	_add_city_block_variation()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_enter(body: Node3D) -> void:
@@ -137,3 +139,100 @@ func _build_opening_phone() -> void:
 	lower_phone.tween_property(rig, "rotation", Vector3(deg_to_rad(18.0), 0.0, deg_to_rad(12.0)), 2.4)
 	await lower_phone.finished
 	rig.visible = false
+
+
+# Keep the playable area focused on the walk home while leaving the larger
+# city block visible beyond it. The player can reach the apartment entrance,
+# but cannot wander off into the empty outer terrain.
+func _build_playable_block_limits() -> void:
+	var limits := [
+		{ "name": "Limit_West", "position": Vector3(-17.0, 5.0, -15.0), "size": Vector3(1.0, 10.0, 88.0) },
+		{ "name": "Limit_East", "position": Vector3(43.0, 5.0, -15.0), "size": Vector3(1.0, 10.0, 88.0) },
+		{ "name": "Limit_North", "position": Vector3(13.0, 5.0, -59.0), "size": Vector3(60.0, 10.0, 1.0) },
+		{ "name": "Limit_South", "position": Vector3(13.0, 5.0, 29.0), "size": Vector3(60.0, 10.0, 1.0) }
+	]
+	for data in limits:
+		var wall := StaticBody3D.new()
+		wall.name = data.name
+		wall.position = data.position
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = data.size
+		shape.shape = box
+		wall.add_child(shape)
+		add_child(wall)
+
+
+# Give the repeated blockout buildings subtle differences so the street reads
+# as a neighborhood rather than a row of cloned boxes.
+func _add_city_block_variation() -> void:
+	var variations := [
+		{ "node": "DistantBuilding1", "scale": Vector3(1.0, 1.0, 1.0), "color": Color(0.22, 0.17, 0.16) },
+		{ "node": "DistantBuilding2", "scale": Vector3(1.0, 1.08, 1.0), "color": Color(0.10, 0.19, 0.25) },
+		{ "node": "DistantBuilding3", "scale": Vector3(1.08, 0.94, 1.0), "color": Color(0.25, 0.20, 0.16) },
+		{ "node": "DistantBuilding4", "scale": Vector3(0.96, 1.12, 1.0), "color": Color(0.12, 0.23, 0.20) },
+		{ "node": "DistantBuilding5", "scale": Vector3(1.12, 1.0, 0.94), "color": Color(0.24, 0.14, 0.15) },
+		{ "node": "DistantBuilding6", "scale": Vector3(0.92, 1.16, 1.08), "color": Color(0.17, 0.19, 0.27) }
+	]
+	for item in variations:
+		var building := get_node_or_null(item.node) as StaticBody3D
+		if building == null:
+			continue
+		var visual := building.get_node_or_null("Visual") as MeshInstance3D
+		if visual:
+			visual.scale = item.scale
+			var material := visual.material_override as StandardMaterial3D
+			if material:
+				var unique_material := material.duplicate() as StandardMaterial3D
+				unique_material.albedo_color = item.color
+				visual.material_override = unique_material
+
+	# A pair of additional warm street lamps extends the visual rhythm without
+	# placing a lamp on every corner or crowding the sidewalk.
+	_add_street_lamp("StreetLamp_ExtendedA", Vector3(-10.4, 0.0, -28.0), 2.0)
+	_add_street_lamp("StreetLamp_ExtendedB", Vector3(10.4, 0.0, -53.0), 1.7)
+
+
+func _add_street_lamp(lamp_name: String, at: Vector3, energy: float) -> void:
+	var lamp := Node3D.new()
+	lamp.name = lamp_name
+	lamp.position = at
+	add_child(lamp)
+	var dark_metal := StandardMaterial3D.new()
+	dark_metal.albedo_color = Color(0.075, 0.085, 0.105)
+	dark_metal.roughness = 0.88
+	var pole := MeshInstance3D.new()
+	var pole_mesh := CylinderMesh.new()
+	pole_mesh.top_radius = 0.055
+	pole_mesh.bottom_radius = 0.085
+	pole_mesh.height = 5.6
+	pole.mesh = pole_mesh
+	pole.material_override = dark_metal
+	pole.position.y = 2.8
+	lamp.add_child(pole)
+	var arm := MeshInstance3D.new()
+	var arm_mesh := BoxMesh.new()
+	arm_mesh.size = Vector3(0.9, 0.09, 0.09)
+	arm.mesh = arm_mesh
+	arm.material_override = dark_metal
+	arm.position = Vector3(0.38, 5.45, 0.0)
+	lamp.add_child(arm)
+	var fixture := MeshInstance3D.new()
+	var fixture_mesh := BoxMesh.new()
+	fixture_mesh.size = Vector3(0.38, 0.12, 0.28)
+	fixture.mesh = fixture_mesh
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(1.0, 0.72, 0.46)
+	glow.emission_enabled = true
+	glow.emission = Color(1.0, 0.52, 0.24)
+	glow.emission_energy_multiplier = 1.1
+	fixture.material_override = glow
+	fixture.position = Vector3(0.72, 5.35, 0.0)
+	lamp.add_child(fixture)
+	var light := OmniLight3D.new()
+	light.position = Vector3(0.72, 5.1, 0.0)
+	light.light_color = Color(0.72, 0.80, 1.0)
+	light.light_energy = energy
+	light.omni_range = 13.0
+	light.shadow_enabled = true
+	lamp.add_child(light)
