@@ -2050,7 +2050,7 @@ mesh = SubResource("BranchSignMesh")
 material_override = SubResource("BranchSignWarm")
 
 [node name="BranchResidence" type="StaticBody3D" parent="."]
-position = Vector3(34,4,-48)
+position = Vector3(29,4,-12)
 scale = Vector3(1.0,1.15,1.0)
 [node name="Visual" type="MeshInstance3D" parent="BranchResidence"]
 mesh = SubResource("BranchBuildingMesh")
@@ -2058,19 +2058,19 @@ material_override = SubResource("BldMat2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BranchResidence"]
 shape = SubResource("BranchBuildingShape")
 [node name="Facade" type="MeshInstance3D" parent="."]
-position = Vector3(34,4,-44.94)
+position = Vector3(29,4,-15.06)
 mesh = SubResource("BranchFacadeMesh")
 material_override = SubResource("FacadeMat2")
 [node name="WindowLeft" type="MeshInstance3D" parent="."]
-position = Vector3(31.7,4.2,-44.84)
+position = Vector3(26.7,4.2,-15.16)
 mesh = SubResource("BranchWindowGlowMesh")
 material_override = SubResource("BranchWindowGlowMat")
 [node name="WindowRight" type="MeshInstance3D" parent="."]
-position = Vector3(36.3,4.2,-44.84)
+position = Vector3(31.3,4.2,-15.16)
 mesh = SubResource("BranchWindowGlowMesh")
 material_override = SubResource("BranchWindowGlowMat")
 [node name="Door" type="MeshInstance3D" parent="."]
-position = Vector3(34,1.65,-44.82)
+position = Vector3(29,1.65,-15.18)
 mesh = SubResource("BranchDoorMesh")
 material_override = SubResource("BranchDoorMat")
 
