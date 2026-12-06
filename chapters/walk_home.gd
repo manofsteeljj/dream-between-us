@@ -116,6 +116,22 @@ func _build_hud() -> void:
 	label.add_theme_font_size_override("font_size",13)
 	label.add_theme_color_override("font_color",Color(0.82,0.78,0.74))
 	layer.add_child(label)
+	var narration := Label.new()
+	narration.text = "After a long, exhausting day of work, Justin makes his way home."
+	narration.anchor_left = 0.12
+	narration.anchor_right = 0.88
+	narration.anchor_top = 0.43
+	narration.anchor_bottom = 0.57
+	narration.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	narration.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	narration.add_theme_font_size_override("font_size", 22)
+	narration.add_theme_color_override("font_color", Color(0.88, 0.86, 0.84))
+	layer.add_child(narration)
+	var narration_tween := create_tween()
+	narration.modulate.a = 0.0
+	narration_tween.tween_property(narration, "modulate:a", 1.0, 1.0)
+	narration_tween.tween_interval(3.0)
+	narration_tween.tween_property(narration, "modulate:a", 0.0, 1.2)
 	var hint := Label.new()
 	hint.text = "WASD TO WALK  •  MOUSE TO LOOK  •  REACH YOUR APARTMENT"
 	hint.anchor_top = 1.0
