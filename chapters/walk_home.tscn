@@ -1,4 +1,4 @@
-[gd_scene load_steps=82 format=3]
+[gd_scene load_steps=84 format=3]
 
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -215,6 +215,10 @@ albedo_color = Color(0.018,0.022,0.032,1)
 size = Vector3(34,0.3,12)
 [sub_resource type="BoxShape3D" id="RightTurnRoadShape"]
 size = Vector3(34,0.3,12)
+[sub_resource type="BoxMesh" id="ApartmentWalkMesh"]
+size = Vector3(4.5,0.3,5.5)
+[sub_resource type="BoxShape3D" id="ApartmentWalkShape"]
+size = Vector3(4.5,0.3,5.5)
 [sub_resource type="BoxMesh" id="BranchSidewalkMesh"]
 size = Vector3(34,0.3,3.4)
 [sub_resource type="BoxShape3D" id="BranchSidewalkShape"]
