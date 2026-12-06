@@ -51,9 +51,9 @@ func _build_justin_visual() -> void:
 		_add_capsule(model, "Leg", Vector3(side * 0.16, 0.39, 0), 0.14, 0.72, pants)
 		_add_box(model, "Shoe", Vector3(side * 0.16, 0.08, -0.07), Vector3(0.25, 0.14, 0.38), _make_material(Color(0.07, 0.07, 0.08)))
 	# The head is hidden from the first-person camera, but remains part of the character asset.
-	model.get_node("Head").visible = false
-	model.get_node("Hair").visible = false
-	model.get_node("Neck").visible = false
+	(model.get_node("Head") as MeshInstance3D).visible = false
+	(model.get_node("Hair") as MeshInstance3D).visible = false
+	(model.get_node("Neck") as MeshInstance3D).visible = false
 
 func _make_material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
@@ -125,5 +125,3 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
 	move_and_slide()
 
-func _make_material_unused() -> void:
-	pass
