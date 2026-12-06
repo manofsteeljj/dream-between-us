@@ -15,6 +15,9 @@ func _ready() -> void:
 		camera_pivot.name = "CameraPivot"
 		add_child(camera_pivot)
 	camera_pivot.position = Vector3(0.0, 1.62, 0.0)
+	var old_capsule := get_node_or_null("body") as MeshInstance3D
+	if old_capsule:
+		old_capsule.visible = false
 	var camera := camera_pivot.get_node_or_null("Camera3D") as Camera3D
 	if camera == null:
 		camera = Camera3D.new()
