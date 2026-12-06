@@ -1,4 +1,4 @@
-[gd_scene load_steps=82 format=3]
+[gd_scene load_steps=84 format=3]
 
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -244,11 +244,23 @@ scale_min = 0.7
 scale_max = 1.25
 [sub_resource type="QuadMesh" id="RainQuad"]
 size = Vector2(0.035,0.85)
+material = SubResource("RainMaterial")
 [sub_resource type="StandardMaterial3D" id="RainMaterial"]
-albedo_color = Color(0.62,0.74,0.88,0.72)
+albedo_color = Color(0.62,0.74,0.88,0.82)
 transparency = 1
 shading_mode = 0
+billboard_mode = 1
+emission_enabled = true
+emission = Color(0.20,0.28,0.38,1)
+emission_energy_multiplier = 0.45
 
+
+
+[sub_resource type="BoxMesh" id="StreetGroundVisualMesh"]
+size = Vector3(100,0.25,180)
+[sub_resource type="StandardMaterial3D" id="StreetGroundVisualMat"]
+albedo_color = Color(0.055,0.065,0.075,1)
+roughness = 0.98
 
 [node name="WalkHome" type="Node3D"]
 script = ExtResource("1")
@@ -264,6 +276,12 @@ process_material = SubResource("RainProcess")
 draw_pass_1 = SubResource("RainQuad")
 
 
+
+
+[node name="StreetGroundVisual" type="MeshInstance3D" parent="."]
+position = Vector3(0,-0.31,0)
+mesh = SubResource("StreetGroundVisualMesh")
+material_override = SubResource("StreetGroundVisualMat")
 
 [node name="StreetGround" type="StaticBody3D" parent="."]
 position = Vector3(0,-0.15,0)
