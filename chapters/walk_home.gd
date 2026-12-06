@@ -4,9 +4,11 @@ const APARTMENT_SCENE := "res://apartment/aparment.tscn"
 
 @onready var entrance: Area3D = $ApartmentEntranceTrigger
 
+
 func _ready() -> void:
 	entrance.body_entered.connect(_on_enter)
 	_build_hud()
+	_build_opening_phone()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_enter(body: Node3D) -> void:
@@ -54,3 +56,142 @@ func _build_hud() -> void:
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.add_theme_color_override("font_color", Color(0.72, 0.73, 0.78))
 	layer.add_child(hint)
+
+func _build_opening_phone() -> void:
+	# A phone-shaped HUD sits in the lower-right foreground as if Justin is
+	# holding it up while walking. The message bubbles arrive one after another.
+	var layer := CanvasLayer.new()
+	layer.name = "OpeningPhoneLayer"
+	layer.layer = 8
+	add_child(layer)
+
+	var phone := Panel.new()
+	phone.name = "HeldPhone"
+	phone.anchor_left = 1.0
+	phone.anchor_right = 1.0
+	phone.anchor_top = 1.0
+	phone.anchor_bottom = 1.0
+	phone.offset_left = -342.0
+	phone.offset_top = 520.0
+	phone.offset_right = -34.0
+	phone.offset_bottom = 982.0
+	phone.pivot_offset = Vector2(154.0, 231.0)
+	phone.rotation = deg_to_rad(7.0)
+	var phone_style := StyleBoxFlat.new()
+	phone_style.bg_color = Color(0.025, 0.035, 0.055, 1.0)
+	phone_style.border_color = Color(0.30, 0.34, 0.40, 1.0)
+	phone_style.set_border_width_all(3)
+	phone_style.set_corner_radius_all(30)
+	phone.add_theme_stylebox_override("panel", phone_style)
+	layer.add_child(phone)
+
+	var screen := Panel.new()
+	screen.position = Vector2(10, 10)
+	screen.size = Vector2(288, 442)
+	var screen_style := StyleBoxFlat.new()
+	screen_style.bg_color = Color(0.89, 0.91, 0.91, 1.0)
+	screen_style.set_corner_radius_all(23)
+	screen.add_theme_stylebox_override("panel", screen_style)
+	phone.add_child(screen)
+
+	var header := Panel.new()
+	header.position = Vector2(0, 0)
+	header.size = Vector2(288, 82)
+	var header_style := StyleBoxFlat.new()
+	header_style.bg_color = Color(0.10, 0.17, 0.23, 1.0)
+	header_style.set_corner_radius_all(22)
+	header.add_theme_stylebox_override("panel", header_style)
+	screen.add_child(header)
+
+	var contact := Label.new()
+	contact.text = "‹     Iris"
+	contact.position = Vector2(22, 28)
+	contact.size = Vector2(230, 30)
+	contact.add_theme_font_size_override("font_size", 21)
+	contact.add_theme_color_override("font_color", Color(0.96, 0.96, 0.94))
+	header.add_child(contact)
+
+	var date_label := Label.new()
+	date_label.text = "TODAY"
+	date_label.position = Vector2(0, 94)
+	date_label.size = Vector2(288, 20)
+	date_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	date_label.add_theme_font_size_override("font_size", 10)
+	date_label.add_theme_color_override("font_color", Color(0.38, 0.43, 0.46))
+	screen.add_child(date_label)
+
+	var first_message := _phone_message(screen, "MessageOne", "Hey, Iris. Are you home?", Vector2(54, 132), Vector2(218, 66))
+	var first_status := _phone_status(screen, "DeliveredOne", "Delivered", Vector2(190, 201))
+	var second_message := _phone_message(screen, "MessageTwo", "Can we talk when I get there?", Vector2(30, 238), Vector2(242, 76))
+	var second_status := _phone_status(screen, "DeliveredTwo", "Delivered", Vector2(190, 316))
+
+	var no_reply := Label.new()
+	no_reply.text = "No reply"
+	no_reply.position = Vector2(0, 378)
+	no_reply.size = Vector2(288, 22)
+	no_reply.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	no_reply.add_theme_font_size_override("font_size", 11)
+	no_reply.add_theme_color_override("font_color", Color(0.43, 0.48, 0.50))
+	screen.add_child(no_reply)
+
+	first_message.modulate.a = 0.0
+	first_status.modulate.a = 0.0
+	second_message.modulate.a = 0.0
+	second_status.modulate.a = 0.0
+	no_reply.modulate.a = 0.0
+
+	var reveal := create_tween()
+	reveal.set_parallel(true)
+	reveal.tween_property(phone, "offset_top", -482.0, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	reveal.tween_property(phone, "offset_bottom", -20.0, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	reveal.tween_property(phone, "rotation", deg_to_rad(-2.0), 0.75)
+	reveal.chain().tween_interval(0.55)
+	reveal.tween_property(first_message, "modulate:a", 1.0, 0.35)
+	reveal.chain().tween_interval(0.5)
+	reveal.tween_property(first_status, "modulate:a", 1.0, 0.25)
+	reveal.chain().tween_interval(0.75)
+	reveal.tween_property(second_message, "modulate:a", 1.0, 0.35)
+	reveal.chain().tween_interval(0.5)
+	reveal.tween_property(second_status, "modulate:a", 1.0, 0.25)
+	reveal.parallel().tween_property(no_reply, "modulate:a", 1.0, 0.35).set_delay(0.35)
+	reveal.chain().tween_interval(3.5)
+	reveal.set_parallel(true)
+	reveal.tween_property(phone, "offset_top", 520.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	reveal.tween_property(phone, "offset_bottom", 982.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	reveal.tween_property(phone, "rotation", deg_to_rad(7.0), 0.65)
+	reveal.chain().tween_callback(layer.queue_free)
+
+
+func _phone_message(parent: Control, node_name: String, message: String, at: Vector2, dimensions: Vector2) -> Panel:
+	var bubble := Panel.new()
+	bubble.name = node_name
+	bubble.position = at
+	bubble.size = dimensions
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.18, 0.43, 0.34, 1.0)
+	style.set_corner_radius_all(13)
+	bubble.add_theme_stylebox_override("panel", style)
+	parent.add_child(bubble)
+	var text := Label.new()
+	text.text = message
+	text.position = Vector2(12, 8)
+	text.size = dimensions - Vector2(24, 16)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	text.add_theme_font_size_override("font_size", 14)
+	text.add_theme_color_override("font_color", Color(0.97, 0.98, 0.95))
+	bubble.add_child(text)
+	return bubble
+
+
+func _phone_status(parent: Control, node_name: String, message: String, at: Vector2) -> Label:
+	var status := Label.new()
+	status.name = node_name
+	status.text = message
+	status.position = at
+	status.size = Vector2(80, 18)
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	status.add_theme_font_size_override("font_size", 10)
+	status.add_theme_color_override("font_color", Color(0.36, 0.43, 0.43))
+	parent.add_child(status)
+	return status
+
