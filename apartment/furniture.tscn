@@ -1,4 +1,4 @@
-[gd_scene load_steps=109 format=3]
+[gd_scene load_steps=123 format=3]
 
 [sub_resource type="BoxMesh" id="BedFrameMesh"]
 size = Vector3(3,.48,4)
@@ -331,6 +331,44 @@ size = Vector3(.12,.55,.1)
 [sub_resource type="StandardMaterial3D" id="PlantLeaf4Mat"]
 albedo_color = Color(.2,.34,.25,1)
 roughness = 0.88
+
+
+[sub_resource type="BoxMesh" id="SofaBaseMesh"]
+size = Vector3(3.4, 0.48, 1.15)
+[sub_resource type="StandardMaterial3D" id="SofaBaseMat"]
+albedo_color = Color(0.19, 0.22, 0.28, 1)
+roughness = 0.95
+[sub_resource type="BoxMesh" id="SofaBackMesh"]
+size = Vector3(3.4, 1.15, 0.34)
+[sub_resource type="StandardMaterial3D" id="SofaBackMat"]
+albedo_color = Color(0.22, 0.25, 0.31, 1)
+roughness = 0.95
+[sub_resource type="BoxMesh" id="SofaArmMesh"]
+size = Vector3(0.34, 0.72, 1.15)
+[sub_resource type="StandardMaterial3D" id="SofaArmMat"]
+albedo_color = Color(0.17, 0.2, 0.26, 1)
+roughness = 0.95
+[sub_resource type="BoxMesh" id="CoffeeTableMesh"]
+size = Vector3(2.1, 0.14, 1.15)
+[sub_resource type="StandardMaterial3D" id="CoffeeTableMat"]
+albedo_color = Color(0.42, 0.28, 0.2, 1)
+roughness = 0.75
+[sub_resource type="BoxMesh" id="CoffeeLegMesh"]
+size = Vector3(0.12, 0.48, 0.12)
+[sub_resource type="StandardMaterial3D" id="CoffeeLegMat"]
+albedo_color = Color(0.2, 0.12, 0.1, 1)
+roughness = 0.8
+[sub_resource type="BoxMesh" id="TVStandMesh"]
+size = Vector3(3.2, 0.62, 0.48)
+[sub_resource type="StandardMaterial3D" id="TVStandMat"]
+albedo_color = Color(0.2, 0.13, 0.11, 1)
+roughness = 0.8
+[sub_resource type="BoxMesh" id="TVScreenMesh"]
+size = Vector3(2.7, 1.55, 0.12)
+[sub_resource type="StandardMaterial3D" id="TVScreenMat"]
+albedo_color = Color(0.025, 0.045, 0.07, 1)
+metallic = 0.12
+roughness = 0.3
 
 [node name="Bedroom" type="Node3D" parent="."]
 position = Vector3(-5.5, 0, -5.5)
@@ -669,3 +707,34 @@ position = Vector3(6.0490547948750555,1.72,-6.15229454061051)
 rotation = Vector3(0,0,0.39999999999999997)
 mesh = SubResource("PlantLeaf4Mesh")
 material_override = SubResource("PlantLeaf4Mat")
+
+[node name="LivingRoomSofa" type="Node3D" parent="."]
+position = Vector3(0, 0, 3.7)
+[node name="SofaBase" type="MeshInstance3D" parent="LivingRoomSofa"]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("SofaBaseMesh")
+material_override = SubResource("SofaBaseMat")
+[node name="SofaBack" type="MeshInstance3D" parent="LivingRoomSofa"]
+position = Vector3(0, 1.15, -0.38)
+mesh = SubResource("SofaBackMesh")
+material_override = SubResource("SofaBackMat")
+[node name="SofaArmLeft" type="MeshInstance3D" parent="LivingRoomSofa"]
+position = Vector3(-1.7, 0.8, 0)
+mesh = SubResource("SofaArmMesh")
+material_override = SubResource("SofaArmMat")
+[node name="SofaArmRight" type="MeshInstance3D" parent="LivingRoomSofa"]
+position = Vector3(1.7, 0.8, 0)
+mesh = SubResource("SofaArmMesh")
+material_override = SubResource("SofaArmMat")
+[node name="CoffeeTable" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.52, 0.9)
+mesh = SubResource("CoffeeTableMesh")
+material_override = SubResource("CoffeeTableMat")
+[node name="TVStand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.36, -8.85)
+mesh = SubResource("TVStandMesh")
+material_override = SubResource("TVStandMat")
+[node name="Television" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.65, -9.05)
+mesh = SubResource("TVScreenMesh")
+material_override = SubResource("TVScreenMat")
