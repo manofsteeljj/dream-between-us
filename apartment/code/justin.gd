@@ -89,18 +89,21 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
 	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(0.34, 0.60, 0.035)
+	body_mesh.size = Vector3(0.36, 0.64, 0.028)
 	phone.mesh = body_mesh
 	phone.material_override = phone_frame
 	phone.position = Vector3(0.0, 0.0, -0.12)
 	rig.add_child(phone)
 
+	# Use a true front-facing QuadMesh for the display. A thin BoxMesh can
+	# show its dark side/back face at first-person angles and hide the UI.
 	var screen := MeshInstance3D.new()
 	screen.name = "PhoneScreen3D"
-	var screen_mesh := BoxMesh.new()
-	screen_mesh.size = Vector3(0.316, 0.576, 0.004)
+	var screen_mesh := QuadMesh.new()
+	screen_mesh.size = Vector2(0.326, 0.594)
 	screen.mesh = screen_mesh
-	screen.position = Vector3(0.0, 0.0, -0.140)
+	screen.position = Vector3(0.0, 0.0, -0.137)
+	screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	rig.add_child(screen)
 
 	# A 768x1400 UI texture avoids the fuzzy, oversized Label3D text.
@@ -108,6 +111,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	phone_viewport.name = "PhoneScreenViewport"
 	phone_viewport.size = Vector2i(768, 1400)
 	phone_viewport.transparent_bg = false
+	phone_viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 	phone_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	phone_viewport.gui_disable_input = true
 	rig.add_child(phone_viewport)
@@ -161,6 +165,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	screen_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	screen_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	screen_material.roughness = 1.0
+	screen_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	screen.material_override = screen_material
 
 
