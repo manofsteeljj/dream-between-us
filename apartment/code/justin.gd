@@ -31,6 +31,7 @@ func _ready() -> void:
 	camera.fov = 75.0
 	camera.near = 0.05
 	camera.current = true
+	camera.cull_mask = 1
 	camera_pivot.rotation.x = camera_pitch
 	_build_justin_visual()
 	_build_first_person_phone(camera)
@@ -56,9 +57,11 @@ func _build_justin_visual() -> void:
 		_add_capsule(model, "Leg", Vector3(side * 0.16, 0.39, 0), 0.14, 0.72, pants)
 		_add_box(model, "Shoe", Vector3(side * 0.16, 0.08, -0.07), Vector3(0.25, 0.14, 0.38), _make_material(Color(0.07, 0.07, 0.08)))
 	# The head is hidden from the first-person camera, but remains part of the character asset.
-	(model.get_node("Head") as MeshInstance3D).visible = false
-	(model.get_node("Hair") as MeshInstance3D).visible = false
-	(model.get_node("Neck") as MeshInstance3D).visible = false
+	# Keep the complete character visible in the editor/scene viewport, but exclude
+	# the head from the first-person camera so it cannot obstruct the view.
+	(model.get_node("Head") as MeshInstance3D).layers = 2
+	(model.get_node("Hair") as MeshInstance3D).layers = 2
+	(model.get_node("Neck") as MeshInstance3D).layers = 2
 
 
 func _build_first_person_phone(camera: Camera3D) -> void:
