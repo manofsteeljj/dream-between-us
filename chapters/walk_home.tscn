@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=3]
+[gd_scene load_steps=94 format=3]
 
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -225,6 +225,8 @@ size = Vector3(34,0.3,2.0)
 size = Vector3(34,0.3,3.4)
 [sub_resource type="BoxMesh" id="CrosswalkStripeMesh"]
 size = Vector3(1.05,0.045,8.8)
+[sub_resource type="BoxMesh" id="MainRoadCrosswalkStripeMesh"]
+size = Vector3(8.8,0.045,1.05)
 [sub_resource type="StandardMaterial3D" id="CrosswalkWhiteMat"]
 albedo_color = Color(0.88,0.9,0.88,1)
 roughness = 0.88
@@ -360,6 +362,76 @@ material_override = SubResource("SidewalkMat")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RightTurnSidewalk_South"]
 shape = SubResource("BranchSidewalkShape")
 
+[node name="MainRoadPedestrianCrossing_North_1" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-45.05)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_North_2" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-43.70)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_North_3" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-42.35)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_North_4" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-41.00)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_North_5" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-39.65)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_North_6" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-38.30)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_North_7" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-36.95)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_South_1" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-23.05)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_South_2" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-21.70)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_South_3" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-20.35)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_South_4" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-19.00)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_South_5" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-17.65)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_South_6" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-16.30)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadPedestrianCrossing_South_7" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.035,-14.95)
+mesh = SubResource("MainRoadCrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
 [node name="JunctionYellowBox_North" type="MeshInstance3D" parent="."]
 position = Vector3(6,0.045,-36)
 mesh = SubResource("YellowBoxLongMesh")
@@ -391,46 +463,6 @@ position = Vector3(6,0.05,-30)
 rotation_degrees = Vector3(0,-45,0)
 mesh = SubResource("YellowBoxDiagonalMesh")
 material_override = SubResource("YellowBoxMat")
-
-[node name="RightTurnCrosswalk_1" type="MeshInstance3D" parent="."]
-position = Vector3(13.50,0.035,-30)
-mesh = SubResource("CrosswalkStripeMesh")
-material_override = SubResource("CrosswalkWhiteMat")
-
-[node name="RightTurnCrosswalk_2" type="MeshInstance3D" parent="."]
-position = Vector3(14.85,0.035,-30)
-mesh = SubResource("CrosswalkStripeMesh")
-material_override = SubResource("CrosswalkWhiteMat")
-
-[node name="RightTurnCrosswalk_3" type="MeshInstance3D" parent="."]
-position = Vector3(16.20,0.035,-30)
-mesh = SubResource("CrosswalkStripeMesh")
-material_override = SubResource("CrosswalkWhiteMat")
-
-[node name="RightTurnCrosswalk_4" type="MeshInstance3D" parent="."]
-position = Vector3(17.55,0.035,-30)
-mesh = SubResource("CrosswalkStripeMesh")
-material_override = SubResource("CrosswalkWhiteMat")
-
-[node name="RightTurnCrosswalk_5" type="MeshInstance3D" parent="."]
-position = Vector3(18.90,0.035,-30)
-mesh = SubResource("CrosswalkStripeMesh")
-material_override = SubResource("CrosswalkWhiteMat")
-
-[node name="RightTurnCrosswalk_6" type="MeshInstance3D" parent="."]
-position = Vector3(20.25,0.035,-30)
-mesh = SubResource("CrosswalkStripeMesh")
-material_override = SubResource("CrosswalkWhiteMat")
-
-[node name="RightTurnCrosswalk_7" type="MeshInstance3D" parent="."]
-position = Vector3(21.60,0.035,-30)
-mesh = SubResource("CrosswalkStripeMesh")
-material_override = SubResource("CrosswalkWhiteMat")
-
-[node name="RightTurnStopLine" type="MeshInstance3D" parent="."]
-position = Vector3(12.7,0.035,-30)
-mesh = SubResource("StopLineMesh")
-material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="MainRoadEdgeLeft" type="MeshInstance3D" parent="."]
 position = Vector3(-5.65,0.025,0)
