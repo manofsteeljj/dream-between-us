@@ -1,11 +1,16 @@
+@tool
 extends Node3D
 const APARTMENT_SCENE := "res://apartment/aparment.tscn"
 func _ready() -> void:
-	_build_street()
-	_build_player()
-	_build_entrance()
-	_build_hud()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if Engine.is_editor_hint():
+		_build_street()
+		_build_editor_player()
+	else:
+		_build_street()
+		_build_player()
+		_build_entrance()
+		_build_hud()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 func _mat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = c
@@ -76,11 +81,77 @@ func _build_street() -> void:
 		light.light_energy = 1.35
 		light.omni_range = 8
 		lamp.add_child(light)
+
+	# Distant buildings make the street read as a complete neighborhood.
+	for side in [-1.0, 1.0]:
+		for i in range(3):
+			var z := -8.0 + float(i) * 17.0
+			var width := 7.0 if i % 2 == 0 else 5.5
+			_static_box(Vector3(side * 13.0, 4.0, z), Vector3(width, 8.0, 11.0), Color(0.12,0.14,0.19) if side < 0.0 else Color(0.17,0.15,0.17))
+			_box(Vector3(side * 13.0, 4.0, z + 5.56), Vector3(width - 0.3, 7.7, 0.08), Color(0.20,0.21,0.25))
+			for wx in range(2):
+				for wy in range(3):
+					var pane := MeshInstance3D.new()
+					var pm := BoxMesh.new()
+					pm.size = Vector3(1.25, 1.15, 0.07)
+					pane.mesh = pm
+					var wm := _mat(Color(0.48,0.34,0.22))
+					wm.emission_enabled = true
+					wm.emission = Color(0.65,0.30,0.12)
+					wm.emission_energy_multiplier = 0.25
+					pane.material_override = wm
+					pane.position = Vector3(side * 13.0 + (float(wx) - 0.5) * (width - 2.0), 2.0 + float(wy) * 2.0, z + 5.62)
+					add_child(pane)
+	# Dashed road center line and curb details.
+	for z in range(-31, 34, 7):
+		_box(Vector3(0.0, 0.012, float(z)), Vector3(0.12, 0.025, 3.2), Color(0.62,0.57,0.43))
+	for side in [-1.0, 1.0]:
+		_static_box(Vector3(side * 6.05, 0.03, 0.0), Vector3(0.12,0.12,70.0), Color(0.42,0.40,0.36))
+	# A few low-poly trees along the sidewalks.
+	for z in [-15.0, 2.0, 19.0]:
+		for side in [-1.0, 1.0]:
+			var trunk := MeshInstance3D.new()
+			var trunk_mesh := CylinderMesh.new()
+			trunk_mesh.top_radius = 0.12
+			trunk_mesh.bottom_radius = 0.18
+			trunk_mesh.height = 2.0
+			trunk.mesh = trunk_mesh
+			trunk.position = Vector3(side * 7.7, 1.0, z)
+			trunk.material_override = _mat(Color(0.16,0.11,0.09))
+			add_child(trunk)
+			var crown := MeshInstance3D.new()
+			var crown_mesh := SphereMesh.new()
+			crown_mesh.radius = 1.15
+			crown_mesh.height = 2.1
+			crown.mesh = crown_mesh
+			crown.position = Vector3(side * 7.7, 2.5, z)
+			crown.material_override = _mat(Color(0.07,0.13,0.12))
+			add_child(crown)
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-35,-25,0)
 	key.light_color = Color(0.4,0.46,0.62)
 	key.light_energy = 0.2
 	add_child(key)
+
+func _build_editor_player() -> void:
+	# Static preview silhouette: visible in the editor without running the controller.
+	var body := MeshInstance3D.new()
+	var capsule := CapsuleMesh.new()
+	capsule.radius = 0.34
+	capsule.height = 1.8
+	body.mesh = capsule
+	body.position = Vector3(0.0, 0.9, 19.0)
+	body.material_override = _mat(Color(0.22,0.25,0.32))
+	add_child(body)
+	var head := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.17
+	sphere.height = 0.34
+	head.mesh = sphere
+	head.position = Vector3(0.0, 1.92, 19.0)
+	head.material_override = _mat(Color(0.48,0.37,0.30))
+	add_child(head)
+
 func _build_player() -> void:
 	var p := CharacterBody3D.new()
 	p.name = "Justin"
@@ -118,14 +189,21 @@ func _build_hud() -> void:
 	layer.add_child(label)
 	var narration := Label.new()
 	narration.text = "After a long, exhausting day of work, Justin makes his way home."
-	narration.anchor_left = 0.12
-	narration.anchor_right = 0.88
-	narration.anchor_top = 0.43
-	narration.anchor_bottom = 0.57
-	narration.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	narration.anchor_left = 0.0
+	narration.anchor_right = 0.72
+	narration.anchor_top = 1.0
+	narration.anchor_bottom = 1.0
+	narration.offset_left = 42
+	narration.offset_top = -112
+	narration.offset_right = 0
+	narration.offset_bottom = -72
+	narration.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	narration.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	narration.add_theme_font_size_override("font_size", 22)
-	narration.add_theme_color_override("font_color", Color(0.88, 0.86, 0.84))
+	narration.add_theme_font_size_override("font_size", 20)
+	narration.add_theme_color_override("font_color", Color(0.94, 0.92, 0.88))
+	narration.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.9))
+	narration.add_theme_constant_override("shadow_offset_x", 2)
+	narration.add_theme_constant_override("shadow_offset_y", 2)
 	layer.add_child(narration)
 	var narration_tween := create_tween()
 	narration.modulate.a = 0.0
