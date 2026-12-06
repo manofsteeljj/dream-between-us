@@ -71,25 +71,62 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	rig.name = "OpeningPhoneRig"
 	# Keep the phone lower and farther to the right so it does not cover the
 	# centre of the view. Its UI is rendered by a high-resolution SubViewport.
-	rig.position = Vector3(0.34, -0.34, -0.78)
+	rig.position = Vector3(0.30, -0.30, -0.72)
 	camera.add_child(rig)
 
-	var skin := _make_material(Color(0.56, 0.36, 0.28))
+	var skin := _make_material(Color(0.64, 0.43, 0.33))
 	var sleeve := _make_material(Color(0.10, 0.14, 0.20))
 	var phone_frame := _make_material(Color(0.018, 0.022, 0.03))
 
-	# Forearm, palm and fingers form a simple readable first-person grip.
-	_add_capsule(rig, "JustinForearm", Vector3(0.13, -0.43, 0.13), 0.052, 0.38, sleeve)
-	_add_sphere(rig, "JustinPalm", Vector3(0.205, -0.16, -0.015), Vector3(0.075, 0.105, 0.045), skin)
-	_add_sphere(rig, "JustinThumb", Vector3(0.255, -0.105, -0.075), Vector3(0.028, 0.085, 0.026), skin)
+	# A single forearm enters naturally from the lower-right of the view.
+	# The palm sits behind the phone; only the thumb and fingertips wrap its edge.
+	var forearm := MeshInstance3D.new()
+	forearm.name = "JustinForearm"
+	var forearm_mesh := CapsuleMesh.new()
+	forearm_mesh.radius = 0.065
+	forearm_mesh.height = 0.48
+	forearm.mesh = forearm_mesh
+	forearm.material_override = sleeve
+	forearm.position = Vector3(0.31, -0.39, -0.19)
+	forearm.rotation.z = -0.48
+	rig.add_child(forearm)
+
+	var palm := MeshInstance3D.new()
+	palm.name = "JustinPalm"
+	var palm_mesh := BoxMesh.new()
+	palm_mesh.size = Vector3(0.13, 0.19, 0.065)
+	palm.mesh = palm_mesh
+	palm.material_override = skin
+	palm.position = Vector3(0.205, -0.12, -0.075)
+	rig.add_child(palm)
+
+	var thumb := MeshInstance3D.new()
+	thumb.name = "JustinThumb"
+	var thumb_mesh := CapsuleMesh.new()
+	thumb_mesh.radius = 0.026
+	thumb_mesh.height = 0.13
+	thumb.mesh = thumb_mesh
+	thumb.material_override = skin
+	thumb.position = Vector3(0.105, -0.16, -0.035)
+	thumb.rotation.z = -0.72
+	rig.add_child(thumb)
+
 	for finger_index in range(3):
-		var finger_x := 0.17 + float(finger_index) * 0.035
-		_add_capsule(rig, "PhoneFinger%d" % finger_index, Vector3(finger_x, -0.245, -0.035), 0.018, 0.095, skin)
+		var finger := MeshInstance3D.new()
+		finger.name = "PhoneFinger%d" % finger_index
+		var finger_mesh := CapsuleMesh.new()
+		finger_mesh.radius = 0.018
+		finger_mesh.height = 0.105
+		finger.mesh = finger_mesh
+		finger.material_override = skin
+		finger.position = Vector3(0.265, -0.035 - float(finger_index) * 0.075, -0.045)
+		finger.rotation.z = -0.10
+		rig.add_child(finger)
 
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
 	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(0.36, 0.64, 0.028)
+	body_mesh.size = Vector3(0.34, 0.60, 0.026)
 	phone.mesh = body_mesh
 	phone.material_override = phone_frame
 	phone.position = Vector3(0.0, 0.0, -0.12)
@@ -100,9 +137,9 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var screen := MeshInstance3D.new()
 	screen.name = "PhoneScreen3D"
 	var screen_mesh := QuadMesh.new()
-	screen_mesh.size = Vector2(0.326, 0.594)
+	screen_mesh.size = Vector2(0.312, 0.572)
 	screen.mesh = screen_mesh
-	screen.position = Vector3(0.0, 0.0, -0.137)
+	screen.position = Vector3(0.0, 0.0, -0.101)
 	screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	rig.add_child(screen)
 
@@ -166,6 +203,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	screen_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	screen_material.roughness = 1.0
 	screen_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	screen_material.disable_receive_shadows = true
 	screen.material_override = screen_material
 
 
