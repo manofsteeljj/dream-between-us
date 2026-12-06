@@ -59,9 +59,9 @@ func _build_justin_visual() -> void:
 	# The head is hidden from the first-person camera, but remains part of the character asset.
 	# Keep the complete character visible in the editor/scene viewport, but exclude
 	# the head from the first-person camera so it cannot obstruct the view.
-	(model.get_node("Head") as MeshInstance3D).layers = 2
-	(model.get_node("Hair") as MeshInstance3D).layers = 2
-	(model.get_node("Neck") as MeshInstance3D).layers = 2
+	for part in model.get_children():
+		if part is MeshInstance3D:
+			part.layers = 2
 
 
 func _build_first_person_phone(camera: Camera3D) -> void:
@@ -84,8 +84,8 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 
 	# Forearm and hand are real 3D meshes attached to the first-person camera.
 	_add_capsule(rig, "JustinForearm", Vector3(-0.02, -0.15, 0.13), 0.105, 0.48, sleeve)
-	_add_sphere(rig, "JustinHand", Vector3(0.0, 0.045, -0.015), Vector3(0.19, 0.16, 0.12), skin)
-	_add_sphere(rig, "JustinThumb", Vector3(0.125, 0.02, -0.09), Vector3(0.075, 0.13, 0.07), skin)
+	_add_sphere(rig, "JustinHand", Vector3(0.205, -0.16, -0.025), Vector3(0.105, 0.13, 0.065), skin)
+	_add_sphere(rig, "JustinThumb", Vector3(0.255, -0.12, -0.075), Vector3(0.035, 0.13, 0.035), skin)
 
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
