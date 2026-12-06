@@ -88,13 +88,13 @@ func _build_player() -> void:
 	player.add_to_group("player")
 	player.position = Vector3(0,0.05,4.0)
 	player.set_script(load("res://apartment/code/justin.gd"))
-	add_child(player)
 	var collision := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
 	capsule.radius = 0.34
 	capsule.height = 1.8
 	collision.shape = capsule
 	player.add_child(collision)
+	add_child(player)
 
 func _build_door() -> void:
 	door_hinge = Node3D.new()
