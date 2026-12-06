@@ -15,6 +15,9 @@ func _ready() -> void:
 		camera_pivot.name = "CameraPivot"
 		add_child(camera_pivot)
 	camera_pivot.position = Vector3(0.0, 1.62, 0.0)
+	for child in get_children():
+		if child is CollisionShape3D and child.position.y < 0.1:
+			child.position.y = 0.9
 	var old_capsule := get_node_or_null("body") as MeshInstance3D
 	if old_capsule:
 		old_capsule.visible = false
