@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=3]
+[gd_scene load_steps=141 format=3]
 
 
 [sub_resource type="BoxMesh" id="BedFrameMesh"]
@@ -467,6 +467,68 @@ size = Vector3(0.12, 0.48, 0.12)
 albedo_color = Color(0.20, 0.12, 0.10, 1)
 roughness = 0.8
 
+
+[sub_resource type="BoxMesh" id="LivingRoomRugMesh"]
+size = Vector3(6.8, 0.06, 5.2)
+[sub_resource type="StandardMaterial3D" id="LivingRoomRugMat"]
+albedo_color = Color(0.42, 0.34, 0.30, 1)
+roughness = 1.0
+[sub_resource type="BoxMesh" id="DiningTableTopMesh"]
+size = Vector3(2.5, 0.14, 1.5)
+[sub_resource type="StandardMaterial3D" id="DiningTableTopMat"]
+albedo_color = Color(0.48, 0.31, 0.21, 1)
+roughness = 0.78
+[sub_resource type="BoxMesh" id="DiningTableLegMesh"]
+size = Vector3(0.14, 0.72, 0.14)
+[sub_resource type="StandardMaterial3D" id="DiningTableLegMat"]
+albedo_color = Color(0.19, 0.12, 0.09, 1)
+[sub_resource type="BoxMesh" id="DiningChairSeatMesh"]
+size = Vector3(0.82, 0.16, 0.82)
+[sub_resource type="StandardMaterial3D" id="DiningChairMat"]
+albedo_color = Color(0.31, 0.27, 0.25, 1)
+[sub_resource type="BoxMesh" id="DiningChairBackMesh"]
+size = Vector3(0.82, 0.9, 0.14)
+[sub_resource type="BoxMesh" id="FloorLampBaseMesh"]
+size = Vector3(0.48, 0.08, 0.48)
+[sub_resource type="StandardMaterial3D" id="FloorLampMetalMat"]
+albedo_color = Color(0.15, 0.13, 0.12, 1)
+metallic = 0.35
+roughness = 0.42
+[sub_resource type="CylinderMesh" id="FloorLampStemMesh"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 2.0
+[sub_resource type="CylinderMesh" id="FloorLampShadeMesh"]
+top_radius = 0.18
+bottom_radius = 0.34
+height = 0.42
+[sub_resource type="StandardMaterial3D" id="FloorLampShadeMat"]
+albedo_color = Color(0.88, 0.73, 0.54, 1)
+emission_enabled = true
+emission = Color(1.0, 0.66, 0.36, 1)
+emission_energy_multiplier = 0.45
+[sub_resource type="SphereMesh" id="DecorBowlMesh"]
+radius = 0.2
+height = 0.1
+[sub_resource type="StandardMaterial3D" id="DecorBowlMat"]
+albedo_color = Color(0.73, 0.58, 0.42, 1)
+roughness = 0.42
+[sub_resource type="BoxMesh" id="SideTableMesh"]
+size = Vector3(0.85, 0.78, 0.85)
+[sub_resource type="StandardMaterial3D" id="SideTableMat"]
+albedo_color = Color(0.32, 0.2, 0.15, 1)
+roughness = 0.82
+[sub_resource type="BoxMesh" id="WallArtFrameMesh"]
+size = Vector3(1.1, 1.35, 0.1)
+[sub_resource type="StandardMaterial3D" id="WallArtFrameMat"]
+albedo_color = Color(0.18, 0.12, 0.09, 1)
+roughness = 0.7
+[sub_resource type="BoxMesh" id="WallArtCanvasMesh"]
+size = Vector3(0.94, 1.19, 0.025)
+[sub_resource type="StandardMaterial3D" id="WallArtCanvasMat"]
+albedo_color = Color(0.52, 0.57, 0.49, 1)
+roughness = 0.9
+
 [node name="Furniture" type="Node3D"]
 
 [node name="Bedroom" type="Node3D" parent="."]
@@ -870,7 +932,7 @@ material_override = SubResource("PlantLeaf4Mat")
 
 
 [node name="LivingRoomSofa" type="Node3D" parent="."]
-position = Vector3(0, 0, 3.7)
+position = Vector3(0, 0, 2.6)
 
 rotation = Vector3(0, 3.14159265, 0)
 [node name="SofaBase" type="MeshInstance3D" parent="LivingRoomSofa"]
@@ -894,7 +956,7 @@ mesh = SubResource("SofaArmMesh")
 material_override = SubResource("SofaArmMat")
 
 [node name="CoffeeTable" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.52, 2.15)
+position = Vector3(0, 0.52, 0.15)
 mesh = SubResource("CoffeeTableMesh")
 material_override = SubResource("CoffeeTableMat")
 
@@ -1030,19 +1092,104 @@ pixel_size = 0.004
 modulate = Color(0.9, 0.85, 0.76, 1)
 
 [node name="CoffeeTableLegFrontLeft" type="MeshInstance3D" parent="."]
-position = Vector3(-0.88, 0.24, 1.72)
+position = Vector3(-0.88, 0.24, -0.28)
 mesh = SubResource("CoffeeTableLegMesh")
 material_override = SubResource("CoffeeTableLegMat")
 [node name="CoffeeTableLegFrontRight" type="MeshInstance3D" parent="."]
-position = Vector3(0.88, 0.24, 1.72)
+position = Vector3(0.88, 0.24, -0.28)
 mesh = SubResource("CoffeeTableLegMesh")
 material_override = SubResource("CoffeeTableLegMat")
 [node name="CoffeeTableLegBackLeft" type="MeshInstance3D" parent="."]
-position = Vector3(-0.88, 0.24, 2.58)
+position = Vector3(-0.88, 0.24, 0.58)
 mesh = SubResource("CoffeeTableLegMesh")
 material_override = SubResource("CoffeeTableLegMat")
 [node name="CoffeeTableLegBackRight" type="MeshInstance3D" parent="."]
-position = Vector3(0.88, 0.24, 2.58)
+position = Vector3(0.88, 0.24, 0.58)
 mesh = SubResource("CoffeeTableLegMesh")
 material_override = SubResource("CoffeeTableLegMat")
 
+
+
+[node name="LivingRoomRug" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.035, 1.0)
+mesh = SubResource("LivingRoomRugMesh")
+material_override = SubResource("LivingRoomRugMat")
+
+[node name="SideTable" type="MeshInstance3D" parent="."]
+position = Vector3(-2.5, 0.39, 2.55)
+mesh = SubResource("SideTableMesh")
+material_override = SubResource("SideTableMat")
+
+[node name="DecorBowl" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.68, 0.15)
+mesh = SubResource("DecorBowlMesh")
+material_override = SubResource("DecorBowlMat")
+
+[node name="DiningTable" type="Node3D" parent="."]
+position = Vector3(6.0, 0, 2.2)
+[node name="TableTop" type="MeshInstance3D" parent="DiningTable"]
+position = Vector3(0, 0.78, 0)
+mesh = SubResource("DiningTableTopMesh")
+material_override = SubResource("DiningTableTopMat")
+[node name="LegFrontLeft" type="MeshInstance3D" parent="DiningTable"]
+position = Vector3(-1.05, 0.38, -0.58)
+mesh = SubResource("DiningTableLegMesh")
+material_override = SubResource("DiningTableLegMat")
+[node name="LegFrontRight" type="MeshInstance3D" parent="DiningTable"]
+position = Vector3(1.05, 0.38, -0.58)
+mesh = SubResource("DiningTableLegMesh")
+material_override = SubResource("DiningTableLegMat")
+[node name="LegBackLeft" type="MeshInstance3D" parent="DiningTable"]
+position = Vector3(-1.05, 0.38, 0.58)
+mesh = SubResource("DiningTableLegMesh")
+material_override = SubResource("DiningTableLegMat")
+[node name="LegBackRight" type="MeshInstance3D" parent="DiningTable"]
+position = Vector3(1.05, 0.38, 0.58)
+mesh = SubResource("DiningTableLegMesh")
+material_override = SubResource("DiningTableLegMat")
+[node name="DiningChairLeft" type="Node3D" parent="."]
+position = Vector3(4.25, 0, 2.2)
+[node name="Seat" type="MeshInstance3D" parent="DiningChairLeft"]
+position = Vector3(0, 0.48, 0)
+mesh = SubResource("DiningChairSeatMesh")
+material_override = SubResource("DiningChairMat")
+[node name="Back" type="MeshInstance3D" parent="DiningChairLeft"]
+position = Vector3(0, 0.98, 0.34)
+mesh = SubResource("DiningChairBackMesh")
+material_override = SubResource("DiningChairMat")
+[node name="DiningChairRight" type="Node3D" parent="."]
+position = Vector3(7.75, 0, 2.2)
+[node name="Seat" type="MeshInstance3D" parent="DiningChairRight"]
+position = Vector3(0, 0.48, 0)
+mesh = SubResource("DiningChairSeatMesh")
+material_override = SubResource("DiningChairMat")
+[node name="Back" type="MeshInstance3D" parent="DiningChairRight"]
+position = Vector3(0, 0.98, 0.34)
+mesh = SubResource("DiningChairBackMesh")
+material_override = SubResource("DiningChairMat")
+
+[node name="FloorLamp" type="Node3D" parent="."]
+position = Vector3(-3.2, 0, 3.0)
+[node name="Base" type="MeshInstance3D" parent="FloorLamp"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("FloorLampBaseMesh")
+material_override = SubResource("FloorLampMetalMat")
+[node name="Stem" type="MeshInstance3D" parent="FloorLamp"]
+position = Vector3(0, 1.05, 0)
+mesh = SubResource("FloorLampStemMesh")
+material_override = SubResource("FloorLampMetalMat")
+[node name="Shade" type="MeshInstance3D" parent="FloorLamp"]
+position = Vector3(0, 2.15, 0)
+mesh = SubResource("FloorLampShadeMesh")
+material_override = SubResource("FloorLampShadeMat")
+
+[node name="WallArtFrame" type="MeshInstance3D" parent="."]
+position = Vector3(-7.6, 2.55, 9.48)
+rotation = Vector3(0, 3.14159265, 0)
+mesh = SubResource("WallArtFrameMesh")
+material_override = SubResource("WallArtFrameMat")
+[node name="WallArtCanvas" type="MeshInstance3D" parent="."]
+position = Vector3(-7.6, 2.55, 9.405)
+rotation = Vector3(0, 3.14159265, 0)
+mesh = SubResource("WallArtCanvasMesh")
+material_override = SubResource("WallArtCanvasMat")
