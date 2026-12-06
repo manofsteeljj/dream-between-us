@@ -58,8 +58,7 @@ func _build_hud() -> void:
 	layer.add_child(hint)
 
 func _build_opening_phone() -> void:
-	# A phone-shaped HUD sits in the lower-right foreground as if Justin is
-	# holding it up while walking. The message bubbles arrive one after another.
+	# Phone-shaped foreground UI represents the phone Justin is holding up.
 	var layer := CanvasLayer.new()
 	layer.name = "OpeningPhoneLayer"
 	layer.layer = 8
@@ -84,6 +83,16 @@ func _build_opening_phone() -> void:
 	phone_style.set_corner_radius_all(30)
 	phone.add_theme_stylebox_override("panel", phone_style)
 	layer.add_child(phone)
+
+	var grip := Panel.new()
+	grip.name = "JustinHandGrip"
+	grip.position = Vector2(112, 420)
+	grip.size = Vector2(84, 74)
+	var grip_style := StyleBoxFlat.new()
+	grip_style.bg_color = Color(0.55, 0.34, 0.27, 1.0)
+	grip_style.set_corner_radius_all(24)
+	grip.add_theme_stylebox_override("panel", grip_style)
+	phone.add_child(grip)
 
 	var screen := Panel.new()
 	screen.position = Vector2(10, 10)
@@ -139,27 +148,39 @@ func _build_opening_phone() -> void:
 	second_message.modulate.a = 0.0
 	second_status.modulate.a = 0.0
 	no_reply.modulate.a = 0.0
+	_animate_opening_phone(phone, first_message, first_status, second_message, second_status, no_reply, layer)
 
-	var reveal := create_tween()
-	reveal.set_parallel(true)
-	reveal.tween_property(phone, "offset_top", -482.0, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	reveal.tween_property(phone, "offset_bottom", -20.0, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	reveal.tween_property(phone, "rotation", deg_to_rad(-2.0), 0.75)
-	reveal.chain().tween_interval(0.55)
-	reveal.tween_property(first_message, "modulate:a", 1.0, 0.35)
-	reveal.chain().tween_interval(0.5)
-	reveal.tween_property(first_status, "modulate:a", 1.0, 0.25)
-	reveal.chain().tween_interval(0.75)
-	reveal.tween_property(second_message, "modulate:a", 1.0, 0.35)
-	reveal.chain().tween_interval(0.5)
-	reveal.tween_property(second_status, "modulate:a", 1.0, 0.25)
-	reveal.parallel().tween_property(no_reply, "modulate:a", 1.0, 0.35).set_delay(0.35)
-	reveal.chain().tween_interval(3.5)
-	reveal.set_parallel(true)
-	reveal.tween_property(phone, "offset_top", 520.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	reveal.tween_property(phone, "offset_bottom", 982.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	reveal.tween_property(phone, "rotation", deg_to_rad(7.0), 0.65)
-	reveal.chain().tween_callback(layer.queue_free)
+
+func _animate_opening_phone(phone: Control, first_message: Control, first_status: Control, second_message: Control, second_status: Control, no_reply: Control, layer: CanvasLayer) -> void:
+	var lift := create_tween().set_parallel(true)
+	lift.tween_property(phone, "offset_top", -482.0, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	lift.tween_property(phone, "offset_bottom", -20.0, 0.75).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	lift.tween_property(phone, "rotation", deg_to_rad(-2.0), 0.75)
+	await lift.finished
+
+	await get_tree().create_timer(0.55).timeout
+	await _fade_phone_element(first_message, 0.35)
+	await get_tree().create_timer(0.45).timeout
+	await _fade_phone_element(first_status, 0.25)
+	await get_tree().create_timer(0.75).timeout
+	await _fade_phone_element(second_message, 0.35)
+	await get_tree().create_timer(0.45).timeout
+	await _fade_phone_element(second_status, 0.25)
+	await _fade_phone_element(no_reply, 0.3)
+	await get_tree().create_timer(3.5).timeout
+
+	var lower := create_tween().set_parallel(true)
+	lower.tween_property(phone, "offset_top", 520.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	lower.tween_property(phone, "offset_bottom", 982.0, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	lower.tween_property(phone, "rotation", deg_to_rad(7.0), 0.65)
+	await lower.finished
+	layer.queue_free()
+
+
+func _fade_phone_element(element: Control, duration: float) -> void:
+	var fade := create_tween()
+	fade.tween_property(element, "modulate:a", 1.0, duration)
+	await fade.finished
 
 
 func _phone_message(parent: Control, node_name: String, message: String, at: Vector2, dimensions: Vector2) -> Panel:
