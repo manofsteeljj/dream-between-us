@@ -141,7 +141,7 @@ func _build_ui() -> void:
 
 func _play_whisper() -> void:
 	await get_tree().create_timer(2.0).timeout
-	whisper_label.text = "A whisper comes from behind the apartment door..."
+	whisper_label.text = "A whisper comes from behind the apartment door:"
 	var fade := create_tween()
 	whisper_label.modulate.a = 0.0
 	fade.tween_property(whisper_label,"modulate:a",1.0,1.2)
