@@ -17,11 +17,6 @@ var story_message_until := 0
 
 func _ready() -> void:
 	_apply_room_materials()
-	_add_environment()
-	_build_bed_corner()
-	_build_study_corner()
-	_build_storage_and_decor()
-	_add_warm_lighting()
 	_build_dream_door()
 	_build_entry_doorway()
 	_setup_story_progression()
