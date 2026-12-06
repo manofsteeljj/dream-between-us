@@ -33,6 +33,7 @@ func _ready() -> void:
 	camera.current = true
 	camera_pivot.rotation.x = camera_pitch
 	_build_justin_visual()
+	_build_first_person_phone(camera)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _build_justin_visual() -> void:
@@ -58,6 +59,76 @@ func _build_justin_visual() -> void:
 	(model.get_node("Head") as MeshInstance3D).visible = false
 	(model.get_node("Hair") as MeshInstance3D).visible = false
 	(model.get_node("Neck") as MeshInstance3D).visible = false
+
+
+func _build_first_person_phone(camera: Camera3D) -> void:
+	if camera.has_node("OpeningPhoneRig"):
+		return
+	var rig := Node3D.new()
+	rig.name = "OpeningPhoneRig"
+	rig.position = Vector3(0.42, -0.82, -0.92)
+	camera.add_child(rig)
+
+	var skin := _make_material(Color(0.56, 0.36, 0.28))
+	var sleeve := _make_material(Color(0.10, 0.14, 0.20))
+	var phone_frame := _make_material(Color(0.018, 0.022, 0.03))
+	var screen_material := StandardMaterial3D.new()
+	screen_material.albedo_color = Color(0.78, 0.86, 0.91)
+	screen_material.emission_enabled = true
+	screen_material.emission = Color(0.52, 0.68, 0.82)
+	screen_material.emission_energy_multiplier = 1.35
+	screen_material.roughness = 0.25
+
+	# Forearm and hand are real 3D meshes attached to the first-person camera.
+	_add_capsule(rig, "JustinForearm", Vector3(-0.02, -0.15, 0.13), 0.105, 0.48, sleeve)
+	_add_sphere(rig, "JustinHand", Vector3(0.0, 0.045, -0.015), Vector3(0.19, 0.16, 0.12), skin)
+	_add_sphere(rig, "JustinThumb", Vector3(0.125, 0.02, -0.09), Vector3(0.075, 0.13, 0.07), skin)
+
+	var phone := MeshInstance3D.new()
+	phone.name = "PhoneBody3D"
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(0.30, 0.52, 0.035)
+	phone.mesh = body_mesh
+	phone.material_override = phone_frame
+	phone.position = Vector3(0.0, 0.0, -0.12)
+	rig.add_child(phone)
+
+	var screen := MeshInstance3D.new()
+	screen.name = "PhoneScreen3D"
+	var screen_mesh := BoxMesh.new()
+	screen_mesh.size = Vector3(0.274, 0.484, 0.006)
+	screen.mesh = screen_mesh
+	screen.material_override = screen_material
+	screen.position = Vector3(0.0, 0.0, -0.101)
+	rig.add_child(screen)
+
+	var camera_notch := MeshInstance3D.new()
+	camera_notch.name = "PhoneCameraNotch"
+	var notch_mesh := BoxMesh.new()
+	notch_mesh.size = Vector3(0.07, 0.012, 0.003)
+	camera_notch.mesh = notch_mesh
+	camera_notch.material_override = phone_frame
+	camera_notch.position = Vector3(0.0, 0.235, -0.096)
+	rig.add_child(camera_notch)
+
+	_add_phone_text(rig, "IRIS", Vector3(-0.112, 0.185, -0.092), 13, Color(0.08, 0.13, 0.18))
+	_add_phone_text(rig, "TODAY", Vector3(-0.045, 0.105, -0.092), 7, Color(0.30, 0.36, 0.40))
+	_add_phone_text(rig, "Hey, Iris. Are you home?", Vector3(-0.118, 0.045, -0.092), 7, Color(0.08, 0.13, 0.18))
+	_add_phone_text(rig, "Delivered", Vector3(0.035, -0.035, -0.092), 6, Color(0.27, 0.37, 0.39))
+	_add_phone_text(rig, "Can we talk when I get there?", Vector3(-0.118, -0.105, -0.092), 7, Color(0.08, 0.13, 0.18))
+	_add_phone_text(rig, "Delivered  •  No reply", Vector3(-0.105, -0.205, -0.092), 6, Color(0.27, 0.37, 0.39))
+
+
+func _add_phone_text(parent: Node3D, value: String, at: Vector3, size: int, color: Color) -> void:
+	var label := Label3D.new()
+	label.text = value
+	label.position = at
+	label.font_size = size
+	label.modulate = color
+	label.pixel_size = 0.0015
+	label.no_depth_test = true
+	label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+	parent.add_child(label)
 
 func _make_material(color: Color) -> StandardMaterial3D:
 	var material := StandardMaterial3D.new()
