@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=46 format=3]
 
 [ext_resource type="Script" path="res://chapters/distorted_apartment.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -6,7 +6,7 @@
 [sub_resource type="Environment" id="DreamEnvironment"]
 background_mode = 1
 background_color = Color(0.004, 0.005, 0.015, 1)
-ambient_light_source = 3
+ambient_light_source = 2
 ambient_light_color = Color(0.18, 0.2, 0.34, 1)
 ambient_light_energy = 0.3
 tonemap_mode = 3
