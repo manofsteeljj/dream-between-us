@@ -1,9 +1,15 @@
+@tool
 extends Node3D
 
 var door_hinge: Node3D
 var whisper_label: Label
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		_build_room()
+		_build_door()
+		_build_editor_player()
+		return
 	_build_room()
 	_build_player()
 	_build_door()
@@ -81,6 +87,26 @@ func _build_room() -> void:
 	pulse.light_energy = 1.4
 	pulse.omni_range = 10
 	add_child(pulse)
+
+func _build_editor_player() -> void:
+	var preview_body := MeshInstance3D.new()
+	preview_body.name = "JustinEditorPreview"
+	var body_mesh := CapsuleMesh.new()
+	body_mesh.radius = 0.34
+	body_mesh.height = 1.8
+	preview_body.mesh = body_mesh
+	preview_body.position = Vector3(0.0, 0.9, 4.0)
+	preview_body.material_override = _material(Color(0.22, 0.25, 0.32))
+	add_child(preview_body)
+	var preview_head := MeshInstance3D.new()
+	preview_head.name = "JustinHeadEditorPreview"
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.17
+	head_mesh.height = 0.34
+	preview_head.mesh = head_mesh
+	preview_head.position = Vector3(0.0, 1.92, 4.0)
+	preview_head.material_override = _material(Color(0.48, 0.37, 0.30))
+	add_child(preview_head)
 
 func _build_player() -> void:
 	var player := CharacterBody3D.new()
