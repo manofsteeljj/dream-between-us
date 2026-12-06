@@ -1,47 +1,101 @@
 extends CharacterBody3D
 
-@export var move_speed: float = 5.0
-@export var jump_velocity: float = 5.5
-@export var mouse_sensitivity: float = 0.0025
+@export var move_speed: float = 4.5
+@export var jump_velocity: float = 5.0
+@export var mouse_sensitivity: float = 0.0022
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
-var camera_pitch: float = -0.18
-
-@onready var camera_pivot: Node3D = get_node_or_null("CameraPivot")
+var camera_pitch: float = 0.0
+var camera_pivot: Node3D
 
 func _ready() -> void:
-	# Some scenes (such as the dream world) may have a Camera3D directly
-	# under Justin instead of using the CameraPivot hierarchy.
+	camera_pivot = get_node_or_null("CameraPivot") as Node3D
 	if camera_pivot == null:
 		camera_pivot = Node3D.new()
 		camera_pivot.name = "CameraPivot"
-		camera_pivot.position = Vector3(0.0, 1.5, 0.0)
 		add_child(camera_pivot)
-
-		var existing_camera := get_node_or_null("Camera3D") as Camera3D
-		if existing_camera != null:
-			existing_camera.reparent(camera_pivot, true)
-		else:
-			var new_camera := Camera3D.new()
-			new_camera.position = Vector3(0.0, 1.3, 5.2)
-			new_camera.fov = 65.0
-			camera_pivot.add_child(new_camera)
-			new_camera.make_current()
-
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera_pivot.position = Vector3(0.0, 1.62, 0.0)
+	var camera := camera_pivot.get_node_or_null("Camera3D") as Camera3D
+	if camera == null:
+		camera = Camera3D.new()
+		camera.name = "Camera3D"
+		camera_pivot.add_child(camera)
+	camera.position = Vector3.ZERO
+	camera.fov = 75.0
+	camera.near = 0.05
+	camera.current = true
 	camera_pivot.rotation.x = camera_pitch
+	_build_justin_visual()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _build_justin_visual() -> void:
+	if has_node("JustinModel"):
+		return
+	var model := Node3D.new()
+	model.name = "JustinModel"
+	add_child(model)
+	var skin := _make_material(Color(0.72, 0.49, 0.37))
+	var shirt := _make_material(Color(0.16, 0.23, 0.34))
+	var pants := _make_material(Color(0.12, 0.14, 0.19))
+	var hair := _make_material(Color(0.10, 0.075, 0.06))
+	_add_capsule(model, "Torso", Vector3(0, 1.05, 0), 0.34, 0.78, shirt)
+	_add_capsule(model, "Neck", Vector3(0, 1.53, 0), 0.12, 0.20, skin)
+	_add_sphere(model, "Head", Vector3(0, 1.78, 0), Vector3(0.24, 0.30, 0.23), skin)
+	_add_sphere(model, "Hair", Vector3(0, 1.96, -0.015), Vector3(0.25, 0.16, 0.24), hair)
+	for side in [-1.0, 1.0]:
+		_add_capsule(model, "Arm", Vector3(side * 0.43, 1.08, 0), 0.105, 0.62, shirt)
+		_add_sphere(model, "Hand", Vector3(side * 0.44, 0.70, 0), Vector3(0.11, 0.13, 0.10), skin)
+		_add_capsule(model, "Leg", Vector3(side * 0.16, 0.39, 0), 0.14, 0.72, pants)
+		_add_box(model, "Shoe", Vector3(side * 0.16, 0.08, -0.07), Vector3(0.25, 0.14, 0.38), _make_material(Color(0.07, 0.07, 0.08)))
+	# The head is hidden from the first-person camera, but remains part of the character asset.
+	model.get_node("Head").visible = false
+	model.get_node("Hair").visible = false
+	model.get_node("Neck").visible = false
+
+func _make_material(color: Color) -> StandardMaterial3D:
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.roughness = 0.78
+	return material
+
+func _add_capsule(parent: Node3D, node_name: String, at: Vector3, radius: float, height: float, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	var mesh := CapsuleMesh.new()
+	mesh.radius = radius
+	mesh.height = height
+	mesh_instance.mesh = mesh
+	mesh_instance.material_override = material
+	mesh_instance.position = at
+	parent.add_child(mesh_instance)
+
+func _add_sphere(parent: Node3D, node_name: String, at: Vector3, dimensions: Vector3, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	mesh_instance.mesh = mesh
+	mesh_instance.scale = dimensions
+	mesh_instance.material_override = material
+	mesh_instance.position = at
+	parent.add_child(mesh_instance)
+
+func _add_box(parent: Node3D, node_name: String, at: Vector3, dimensions: Vector3, material: Material) -> void:
+	var mesh_instance := MeshInstance3D.new()
+	mesh_instance.name = node_name
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	mesh_instance.mesh = mesh
+	mesh_instance.material_override = material
+	mesh_instance.position = at
+	parent.add_child(mesh_instance)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
-		camera_pitch = clampf(
-			camera_pitch - event.relative.y * mouse_sensitivity,
-			deg_to_rad(-55.0),
-			deg_to_rad(35.0)
-		)
-		if camera_pivot != null:
-			camera_pivot.rotation.x = camera_pitch
-
+		camera_pitch = clampf(camera_pitch - event.relative.y * mouse_sensitivity, deg_to_rad(-80.0), deg_to_rad(80.0))
+		camera_pivot.rotation.x = camera_pitch
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
@@ -50,35 +104,23 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
-
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = jump_velocity
-
-	# Read both WASD and the arrow-key actions directly.
 	var horizontal := Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	var vertical := Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
-
-	if Input.is_key_pressed(KEY_D):
-		horizontal += 1.0
-	if Input.is_key_pressed(KEY_A):
-		horizontal -= 1.0
-	if Input.is_key_pressed(KEY_S):
-		vertical += 1.0
-	if Input.is_key_pressed(KEY_W):
-		vertical -= 1.0
-
+	if Input.is_key_pressed(KEY_D): horizontal += 1.0
+	if Input.is_key_pressed(KEY_A): horizontal -= 1.0
+	if Input.is_key_pressed(KEY_S): vertical += 1.0
+	if Input.is_key_pressed(KEY_W): vertical -= 1.0
 	var input_dir := Vector2(horizontal, vertical).normalized()
 	var move_direction := (global_transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
-
 	if move_direction.length_squared() > 0.0:
 		velocity.x = move_direction.x * move_speed
 		velocity.z = move_direction.z * move_speed
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 8.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
-
 	move_and_slide()
 
-func _on_dreamdoor_body_entered(body: Node3D) -> void:
-	if body == self:
-		get_tree().change_scene_to_file("res://chapters/world.tscn")
+func _make_material_unused() -> void:
+	pass
