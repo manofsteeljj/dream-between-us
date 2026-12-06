@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export var move_speed: float = 4.5
+@export var move_speed: float = 2.0
 @export var jump_velocity: float = 5.0
 @export var mouse_sensitivity: float = 0.0022
 
@@ -71,7 +71,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	rig.name = "OpeningPhoneRig"
 	# Keep the phone lower and farther to the right so it does not cover the
 	# centre of the view. Its UI is rendered by a high-resolution SubViewport.
-	rig.position = Vector3(0.30, -0.30, -0.72)
+	rig.position = Vector3(0.38, -0.30, -0.66)
 	camera.add_child(rig)
 
 	var skin := _make_material(Color(0.64, 0.43, 0.33))
@@ -94,39 +94,40 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var palm := MeshInstance3D.new()
 	palm.name = "JustinPalm"
 	var palm_mesh := BoxMesh.new()
-	palm_mesh.size = Vector3(0.13, 0.19, 0.065)
+	palm_mesh.size = Vector3(0.105, 0.145, 0.075)
 	palm.mesh = palm_mesh
 	palm.material_override = skin
 	palm.position = Vector3(0.205, -0.12, -0.075)
+	palm.rotation.z = -0.12
 	rig.add_child(palm)
 
 	var thumb := MeshInstance3D.new()
 	thumb.name = "JustinThumb"
 	var thumb_mesh := CapsuleMesh.new()
-	thumb_mesh.radius = 0.026
-	thumb_mesh.height = 0.13
+	thumb_mesh.radius = 0.032
+	thumb_mesh.height = 0.16
 	thumb.mesh = thumb_mesh
 	thumb.material_override = skin
-	thumb.position = Vector3(0.105, -0.16, -0.035)
-	thumb.rotation.z = -0.72
+	thumb.position = Vector3(0.105, -0.16, -0.005)
+	thumb.rotation.z = -0.88
 	rig.add_child(thumb)
 
-	for finger_index in range(3):
+	for finger_index in range(4):
 		var finger := MeshInstance3D.new()
 		finger.name = "PhoneFinger%d" % finger_index
 		var finger_mesh := CapsuleMesh.new()
-		finger_mesh.radius = 0.018
-		finger_mesh.height = 0.105
+		finger_mesh.radius = 0.021
+		finger_mesh.height = 0.115
 		finger.mesh = finger_mesh
 		finger.material_override = skin
-		finger.position = Vector3(0.265, -0.035 - float(finger_index) * 0.075, -0.045)
-		finger.rotation.z = -0.10
+		finger.position = Vector3(0.245, 0.095 - float(finger_index) * 0.075, -0.005)
+		finger.rotation.z = -0.16
 		rig.add_child(finger)
 
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
 	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(0.34, 0.60, 0.026)
+	body_mesh.size = Vector3(0.42, 0.76, 0.032)
 	phone.mesh = body_mesh
 	phone.material_override = phone_frame
 	phone.position = Vector3(0.0, 0.0, -0.12)
@@ -137,16 +138,16 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var screen := MeshInstance3D.new()
 	screen.name = "PhoneScreen3D"
 	var screen_mesh := QuadMesh.new()
-	screen_mesh.size = Vector2(0.312, 0.572)
+	screen_mesh.size = Vector2(0.394, 0.724)
 	screen.mesh = screen_mesh
-	screen.position = Vector3(0.0, 0.0, -0.101)
+	screen.position = Vector3(0.0, 0.0, -0.100)
 	screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	rig.add_child(screen)
 
 	# A 768x1400 UI texture avoids the fuzzy, oversized Label3D text.
 	var phone_viewport := SubViewport.new()
 	phone_viewport.name = "PhoneScreenViewport"
-	phone_viewport.size = Vector2i(768, 1400)
+	phone_viewport.size = Vector2i(1536, 2800)
 	phone_viewport.transparent_bg = false
 	phone_viewport.render_target_clear_mode = SubViewport.CLEAR_MODE_ALWAYS
 	phone_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -173,7 +174,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	contact.text = "IRIS"
 	contact.position = Vector2(54, 62)
 	contact.size = Vector2(660, 70)
-	contact.add_theme_font_size_override("font_size", 48)
+	contact.add_theme_font_size_override("font_size", 72)
 	contact.add_theme_color_override("font_color", Color(0.08, 0.12, 0.18))
 	ui.add_child(contact)
 
@@ -181,26 +182,26 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	status.text = "Today"
 	status.position = Vector2(54, 145)
 	status.size = Vector2(660, 42)
-	status.add_theme_font_size_override("font_size", 27)
+	status.add_theme_font_size_override("font_size", 42)
 	status.add_theme_color_override("font_color", Color(0.38, 0.43, 0.49))
 	ui.add_child(status)
 
-	_add_phone_bubble(ui, "Hey, Iris. Are you home?", Vector2(38, 260), Vector2(590, 180), false)
-	_add_phone_status(ui, "Delivered", Vector2(390, 450))
-	_add_phone_bubble(ui, "Can we talk when I get there?", Vector2(38, 560), Vector2(630, 190), false)
-	_add_phone_status(ui, "Delivered  •  No reply", Vector2(300, 770))
+	_add_phone_bubble(ui, "Hey, Iris. Are you home?", Vector2(76, 520), Vector2(1180, 360), false)
+	_add_phone_status(ui, "Delivered", Vector2(780, 900))
+	_add_phone_bubble(ui, "Can we talk when I get there?", Vector2(76, 1120), Vector2(1260, 380), false)
+	_add_phone_status(ui, "Delivered  •  No reply", Vector2(600, 1540))
 
 	var home_bar := ColorRect.new()
 	home_bar.color = Color(0.16, 0.19, 0.23)
-	home_bar.position = Vector2(284, 1340)
-	home_bar.size = Vector2(200, 10)
+	home_bar.position = Vector2(568, 2680)
+	home_bar.size = Vector2(400, 16)
 	home_bar.add_theme_constant_override("corner_radius", 5)
 	ui.add_child(home_bar)
 
 	var screen_material := StandardMaterial3D.new()
 	screen_material.albedo_texture = phone_viewport.get_texture()
 	screen_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	screen_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	screen_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	screen_material.roughness = 1.0
 	screen_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	screen_material.disable_receive_shadows = true
@@ -230,7 +231,7 @@ func _add_phone_bubble(parent: Control, message: String, at: Vector2, bubble_siz
 	label.size = bubble_size - Vector2(44, 36)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 37)
+	label.add_theme_font_size_override("font_size", 62)
 	label.add_theme_color_override("font_color", Color(0.08, 0.11, 0.16))
 	bubble.add_child(label)
 
@@ -240,7 +241,7 @@ func _add_phone_status(parent: Control, value: String, at: Vector2) -> void:
 	label.text = value
 	label.position = at
 	label.size = Vector2(340, 48)
-	label.add_theme_font_size_override("font_size", 26)
+	label.add_theme_font_size_override("font_size", 44)
 	label.add_theme_color_override("font_color", Color(0.28, 0.43, 0.48))
 	parent.add_child(label)
 
@@ -297,8 +298,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = jump_velocity
 	var horizontal := Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	var vertical := Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
 	if Input.is_key_pressed(KEY_D): horizontal += 1.0
