@@ -46,52 +46,52 @@ albedo_color = Color(0.22, 0.2, 0.23, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="ApartmentFaceMesh"]
-size = Vector3(16.8, 9.8, .1)
+size = Vector3(16.8, 9.8, 0.1)
 [sub_resource type="StandardMaterial3D" id="ApartmentFaceMat"]
-albedo_color = Color(.31,.28,.29,1)
+albedo_color = Color(0.31,0.28,0.29,1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="WindowMesh"]
-size = Vector3(1.35,1.15,.06)
+size = Vector3(1.35,1.15,0.06)
 [sub_resource type="StandardMaterial3D" id="WindowMat"]
-albedo_color = Color(.95,.56,.27,1)
+albedo_color = Color(0.95,0.56,0.27,1)
 roughness = 0.35
 
 [sub_resource type="BoxMesh" id="RoadMarkMesh"]
-size = Vector3(.12,.025,3.2)
+size = Vector3(0.12,0.025,3.2)
 [sub_resource type="StandardMaterial3D" id="RoadMarkMat"]
-albedo_color = Color(.65,.57,.39,1)
+albedo_color = Color(0.65,0.57,0.39,1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="LampPoleMesh"]
-size = Vector3(.12,5.8,.12)
+size = Vector3(0.12,5.8,0.12)
 [sub_resource type="StandardMaterial3D" id="LampPoleMat"]
-albedo_color = Color(.12,.13,.16,1)
+albedo_color = Color(0.12,0.13,0.16,1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="LampArmMesh"]
-size = Vector3(.85,.12,.12)
+size = Vector3(0.85,0.12,0.12)
 [sub_resource type="StandardMaterial3D" id="LampArmMat"]
-albedo_color = Color(.12,.13,.16,1)
+albedo_color = Color(0.12,0.13,0.16,1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="LampHeadMesh"]
-size = Vector3(.42,.12,.32)
+size = Vector3(0.42,0.12,0.32)
 [sub_resource type="StandardMaterial3D" id="LampHeadMat"]
-albedo_color = Color(1,.68,.38,1)
+albedo_color = Color(1,0.68,0.38,1)
 roughness = 0.3
 
 [sub_resource type="BoxMesh" id="EntranceMesh"]
-size = Vector3(2,2.4,.12)
+size = Vector3(2,2.4,0.12)
 [sub_resource type="StandardMaterial3D" id="EntranceMat"]
-albedo_color = Color(.07,.065,.07,1)
+albedo_color = Color(0.07,0.065,0.07,1)
 roughness = 0.9
 
 [sub_resource type="BoxShape3D" id="RoadShape"]
-size = Vector3(12,.3,70)
+size = Vector3(12,0.3,70)
 
 [sub_resource type="BoxShape3D" id="SidewalkShape"]
-size = Vector3(2.4,.3,70)
+size = Vector3(2.4,0.3,70)
 
 [sub_resource type="BoxShape3D" id="ApartmentShape"]
 size = Vector3(17,10.4,8)
@@ -100,7 +100,7 @@ size = Vector3(17,10.4,8)
 size = Vector3(7,8,11)
 
 [sub_resource type="CapsuleShape3D" id="JustinCapsule"]
-radius = .34
+radius = 0.34
 height = 1.8
 [sub_resource type="BoxShape3D" id="EntranceTriggerShape"]
 size = Vector3(3.8,2.8,2.8)
@@ -111,7 +111,7 @@ script = ExtResource("1")
 environment = SubResource("StreetEnvironment")
 
 [node name="Road" type="StaticBody3D" parent="."]
-position = Vector3(0,-.15,0)
+position = Vector3(0,-0.15,0)
 [node name="Visual" type="MeshInstance3D" parent="./Road"]
 mesh = SubResource("RoadMesh")
 material_override = SubResource("RoadMat")
@@ -119,7 +119,7 @@ material_override = SubResource("RoadMat")
 shape = SubResource("RoadShape")
 
 [node name="LeftSidewalk" type="StaticBody3D" parent="."]
-position = Vector3(-7.2,-.02,0)
+position = Vector3(-7.2,-0.02,0)
 [node name="Visual" type="MeshInstance3D" parent="./LeftSidewalk"]
 mesh = SubResource("SidewalkMesh")
 material_override = SubResource("SidewalkMat")
@@ -127,7 +127,7 @@ material_override = SubResource("SidewalkMat")
 shape = SubResource("SidewalkShape")
 
 [node name="RightSidewalk" type="StaticBody3D" parent="."]
-position = Vector3(7.2,-.02,0)
+position = Vector3(7.2,-0.02,0)
 [node name="Visual" type="MeshInstance3D" parent="./RightSidewalk"]
 mesh = SubResource("SidewalkMesh")
 material_override = SubResource("SidewalkMat")
@@ -441,52 +441,52 @@ mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="RoadMarking0" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,-31)
+position = Vector3(0,0.012,-31)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking1" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,-24)
+position = Vector3(0,0.012,-24)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking2" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,-17)
+position = Vector3(0,0.012,-17)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking3" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,-10)
+position = Vector3(0,0.012,-10)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking4" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,-3)
+position = Vector3(0,0.012,-3)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking5" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,4)
+position = Vector3(0,0.012,4)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking6" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,11)
+position = Vector3(0,0.012,11)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking7" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,18)
+position = Vector3(0,0.012,18)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking8" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,25)
+position = Vector3(0,0.012,25)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
 [node name="RoadMarking9" type="MeshInstance3D" parent="."]
-position = Vector3(0,.012,32)
+position = Vector3(0,0.012,32)
 mesh = SubResource("RoadMarkMesh")
 material_override = SubResource("RoadMarkMat")
 
@@ -507,7 +507,7 @@ material_override = SubResource("LampHeadMat")
 
 [node name="StreetLampLight0" type="OmniLight3D" parent="."]
 position = Vector3(-5.8,5.5,-10)
-light_color = Color(1,.68,.43,1)
+light_color = Color(1,0.68,0.43,1)
 light_energy = 2.0
 omni_range = 11.0
 omni_attenuation = 1.25
@@ -530,7 +530,7 @@ material_override = SubResource("LampHeadMat")
 
 [node name="StreetLampLight1" type="OmniLight3D" parent="."]
 position = Vector3(5.8,5.5,4)
-light_color = Color(1,.68,.43,1)
+light_color = Color(1,0.68,0.43,1)
 light_energy = 2.0
 omni_range = 11.0
 omni_attenuation = 1.25
@@ -553,7 +553,7 @@ material_override = SubResource("LampHeadMat")
 
 [node name="StreetLampLight2" type="OmniLight3D" parent="."]
 position = Vector3(-5.8,5.5,18)
-light_color = Color(1,.68,.43,1)
+light_color = Color(1,0.68,0.43,1)
 light_energy = 2.0
 omni_range = 11.0
 omni_attenuation = 1.25
@@ -561,8 +561,8 @@ shadow_enabled = true
 
 [node name="Moonlight" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-42,-28,0)
-light_color = Color(.48,.56,.78,1)
-light_energy = .32
+light_color = Color(0.48,0.56,0.78,1)
+light_energy = 0.32
 shadow_enabled = true
 directional_shadow_max_distance = 65.0
 
@@ -572,15 +572,15 @@ position = Vector3(0,1.2,-19.4)
 shape = SubResource("EntranceTriggerShape")
 
 [node name="Justin" type="CharacterBody3D" parent="."]
-position = Vector3(0,.05,19)
+position = Vector3(0,0.05,19)
 groups = [&"player"]
 script = ExtResource("2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Justin"]
-position = Vector3(0,.9,0)
+position = Vector3(0,0.9,0)
 shape = SubResource("JustinCapsule")
 [node name="CameraPivot" type="Node3D" parent="Justin"]
 position = Vector3(0,1.62,0)
 [node name="Camera3D" type="Camera3D" parent="Justin/CameraPivot"]
 current = true
 fov = 75.0
-near = .05
+near = 0.05
