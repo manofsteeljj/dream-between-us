@@ -16,6 +16,7 @@ func _ready() -> void:
 	_build_study_corner()
 	_build_storage_and_decor()
 	_add_warm_lighting()
+	_build_dream_door()
 
 func _material(color: Color, roughness: float = 0.82, metallic: float = 0.0) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -65,11 +66,17 @@ func _add_environment() -> void:
 	world.name = "ApartmentEnvironment"
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color(0.055, 0.065, 0.10)
+	environment.background_color = Color(0.025, 0.035, 0.065)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color(0.48, 0.43, 0.42)
-	environment.ambient_light_energy = 0.62
+	environment.ambient_light_color = Color(0.62, 0.59, 0.58)
+	environment.ambient_light_energy = 0.85
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_BG
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	environment.tonemap_exposure = 1.0
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.55
+	environment.glow_strength = 0.8
+	environment.glow_bloom = 0.08
 	world.environment = environment
 	add_child(world)
 
@@ -169,21 +176,112 @@ func _build_storage_and_decor() -> void:
 func _add_warm_lighting() -> void:
 	var key_light := get_node_or_null("DirectionalLight3D") as DirectionalLight3D
 	if key_light:
-		key_light.light_energy = 0.72
-		key_light.light_color = Color(0.78, 0.79, 0.86)
+		key_light.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
+		key_light.light_energy = 0.42
+		key_light.light_color = Color(0.72, 0.78, 1.0)
+		key_light.shadow_enabled = true
+		key_light.directional_shadow_max_distance = 28.0
+
+	var ceiling_fill := OmniLight3D.new()
+	ceiling_fill.name = "CeilingSoftFill"
+	ceiling_fill.position = Vector3(0.0, 3.25, 0.0)
+	ceiling_fill.light_color = Color(0.70, 0.78, 1.0)
+	ceiling_fill.light_energy = 0.8
+	ceiling_fill.omni_range = 12.0
+	add_child(ceiling_fill)
 
 	var bedside := OmniLight3D.new()
 	bedside.name = "BedsideWarmLight"
 	bedside.position = Vector3(-7.55, 2.0, -5.5)
-	bedside.light_color = Color(1.0, 0.66, 0.39)
-	bedside.light_energy = 1.35
-	bedside.omni_range = 7.0
+	bedside.light_color = Color(1.0, 0.63, 0.36)
+	bedside.light_energy = 1.6
+	bedside.omni_range = 6.0
 	add_child(bedside)
 
 	var desk_light := OmniLight3D.new()
 	desk_light.name = "DeskWarmLight"
 	desk_light.position = Vector3(4.4, 2.35, -5.8)
-	desk_light.light_color = Color(1.0, 0.78, 0.57)
-	desk_light.light_energy = 0.85
-	desk_light.omni_range = 5.0
+	desk_light.light_color = Color(1.0, 0.76, 0.52)
+	desk_light.light_energy = 1.25
+	desk_light.omni_range = 5.5
 	add_child(desk_light)
+
+func _build_dream_door() -> void:
+	var trigger := get_node_or_null("Dreamdoor") as Area3D
+	if trigger == null:
+		trigger = Area3D.new()
+		trigger.name = "Dreamdoor"
+		add_child(trigger)
+	trigger.position = Vector3(0.0, 0.0, -8.95)
+	trigger.monitoring = true
+	var trigger_shape := CollisionShape3D.new()
+	trigger_shape.name = "ProximityShape"
+	var area_box := BoxShape3D.new()
+	area_box.size = Vector3(3.4, 3.8, 2.6)
+	trigger_shape.shape = area_box
+	trigger.add_child(trigger_shape)
+
+	var frame_material := _material(Color(0.16, 0.19, 0.27), 0.35, 0.55)
+	var glow_material := StandardMaterial3D.new()
+	glow_material.albedo_color = Color(0.18, 0.65, 1.0)
+	glow_material.emission_enabled = true
+	glow_material.emission = Color(0.12, 0.62, 1.0)
+	glow_material.emission_energy_multiplier = 2.2
+	var door_material := _material(Color(0.045, 0.075, 0.13), 0.28, 0.25)
+
+	_box(trigger, "FrameLeft", Vector3(-1.28, 1.8, -0.22), Vector3(0.22, 3.65, 0.32), frame_material.albedo_color, 0.35)
+	_box(trigger, "FrameRight", Vector3(1.28, 1.8, -0.22), Vector3(0.22, 3.65, 0.32), frame_material.albedo_color, 0.35)
+	_box(trigger, "FrameTop", Vector3(0, 3.58, -0.22), Vector3(2.78, 0.22, 0.32), frame_material.albedo_color, 0.35)
+	var portal := MeshInstance3D.new()
+	portal.name = "PortalGlow"
+	var portal_mesh := QuadMesh.new()
+	portal_mesh.size = Vector2(2.35, 3.35)
+	portal.mesh = portal_mesh
+	portal.material_override = glow_material
+	portal.position = Vector3(0, 1.8, -0.05)
+	trigger.add_child(portal)
+
+	var hinge := Node3D.new()
+	hinge.name = "DoorHinge"
+	hinge.position = Vector3(-1.15, 0.0, 0.0)
+	trigger.add_child(hinge)
+	_box(hinge, "DoorPanel", Vector3(1.15, 1.75, 0.0), Vector3(2.3, 3.5, 0.16), door_material.albedo_color, 0.28)
+	_box(hinge, "DoorInset", Vector3(1.15, 1.75, 0.095), Vector3(1.95, 3.12, 0.025), Color(0.08, 0.14, 0.23), 0.3)
+	_box(hinge, "DoorHandle", Vector3(2.02, 1.65, 0.16), Vector3(0.06, 0.28, 0.08), Color(0.75, 0.66, 0.42), 0.25)
+
+	var portal_light := OmniLight3D.new()
+	portal_light.name = "PortalLight"
+	portal_light.position = Vector3(0, 1.8, 0.25)
+	portal_light.light_color = Color(0.18, 0.62, 1.0)
+	portal_light.light_energy = 0.0
+	portal_light.omni_range = 7.0
+	trigger.add_child(portal_light)
+
+	var animation := AnimationPlayer.new()
+	animation.name = "DoorAnimation"
+	trigger.add_child(animation)
+	trigger.set_meta("door_hinge_path", NodePath("DoorHinge"))
+	trigger.set_meta("portal_light_path", NodePath("PortalLight"))
+	trigger.set_meta("portal_path", NodePath("PortalGlow"))
+	trigger.body_entered.connect(_on_dream_door_near.bind(trigger))
+	trigger.set_meta("opening", false)
+
+func _on_dream_door_near(body: Node3D, trigger: Area3D) -> void:
+	if not body.is_in_group("player") and body.name != "Justin":
+		return
+	if trigger.get_meta("opening", false):
+		return
+	trigger.set_meta("opening", true)
+	var hinge := trigger.get_node("DoorHinge") as Node3D
+	var portal_light := trigger.get_node("PortalLight") as OmniLight3D
+	var portal := trigger.get_node("PortalGlow") as MeshInstance3D
+	var glow := portal.material_override as StandardMaterial3D
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(portal_light, "light_energy", 3.0, 0.55)
+	tween.tween_property(glow, "emission_energy_multiplier", 5.0, 0.55)
+	tween.tween_property(portal, "scale", Vector3(1.08, 1.08, 1.0), 0.55)
+	tween.chain().tween_property(hinge, "rotation:y", deg_to_rad(-100.0), 0.9)
+	tween.tween_callback(func() -> void:
+		get_tree().change_scene_to_file("res://chapters/world.tscn")
+	).set_delay(1.65)
