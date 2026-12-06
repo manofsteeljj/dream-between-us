@@ -15,8 +15,11 @@ func _build_screen() -> void:
 	var title := Label.new()
 	title.text = "PROLOGUE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.position = Vector2(0, 70)
-	title.size = Vector2(1280, 35)
+	title.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	title.offset_left = 0
+	title.offset_right = 0
+	title.offset_top = 70
+	title.offset_bottom = 105
 	title.add_theme_font_size_override("font_size", 13)
 	title.add_theme_color_override("font_color", Color(0.55, 0.58, 0.66))
 	add_child(title)
