@@ -3,7 +3,7 @@ const NEXT_SCENE := "res://chapters/distorted_apartment.tscn"
 var cards: Array[Dictionary] = [
 	{"tag":"A MEMORY","text":"They once shared everything: their plans, little jokes, late-night conversations, and dreams for the future."},
 	{"tag":"A MEMORY","text":"Ordinary evenings became favorite stories. They laughed over little things and imagined the life they would build together."},
-	{"tag":"SAM","text":"I miss the person I used to talk to. Sometimes, I feel like I'm in a relationship with someone who's no longer here."}
+	{"tag":"IRIS","text":"I miss the person I used to talk to. Sometimes, I feel like I'm in a relationship with someone who's no longer here."}
 ]
 var index := 0
 var tag: Label
