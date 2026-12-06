@@ -191,6 +191,8 @@ func _add_city_block_variation() -> void:
 	# placing a lamp on every corner or crowding the sidewalk.
 	_add_street_lamp("StreetLamp_ExtendedA", Vector3(-10.4, 0.0, -28.0), 2.0)
 	_add_street_lamp("StreetLamp_ExtendedB", Vector3(10.4, 0.0, -53.0), 1.7)
+	_add_parked_car("ParkedCar_ExtendedA", Vector3(-4.5, 0.1, -13.0), Color(0.28, 0.16, 0.12))
+	_add_parked_car("ParkedCar_ExtendedB", Vector3(4.5, 0.1, -39.0), Color(0.18, 0.22, 0.25))
 
 
 func _add_street_lamp(lamp_name: String, at: Vector3, energy: float) -> void:
@@ -236,3 +238,52 @@ func _add_street_lamp(lamp_name: String, at: Vector3, energy: float) -> void:
 	light.omni_range = 13.0
 	light.shadow_enabled = true
 	lamp.add_child(light)
+
+
+func _add_parked_car(car_name: String, at: Vector3, paint_color: Color) -> void:
+	var car := StaticBody3D.new()
+	car.name = car_name
+	car.position = at
+	add_child(car)
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = paint_color
+	paint.metallic = 0.42
+	paint.roughness = 0.34
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.035, 0.07, 0.10)
+	glass.metallic = 0.28
+	glass.roughness = 0.22
+	var rubber := StandardMaterial3D.new()
+	rubber.albedo_color = Color(0.018, 0.02, 0.024)
+	var body := MeshInstance3D.new()
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(1.9, 0.72, 4.1)
+	body.mesh = body_mesh
+	body.material_override = paint
+	body.position.y = 0.72
+	car.add_child(body)
+	var cabin := MeshInstance3D.new()
+	var cabin_mesh := BoxMesh.new()
+	cabin_mesh.size = Vector3(1.52, 0.72, 2.0)
+	cabin.mesh = cabin_mesh
+	cabin.material_override = glass
+	cabin.position = Vector3(0.0, 1.38, -0.12)
+	car.add_child(cabin)
+	for x in [-0.98, 0.98]:
+		for z in [-1.28, 1.28]:
+			var wheel := MeshInstance3D.new()
+			var wheel_mesh := CylinderMesh.new()
+			wheel_mesh.top_radius = 0.32
+			wheel_mesh.bottom_radius = 0.32
+			wheel_mesh.height = 0.2
+			wheel.mesh = wheel_mesh
+			wheel.material_override = rubber
+			wheel.position = Vector3(x, 0.36, z)
+			wheel.rotation.z = deg_to_rad(90.0)
+			car.add_child(wheel)
+	var collision := CollisionShape3D.new()
+	var collision_box := BoxShape3D.new()
+	collision_box.size = Vector3(2.0, 1.55, 4.35)
+	collision.shape = collision_box
+	collision.position.y = 0.82
+	car.add_child(collision)
