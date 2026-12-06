@@ -9,6 +9,11 @@ const FABRIC := Color(0.47, 0.48, 0.52)
 const CREAM := Color(0.82, 0.76, 0.66)
 const WALL := Color(0.56, 0.51, 0.48)
 
+var story_player: CharacterBody3D
+var story_hint: Label
+var photo_seen := false
+var story_message_until := 0
+
 func _ready() -> void:
 	_apply_room_materials()
 	_add_environment()
@@ -17,6 +22,8 @@ func _ready() -> void:
 	_build_storage_and_decor()
 	_add_warm_lighting()
 	_build_dream_door()
+	_build_entry_doorway()
+	_setup_story_progression()
 
 func _material(color: Color, roughness: float = 0.82, metallic: float = 0.0) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -166,6 +173,8 @@ func _build_storage_and_decor() -> void:
 	_box(self, "MemoryPhotoFrame", Vector3(4.4, 2.55, -7.0), Vector3(1.25, 0.9, 0.10), WOOD_DARK)
 	_box(self, "MemoryPhotoMat", Vector3(4.4, 2.55, -6.94), Vector3(1.08, 0.73, 0.025), CREAM)
 	_box(self, "MemoryPhotoImage", Vector3(4.4, 2.55, -6.92), Vector3(0.92, 0.57, 0.02), Color(0.31, 0.39, 0.43))
+	var photo_tear := _box(self, "PhotographTear", Vector3(4.4, 2.55, -6.935), Vector3(0.78, 0.018, 0.018), Color(0.91, 0.87, 0.79), 0.9)
+	photo_tear.rotation.z = deg_to_rad(5.0)
 
 	# Small plant to soften the desk corner.
 	_cylinder(self, "PlantPot", Vector3(6.0, 1.34, -6.0), 0.22, 0.34, Color(0.48, 0.28, 0.22))
@@ -294,3 +303,67 @@ func _on_dream_door_near(body: Node3D, trigger: Area3D) -> void:
 	tween.tween_callback(func() -> void:
 		get_tree().change_scene_to_file("res://chapters/world.tscn")
 	).set_delay(1.65)
+
+
+func _build_entry_doorway() -> void:
+	_box(self, "EntryFrameLeft", Vector3(-1.82, 1.55, 9.55), Vector3(0.18, 3.1, 0.28), WOOD_DARK)
+	_box(self, "EntryFrameRight", Vector3(1.82, 1.55, 9.55), Vector3(0.18, 3.1, 0.28), WOOD_DARK)
+	_box(self, "EntryFrameTop", Vector3(0.0, 3.08, 9.55), Vector3(3.8, 0.18, 0.28), WOOD_DARK)
+	var open_door := Node3D.new()
+	open_door.name = "ApartmentEntryDoor"
+	open_door.position = Vector3(-1.72, 0.0, 9.55)
+	add_child(open_door)
+	_box(open_door, "DoorPanel", Vector3(0.86, 1.5, 0.0), Vector3(1.72, 3.0, 0.12), WOOD_MID)
+	open_door.rotation.y = deg_to_rad(-62.0)
+
+func _setup_story_progression() -> void:
+	story_player = get_node_or_null("Justin") as CharacterBody3D
+	if story_player:
+		story_player.position = Vector3(0.0, 0.05, 7.0)
+	var layer := CanvasLayer.new()
+	layer.name = "StoryInteractionUI"
+	add_child(layer)
+	story_hint = Label.new()
+	story_hint.anchor_left = 0.12
+	story_hint.anchor_right = 0.88
+	story_hint.anchor_top = 0.82
+	story_hint.anchor_bottom = 0.94
+	story_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	story_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	story_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	story_hint.add_theme_font_size_override("font_size", 19)
+	story_hint.add_theme_color_override("font_color", Color(0.93, 0.88, 0.82))
+	layer.add_child(story_hint)
+
+func _process(_delta: float) -> void:
+	if story_player == null or not is_instance_valid(story_player) or story_hint == null:
+		return
+	if Time.get_ticks_msec() < story_message_until:
+		return
+	var player_xz := Vector2(story_player.global_position.x, story_player.global_position.z)
+	var photo_distance := player_xz.distance_to(Vector2(4.4, -5.8))
+	var bed_distance := player_xz.distance_to(Vector2(-5.5, -5.5))
+	if not photo_seen and photo_distance < 3.2:
+		story_hint.text = "PRESS E TO INSPECT THE PHOTOGRAPH"
+	elif photo_seen and bed_distance < 3.2:
+		story_hint.text = "PRESS E TO LIE DOWN AND SLEEP"
+	else:
+		story_hint.text = "Explore your apartment"
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E):
+		return
+	if story_player == null or story_hint == null:
+		return
+	var player_xz := Vector2(story_player.global_position.x, story_player.global_position.z)
+	if not photo_seen and player_xz.distance_to(Vector2(4.4, -5.8)) < 3.2:
+		photo_seen = true
+		_show_story_message("The photograph has a small tear across the middle. Sam once asked Justin to repair it. He remembers promising he would — but he never did.", 7.0)
+	elif photo_seen and player_xz.distance_to(Vector2(-5.5, -5.5)) < 3.2:
+		_show_story_message("Exhausted, Justin finally closes his eyes...", 2.0)
+		await get_tree().create_timer(2.0).timeout
+		get_tree().change_scene_to_file("res://chapters/memory_sequence.tscn")
+
+func _show_story_message(message: String, duration: float) -> void:
+	story_hint.text = message
+	story_message_until = Time.get_ticks_msec() + int(duration * 1000.0)
