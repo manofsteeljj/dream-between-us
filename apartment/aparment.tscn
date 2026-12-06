@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bryxgdgi6e5rn"]
+[gd_scene load_steps=19 format=3 uid="uid://bryxgdgi6e5rn"]
 
 [ext_resource type="Script" uid="uid://buyvvyukxhsu8" path="res://apartment/code/justin.gd" id="1_apbky"]
 [ext_resource type="Script" path="res://apartment/apartment_dressing.gd" id="2_dressing"]
