@@ -22,7 +22,7 @@ albedo_color = Color(0.055, 0.065, 0.085, 1)
 roughness = 0.9
 
 [sub_resource type="BoxMesh" id="SidewalkMesh"]
-size = Vector3(2.4, 0.3, 70)
+size = Vector3(3.4, 0.3, 70)
 [sub_resource type="StandardMaterial3D" id="SidewalkMat"]
 albedo_color = Color(0.22, 0.23, 0.25, 1)
 roughness = 0.9
@@ -156,13 +156,13 @@ mesh = SubResource("RoadMesh")
 material_override = SubResource("RoadMat")
 
 [node name="LeftSidewalk" type="StaticBody3D" parent="."]
-position = Vector3(-7.2,-0.15,0)
+position = Vector3(-7.7,-0.15,0)
 [node name="Visual" type="MeshInstance3D" parent="./LeftSidewalk"]
 mesh = SubResource("SidewalkMesh")
 material_override = SubResource("SidewalkMat")
 
 [node name="RightSidewalk" type="StaticBody3D" parent="."]
-position = Vector3(7.2,-0.15,0)
+position = Vector3(7.7,-0.15,0)
 [node name="Visual" type="MeshInstance3D" parent="./RightSidewalk"]
 mesh = SubResource("SidewalkMesh")
 material_override = SubResource("SidewalkMat")
@@ -605,7 +605,7 @@ position = Vector3(0,1.2,-19.4)
 shape = SubResource("EntranceTriggerShape")
 
 [node name="Justin" type="CharacterBody3D" parent="."]
-position = Vector3(0,0.05,19)
+position = Vector3(-7.7,0.05,19)
 groups = [&"player"]
 script = ExtResource("2")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Justin"]
