@@ -17,7 +17,6 @@ var story_message_until := 0
 
 func _ready() -> void:
 	_apply_room_materials()
-	_build_dream_door()
 	_build_entry_doorway()
 	_setup_story_progression()
 
@@ -210,96 +209,6 @@ func _add_warm_lighting() -> void:
 	desk_light.light_energy = 1.25
 	desk_light.omni_range = 5.5
 	add_child(desk_light)
-
-func _build_dream_door() -> void:
-	var trigger := get_node_or_null("Dreamdoor") as Area3D
-	if trigger == null:
-		trigger = Area3D.new()
-		trigger.name = "Dreamdoor"
-		add_child(trigger)
-	trigger.position = Vector3(0.0, 0.0, -8.95)
-	trigger.monitoring = true
-	var trigger_shape := CollisionShape3D.new()
-	trigger_shape.name = "ProximityShape"
-	var area_box := BoxShape3D.new()
-	area_box.size = Vector3(3.4, 3.8, 2.6)
-	trigger_shape.shape = area_box
-	trigger.add_child(trigger_shape)
-
-	var frame_material := _material(Color(0.16, 0.19, 0.27), 0.35, 0.55)
-	var glow_material := StandardMaterial3D.new()
-	glow_material.albedo_color = Color(0.18, 0.65, 1.0)
-	glow_material.emission_enabled = true
-	glow_material.emission = Color(0.12, 0.62, 1.0)
-	glow_material.emission_energy_multiplier = 2.2
-	var door_material := _material(Color(0.045, 0.075, 0.13), 0.28, 0.25)
-
-	_box(trigger, "FrameLeft", Vector3(-1.28, 1.8, -0.22), Vector3(0.22, 3.65, 0.32), frame_material.albedo_color, 0.35)
-	_box(trigger, "FrameRight", Vector3(1.28, 1.8, -0.22), Vector3(0.22, 3.65, 0.32), frame_material.albedo_color, 0.35)
-	_box(trigger, "FrameTop", Vector3(0, 3.58, -0.22), Vector3(2.78, 0.22, 0.32), frame_material.albedo_color, 0.35)
-	var portal := MeshInstance3D.new()
-	portal.name = "PortalGlow"
-	var portal_mesh := QuadMesh.new()
-	portal_mesh.size = Vector2(2.35, 3.35)
-	portal.mesh = portal_mesh
-	portal.material_override = glow_material
-	portal.position = Vector3(0, 1.8, -0.05)
-	trigger.add_child(portal)
-
-	var hinge := Node3D.new()
-	hinge.name = "DoorHinge"
-	hinge.position = Vector3(-1.15, 0.0, 0.0)
-	trigger.add_child(hinge)
-	_box(hinge, "DoorPanel", Vector3(1.15, 1.75, 0.0), Vector3(2.3, 3.5, 0.16), door_material.albedo_color, 0.28)
-	_box(hinge, "DoorInset", Vector3(1.15, 1.75, 0.095), Vector3(1.95, 3.12, 0.025), Color(0.08, 0.14, 0.23), 0.3)
-	_box(hinge, "DoorHandle", Vector3(2.02, 1.65, 0.16), Vector3(0.06, 0.28, 0.08), Color(0.75, 0.66, 0.42), 0.25)
-	var door_body := StaticBody3D.new()
-	door_body.name = "DoorPhysics"
-	hinge.add_child(door_body)
-	var door_collision := CollisionShape3D.new()
-	var door_shape := BoxShape3D.new()
-	door_shape.size = Vector3(2.3, 3.5, 0.16)
-	door_collision.shape = door_shape
-	door_collision.position = Vector3(1.15, 1.75, 0.0)
-	door_body.add_child(door_collision)
-
-	var portal_light := OmniLight3D.new()
-	portal_light.name = "PortalLight"
-	portal_light.position = Vector3(0, 1.8, 0.25)
-	portal_light.light_color = Color(0.18, 0.62, 1.0)
-	portal_light.light_energy = 0.0
-	portal_light.omni_range = 7.0
-	trigger.add_child(portal_light)
-
-	var animation := AnimationPlayer.new()
-	animation.name = "DoorAnimation"
-	trigger.add_child(animation)
-	trigger.set_meta("door_hinge_path", NodePath("DoorHinge"))
-	trigger.set_meta("portal_light_path", NodePath("PortalLight"))
-	trigger.set_meta("portal_path", NodePath("PortalGlow"))
-	trigger.body_entered.connect(_on_dream_door_near.bind(trigger))
-	trigger.set_meta("opening", false)
-
-func _on_dream_door_near(body: Node3D, trigger: Area3D) -> void:
-	if not body.is_in_group("player") and body.name != "Justin":
-		return
-	if trigger.get_meta("opening", false):
-		return
-	trigger.set_meta("opening", true)
-	var hinge := trigger.get_node("DoorHinge") as Node3D
-	var portal_light := trigger.get_node("PortalLight") as OmniLight3D
-	var portal := trigger.get_node("PortalGlow") as MeshInstance3D
-	var glow := portal.material_override as StandardMaterial3D
-	var tween := create_tween()
-	tween.set_parallel(true)
-	tween.tween_property(portal_light, "light_energy", 3.0, 0.55)
-	tween.tween_property(glow, "emission_energy_multiplier", 5.0, 0.55)
-	tween.tween_property(portal, "scale", Vector3(1.08, 1.08, 1.0), 0.55)
-	tween.chain().tween_property(hinge, "rotation:y", deg_to_rad(-100.0), 0.9)
-	tween.tween_callback(func() -> void:
-		get_tree().change_scene_to_file("res://chapters/world.tscn")
-	).set_delay(1.65)
-
 
 func _build_entry_doorway() -> void:
 	_box(self, "EntryFrameLeft", Vector3(-1.82, 1.55, 9.55), Vector3(0.18, 3.1, 0.28), WOOD_DARK)
