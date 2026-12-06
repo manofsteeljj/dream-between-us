@@ -47,16 +47,48 @@ func _build_hud() -> void:
 	fade.tween_property(narration, "modulate:a", 1.0, 1.0)
 	fade.tween_interval(3.0)
 	fade.tween_property(narration, "modulate:a", 0.0, 1.2)
-	var hint := Label.new()
-	hint.text = "WASD TO WALK  •  MOUSE TO LOOK  •  REACH YOUR APARTMENT"
-	hint.anchor_top = 1.0
-	hint.anchor_bottom = 1.0
-	hint.offset_left = 38
-	hint.offset_top = -48
-	hint.offset_bottom = -20
-	hint.add_theme_font_size_override("font_size", 11)
-	hint.add_theme_color_override("font_color", Color(0.72, 0.73, 0.78))
-	layer.add_child(hint)
+	# Life-is-Strange-inspired objective/control toast instead of tiny permanent HUD text.
+	var toast := PanelContainer.new()
+	toast.name = "ControlNotification"
+	toast.anchor_left = 0.0
+	toast.anchor_top = 1.0
+	toast.anchor_right = 0.0
+	toast.anchor_bottom = 1.0
+	toast.offset_left = 38
+	toast.offset_top = -112
+	toast.offset_right = 390
+	toast.offset_bottom = -34
+	var toast_style := StyleBoxFlat.new()
+	toast_style.bg_color = Color(0.035, 0.045, 0.075, 0.88)
+	toast_style.border_color = Color(0.55, 0.68, 0.86, 0.5)
+	toast_style.set_border_width_all(1)
+	toast_style.content_margin_left = 16
+	toast_style.content_margin_right = 16
+	toast_style.content_margin_top = 10
+	toast_style.content_margin_bottom = 10
+	toast_style.corner_radius_top_left = 4
+	toast_style.corner_radius_top_right = 4
+	toast_style.corner_radius_bottom_left = 4
+	toast_style.corner_radius_bottom_right = 4
+	toast.add_theme_stylebox_override("panel", toast_style)
+	layer.add_child(toast)
+	var toast_text := VBoxContainer.new()
+	toast.add_child(toast_text)
+	var toast_title := Label.new()
+	toast_title.text = "NEW OBJECTIVE"
+	toast_title.add_theme_font_size_override("font_size", 10)
+	toast_title.add_theme_color_override("font_color", Color(0.62, 0.76, 0.94))
+	toast_text.add_child(toast_title)
+	var toast_body := Label.new()
+	toast_body.text = "WASD  Move     •     Mouse  Look"
+	toast_body.add_theme_font_size_override("font_size", 13)
+	toast_body.add_theme_color_override("font_color", Color(0.94, 0.95, 0.98))
+	toast_text.add_child(toast_body)
+	var toast_fade := create_tween()
+	toast.modulate.a = 0.0
+	toast_fade.tween_property(toast, "modulate:a", 1.0, 0.45)
+	toast_fade.tween_interval(7.0)
+	toast_fade.tween_property(toast, "modulate:a", 0.0, 0.8)
 
 func _build_opening_phone() -> void:
 	# The phone is a real 3D prop attached to Justin's camera and held by his 3D hand.
