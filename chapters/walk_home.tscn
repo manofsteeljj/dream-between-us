@@ -60,6 +60,12 @@ roughness = 0.9
 [sub_resource type="BoxMesh" id="SidewalkMesh"]
 size = Vector3(3.4, 0.3, 140)
 
+[sub_resource type="BoxMesh" id="RightSidewalkSouthSegmentMesh"]
+size = Vector3(3.4, 0.3, 34)
+
+[sub_resource type="BoxMesh" id="RightSidewalkNorthSegmentMesh"]
+size = Vector3(3.4, 0.3, 94)
+
 [sub_resource type="BoxMesh" id="ApartmentWalkMesh"]
 size = Vector3(4.5, 0.3, 5.5)
 
@@ -401,8 +407,19 @@ mesh = SubResource("SidewalkMesh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.15, 0)
 
 [node name="Visual" type="MeshInstance3D" parent="RightSidewalk" unique_id=1117345733]
+visible = false
 material_override = SubResource("SidewalkMat")
 mesh = SubResource("SidewalkMesh")
+
+[node name="RightSidewalk_BeforeIntersection" type="MeshInstance3D" parent="."]
+position = Vector3(7.7,-0.15,-53)
+mesh = SubResource("RightSidewalkSouthSegmentMesh")
+material_override = SubResource("SidewalkMat")
+
+[node name="RightSidewalk_AfterIntersection" type="MeshInstance3D" parent="."]
+position = Vector3(7.7,-0.15,23)
+mesh = SubResource("RightSidewalkNorthSegmentMesh")
+material_override = SubResource("SidewalkMat")
 
 [node name="ApartmentWalkway" type="StaticBody3D" parent="." unique_id=1733726824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, -0.15, -36.1)
