@@ -78,53 +78,29 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var sleeve := _make_material(Color(0.10, 0.14, 0.20))
 	var phone_frame := _make_material(Color(0.018, 0.022, 0.03))
 
-	# Simplified, connected first-person grip. The palm and curled fingers sit
-	# behind the handset; only the thumb overlaps the front edge. This avoids
-	# the detached, floating primitive shapes from the previous version.
+	# Minimal mitten-style hand: one smooth hand shape, no modeled fingers.
+	# The wrist overlaps the palm so it reads as one continuous arm/hand silhouette.
 	var forearm := MeshInstance3D.new()
 	forearm.name = "JustinForearm"
 	var forearm_mesh := CapsuleMesh.new()
-	forearm_mesh.radius = 0.065
-	forearm_mesh.height = 0.48
+	forearm_mesh.radius = 0.068
+	forearm_mesh.height = 0.42
 	forearm.mesh = forearm_mesh
 	forearm.material_override = sleeve
-	forearm.position = Vector3(0.24, -0.40, -0.22)
-	forearm.rotation = Vector3(0.0, 0.0, deg_to_rad(-18.0))
+	forearm.position = Vector3(0.205, -0.39, -0.20)
+	forearm.rotation = Vector3(0.0, 0.0, deg_to_rad(-14.0))
 	rig.add_child(forearm)
 
-	var palm := MeshInstance3D.new()
-	palm.name = "JustinPalm"
-	var palm_mesh := SphereMesh.new()
-	palm_mesh.radius = 0.5
-	palm_mesh.height = 1.0
-	palm.mesh = palm_mesh
-	palm.scale = Vector3(0.105, 0.17, 0.065)
-	palm.material_override = skin
-	palm.position = Vector3(0.19, -0.12, -0.205)
-	rig.add_child(palm)
-
-	for finger_index in range(3):
-		var finger := MeshInstance3D.new()
-		finger.name = "JustinFinger%d" % finger_index
-		var finger_mesh := CapsuleMesh.new()
-		finger_mesh.radius = 0.026
-		finger_mesh.height = 0.13
-		finger.mesh = finger_mesh
-		finger.material_override = skin
-		finger.position = Vector3(0.205, 0.12 - float(finger_index) * 0.105, -0.205)
-		finger.rotation = Vector3(0.0, 0.0, deg_to_rad(-8.0))
-		rig.add_child(finger)
-
-	var thumb := MeshInstance3D.new()
-	thumb.name = "JustinThumb"
-	var thumb_mesh := CapsuleMesh.new()
-	thumb_mesh.radius = 0.03
-	thumb_mesh.height = 0.16
-	thumb.mesh = thumb_mesh
-	thumb.material_override = skin
-	thumb.position = Vector3(-0.185, -0.19, -0.075)
-	thumb.rotation = Vector3(0.0, 0.0, deg_to_rad(-42.0))
-	rig.add_child(thumb)
+	var mitten := MeshInstance3D.new()
+	mitten.name = "JustinMittenHand"
+	var mitten_mesh := CapsuleMesh.new()
+	mitten_mesh.radius = 0.105
+	mitten_mesh.height = 0.30
+	mitten.mesh = mitten_mesh
+	mitten.material_override = skin
+	mitten.position = Vector3(0.15, -0.13, -0.19)
+	mitten.rotation = Vector3(0.0, 0.0, deg_to_rad(-10.0))
+	rig.add_child(mitten)
 
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
