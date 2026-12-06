@@ -348,12 +348,6 @@ material_override = SubResource("SidewalkMat")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RightTurnSidewalk_South"]
 shape = SubResource("BranchSidewalkShape")
 
-[node name="Visual" type="MeshInstance3D" parent="ApartmentWalkway"]
-mesh = SubResource("ApartmentWalkMesh")
-material_override = SubResource("SidewalkMat")
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ApartmentWalkway"]
-shape = SubResource("ApartmentWalkShape")
-
 [node name="RightTurnCrosswalk_1" type="MeshInstance3D" parent="."]
 position = Vector3(8.00,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
