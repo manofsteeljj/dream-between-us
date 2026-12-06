@@ -248,6 +248,15 @@ func _build_dream_door() -> void:
 	_box(hinge, "DoorPanel", Vector3(1.15, 1.75, 0.0), Vector3(2.3, 3.5, 0.16), door_material.albedo_color, 0.28)
 	_box(hinge, "DoorInset", Vector3(1.15, 1.75, 0.095), Vector3(1.95, 3.12, 0.025), Color(0.08, 0.14, 0.23), 0.3)
 	_box(hinge, "DoorHandle", Vector3(2.02, 1.65, 0.16), Vector3(0.06, 0.28, 0.08), Color(0.75, 0.66, 0.42), 0.25)
+	var door_body := StaticBody3D.new()
+	door_body.name = "DoorPhysics"
+	hinge.add_child(door_body)
+	var door_collision := CollisionShape3D.new()
+	var door_shape := BoxShape3D.new()
+	door_shape.size = Vector3(2.3, 3.5, 0.16)
+	door_collision.shape = door_shape
+	door_collision.position = Vector3(1.15, 1.75, 0.0)
+	door_body.add_child(door_collision)
 
 	var portal_light := OmniLight3D.new()
 	portal_light.name = "PortalLight"
