@@ -244,10 +244,9 @@ scale_max = 1.25
 albedo_color = Color(0.62,0.74,0.88,0.82)
 transparency = 1
 shading_mode = 0
-billboard_mode = 1
 emission_enabled = true
 emission = Color(0.20,0.28,0.38,1)
-emission_energy_multiplier = 0.45
+
 
 [sub_resource type="QuadMesh" id="RainQuad"]
 size = Vector2(0.035,0.85)
