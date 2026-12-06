@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=3]
+[gd_scene load_steps=82 format=3]
 
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -9,8 +9,10 @@ background_color = Color(0.012, 0.018, 0.035, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.42, 0.48, 0.62, 1)
 ambient_light_energy = 0.68
+ambient_light_energy = 1.15
 tonemap_mode = 3
 tonemap_exposure = 1.05
+tonemap_exposure = 1.3
 glow_enabled = true
 glow_intensity = 0.28
 glow_strength = 0.65
@@ -220,11 +222,47 @@ size = Vector3(28,0.3,12)
 size = Vector3(4.5,0.3,5.5)
 [sub_resource type="BoxShape3D" id="ApartmentWalkShape"]
 size = Vector3(4.5,0.3,5.5)
+[sub_resource type="BoxMesh" id="BranchSidewalkMesh"]
+size = Vector3(28,0.3,3.4)
+[sub_resource type="BoxShape3D" id="BranchSidewalkShape"]
+size = Vector3(28,0.3,3.4)
+[sub_resource type="BoxMesh" id="RainStreakMesh"]
+size = Vector3(0.025,0.8,0.025)
+[sub_resource type="StandardMaterial3D" id="RainStreakMat"]
+albedo_color = Color(0.55,0.68,0.82,0.65)
+transparency = 1
+shading_mode = 0
+[sub_resource type="ParticleProcessMaterial" id="RainProcess"]
+emission_shape = 3
+emission_box_extents = Vector3(14,1,72)
+direction = Vector3(0,-1,0)
+spread = 4.0
+initial_velocity_min = 19.0
+initial_velocity_max = 25.0
+gravity = Vector3(0,-1.5,0)
+scale_min = 0.7
+scale_max = 1.25
+[sub_resource type="QuadMesh" id="RainQuad"]
+size = Vector2(0.035,0.85)
+[sub_resource type="StandardMaterial3D" id="RainMaterial"]
+albedo_color = Color(0.62,0.74,0.88,0.72)
+transparency = 1
+shading_mode = 0
+
 
 [node name="WalkHome" type="Node3D"]
 script = ExtResource("1")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("StreetEnvironment")
+[node name="RainfallParticles" type="GPUParticles3D" parent="."]
+position = Vector3(0,11,0)
+amount = 1800
+lifetime = 1.6
+preprocess = 1.6
+visibility_aabb = AABB(-18,-14,-78,36,28,156)
+process_material = SubResource("RainProcess")
+draw_pass_1 = SubResource("RainQuad")
+
 
 
 [node name="StreetGround" type="StaticBody3D" parent="."]
@@ -261,6 +299,21 @@ shape = SubResource("CornerRoadShape")
 
 
 [node name="ApartmentWalkway" type="StaticBody3D" parent="."]
+[node name="BranchSidewalkNear" type="StaticBody3D" parent="."]
+position = Vector3(14,-0.15,-36.7)
+[node name="Visual" type="MeshInstance3D" parent="BranchSidewalkNear"]
+mesh = SubResource("BranchSidewalkMesh")
+material_override = SubResource("SidewalkMat")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BranchSidewalkNear"]
+shape = SubResource("BranchSidewalkShape")
+[node name="BranchSidewalkFar" type="StaticBody3D" parent="."]
+position = Vector3(14,-0.15,-21.3)
+[node name="Visual" type="MeshInstance3D" parent="BranchSidewalkFar"]
+mesh = SubResource("BranchSidewalkMesh")
+material_override = SubResource("SidewalkMat")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BranchSidewalkFar"]
+shape = SubResource("BranchSidewalkShape")
+
 position = Vector3(28,-0.15,-36.1)
 [node name="Visual" type="MeshInstance3D" parent="ApartmentWalkway"]
 mesh = SubResource("ApartmentWalkMesh")
@@ -695,9 +748,9 @@ material_override = SubResource("LampHeadMat")
 
 [node name="StreetLampLight0" type="OmniLight3D" parent="."]
 position = Vector3(-5.8,5.5,-10)
-light_color = Color(0.48,0.66,1.0,1)
-light_energy = 2.6
-omni_range = 11.0
+light_color = Color(0.48,0.65,0.9,1)
+light_energy = 3.8
+omni_range = 22.0
 omni_attenuation = 1.25
 shadow_enabled = true
 
@@ -718,9 +771,9 @@ material_override = SubResource("LampHeadMat")
 
 [node name="StreetLampLight1" type="OmniLight3D" parent="."]
 position = Vector3(5.8,5.5,4)
-light_color = Color(1,0.68,0.43,1)
-light_energy = 2.0
-omni_range = 11.0
+light_color = Color(0.48,0.65,0.9,1)
+light_energy = 3.8
+omni_range = 22.0
 omni_attenuation = 1.25
 shadow_enabled = true
 
@@ -740,6 +793,7 @@ mesh = SubResource("LampHeadMesh")
 material_override = SubResource("LampHeadMat")
 
 [node name="StreetLampLight2" type="OmniLight3D" parent="."]
+
 position = Vector3(-5.8,5.5,18)
 light_color = Color(1,0.68,0.43,1)
 light_energy = 2.0
@@ -1209,3 +1263,547 @@ material_override = SubResource("PowerCableMat")
 position = Vector3(8.95,7.38,19)
 mesh = SubResource("PowerCableMesh")
 material_override = SubResource("PowerCableMat")
+
+
+[node name="PoleLight0L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,-16)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight0R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,-16)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight1L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,-2)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight1R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,-2)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight2L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,12)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight2R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,12)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight3L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,26)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight3R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,26)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="CornerStreetLight" type="OmniLight3D" parent="."]
+position = Vector3(20,5.8,-29)
+light_color = Color(0.58,0.72,1,1)
+light_energy = 3.6
+omni_range = 22.0
+shadow_enabled = false
+
+
+[node name="PoleLight0L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,-16)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight0R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,-16)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight1L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,-2)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight1R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,-2)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight2L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,12)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight2R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,12)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight3L" type="OmniLight3D" parent="."]
+position = Vector3(-8.95,6.8,26)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="PoleLight3R" type="OmniLight3D" parent="."]
+position = Vector3(8.95,6.8,26)
+light_color = Color(0.48,0.67,0.95,1)
+light_energy = 2.4
+omni_range = 17.0
+omni_attenuation = 1.4
+shadow_enabled = false
+
+[node name="CornerStreetLight" type="OmniLight3D" parent="."]
+position = Vector3(20,5.8,-29)
+light_color = Color(0.58,0.72,1,1)
+light_energy = 3.6
+omni_range = 22.0
+shadow_enabled = false
+
+[node name="ShopA" type="StaticBody3D" parent="."]
+position = Vector3(-13,4,-59)
+scale = Vector3(1.05,1.0,1.15)
+[node name="Visual" type="MeshInstance3D" parent="ShopA"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat3")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShopA"]
+shape = SubResource("BuildingShape")
+[node name="ShopAFacade" type="MeshInstance3D" parent="."]
+position = Vector3(-9.42,4,-59)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat3")
+
+[node name="ShopAWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,-61)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopAWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,-61)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopAWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,-61)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopAWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,-57)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopAWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,-57)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopAWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,-57)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseA" type="StaticBody3D" parent="."]
+position = Vector3(13,4,-59)
+scale = Vector3(0.88,1.18,0.95)
+[node name="Visual" type="MeshInstance3D" parent="HouseA"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat2")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseA"]
+shape = SubResource("BuildingShape")
+[node name="HouseAFacade" type="MeshInstance3D" parent="."]
+position = Vector3(9.42,4,-59)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat2")
+
+[node name="HouseAWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,-61)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseAWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,-61)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseAWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,-61)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseAWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,-57)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseAWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,-57)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseAWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,-57)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseB" type="StaticBody3D" parent="."]
+position = Vector3(-13,4,-41)
+scale = Vector3(0.92,0.92,1.05)
+[node name="Visual" type="MeshInstance3D" parent="HouseB"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat5")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseB"]
+shape = SubResource("BuildingShape")
+[node name="HouseBFacade" type="MeshInstance3D" parent="."]
+position = Vector3(-9.42,4,-41)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat3")
+
+[node name="HouseBWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,-43)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseBWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,-43)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseBWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,-43)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseBWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,-39)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseBWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,-39)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseBWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,-39)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopB" type="StaticBody3D" parent="."]
+position = Vector3(13,4,-43)
+scale = Vector3(1.12,1.1,0.9)
+[node name="Visual" type="MeshInstance3D" parent="ShopB"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat6")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShopB"]
+shape = SubResource("BuildingShape")
+[node name="ShopBFacade" type="MeshInstance3D" parent="."]
+position = Vector3(9.42,4,-43)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat2")
+
+[node name="ShopBWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,-45)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopBWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,-45)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopBWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,-45)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopBWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,-41)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopBWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,-41)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopBWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,-41)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseC" type="StaticBody3D" parent="."]
+position = Vector3(-13,4,44)
+scale = Vector3(1.0,1.22,0.9)
+[node name="Visual" type="MeshInstance3D" parent="HouseC"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat4")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseC"]
+shape = SubResource("BuildingShape")
+[node name="HouseCFacade" type="MeshInstance3D" parent="."]
+position = Vector3(-9.42,4,44)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat3")
+
+[node name="HouseCWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,42)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseCWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,42)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseCWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,42)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseCWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,46)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseCWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,46)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseCWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,46)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseD" type="StaticBody3D" parent="."]
+position = Vector3(13,4,44)
+scale = Vector3(0.94,0.95,1.12)
+[node name="Visual" type="MeshInstance3D" parent="HouseD"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat1")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseD"]
+shape = SubResource("BuildingShape")
+[node name="HouseDFacade" type="MeshInstance3D" parent="."]
+position = Vector3(9.42,4,44)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat2")
+
+[node name="HouseDWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,42)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseDWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,42)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseDWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,42)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseDWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,46)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseDWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,46)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseDWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,46)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopC" type="StaticBody3D" parent="."]
+position = Vector3(-13,4,62)
+scale = Vector3(1.14,0.88,1.0)
+[node name="Visual" type="MeshInstance3D" parent="ShopC"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat2")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShopC"]
+shape = SubResource("BuildingShape")
+[node name="ShopCFacade" type="MeshInstance3D" parent="."]
+position = Vector3(-9.42,4,62)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat3")
+
+[node name="ShopCWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,60)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopCWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,60)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopCWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,60)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopCWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,2.1,64)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopCWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,4.1,64)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="ShopCWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(-9.475,6.1,64)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseE" type="StaticBody3D" parent="."]
+position = Vector3(13,4,62)
+scale = Vector3(1.0,1.3,0.88)
+[node name="Visual" type="MeshInstance3D" parent="HouseE"]
+mesh = SubResource("BuildingMesh")
+material_override = SubResource("BldMat3")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HouseE"]
+shape = SubResource("BuildingShape")
+[node name="HouseEFacade" type="MeshInstance3D" parent="."]
+position = Vector3(9.42,4,62)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("FacadeMesh")
+material_override = SubResource("FacadeMat2")
+
+[node name="HouseEWindow00" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,60)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseEWindow01" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,60)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseEWindow02" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,60)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseEWindow10" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,2.1,64)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseEWindow11" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,4.1,64)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
+
+[node name="HouseEWindow12" type="MeshInstance3D" parent="."]
+position = Vector3(9.475,6.1,64)
+rotation_degrees = Vector3(0,-90,0)
+mesh = SubResource("WindowMesh")
+material_override = SubResource("WindowMat")
