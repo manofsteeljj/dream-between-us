@@ -7,7 +7,7 @@ const WOOD_MID := Color(0.36, 0.22, 0.16)
 const WOOD_LIGHT := Color(0.52, 0.35, 0.25)
 const FABRIC := Color(0.47, 0.48, 0.52)
 const CREAM := Color(0.82, 0.76, 0.66)
-const WALL := Color(0.56, 0.51, 0.48)
+const WALL := Color(0.76, 0.70, 0.62)
 
 var story_player: CharacterBody3D
 var story_hint: Label
@@ -54,14 +54,22 @@ func _cylinder(parent: Node3D, node_name: String, at: Vector3, radius: float, he
 func _apply_room_materials() -> void:
 	var floor_mesh := get_node_or_null("Floor") as MeshInstance3D
 	if floor_mesh:
-		floor_mesh.material_override = _material(Color(0.29, 0.22, 0.19), 0.92)
+		floor_mesh.material_override = _material(Color(0.39, 0.30, 0.23), 0.92)
 	var roof := get_node_or_null("Roof") as MeshInstance3D
 	if roof:
-		roof.material_override = _material(Color(0.19, 0.20, 0.24), 0.96)
+		roof.material_override = _material(Color(0.30, 0.29, 0.27), 0.96)
 	for wall_name in ["Wall1", "Wall2", "Wall3", "Wall4", "Wall5", "Wall6", "Wall7", "Wall8"]:
 		var wall := get_node_or_null(wall_name) as MeshInstance3D
 		if wall:
-			wall.material_override = _material(WALL, 0.95)
+			var wall_color := WALL
+			match wall_name:
+				"Wall1", "Wall2":
+					wall_color = Color(0.43, 0.54, 0.48) # muted sage accent wall
+				"Wall3", "Wall4":
+					wall_color = Color(0.79, 0.73, 0.65) # warm ivory
+				"Wall5", "Wall6", "Wall7", "Wall8":
+					wall_color = Color(0.68, 0.62, 0.56) # soft taupe side walls
+			wall.material_override = _material(wall_color, 0.95)
 
 func _add_environment() -> void:
 	var world := WorldEnvironment.new()
@@ -181,7 +189,7 @@ func _add_warm_lighting() -> void:
 	var key_light := get_node_or_null("DirectionalLight3D") as DirectionalLight3D
 	if key_light:
 		key_light.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
-		key_light.light_energy = 0.42
+		key_light.light_energy = 0.58
 		key_light.light_color = Color(0.72, 0.78, 1.0)
 		key_light.shadow_enabled = true
 		key_light.directional_shadow_max_distance = 28.0
@@ -190,7 +198,7 @@ func _add_warm_lighting() -> void:
 	ceiling_fill.name = "CeilingSoftFill"
 	ceiling_fill.position = Vector3(0.0, 3.25, 0.0)
 	ceiling_fill.light_color = Color(0.70, 0.78, 1.0)
-	ceiling_fill.light_energy = 0.8
+	ceiling_fill.light_energy = 1.05
 	ceiling_fill.omni_range = 12.0
 	add_child(ceiling_fill)
 
