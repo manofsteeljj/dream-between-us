@@ -83,7 +83,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	screen_material.roughness = 0.25
 
 	# Forearm and hand are real 3D meshes attached to the first-person camera.
-	_add_capsule(rig, "JustinForearm", Vector3(-0.02, -0.15, 0.13), 0.105, 0.48, sleeve)
+	_add_capsule(rig, "JustinForearm", Vector3(0.12, -0.43, 0.13), 0.065, 0.42, sleeve)
 	_add_sphere(rig, "JustinHand", Vector3(0.205, -0.16, -0.025), Vector3(0.105, 0.13, 0.065), skin)
 	_add_sphere(rig, "JustinThumb", Vector3(0.255, -0.12, -0.075), Vector3(0.035, 0.13, 0.035), skin)
 
