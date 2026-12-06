@@ -69,7 +69,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 		return
 	var rig := Node3D.new()
 	rig.name = "OpeningPhoneRig"
-	rig.position = Vector3(0.42, -0.82, -0.92)
+	rig.position = Vector3(0.42, -0.38, -0.92)
 	camera.add_child(rig)
 
 	var skin := _make_material(Color(0.56, 0.36, 0.28))
@@ -90,7 +90,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
 	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(0.30, 0.52, 0.035)
+	body_mesh.size = Vector3(0.36, 0.64, 0.035)
 	phone.mesh = body_mesh
 	phone.material_override = phone_frame
 	phone.position = Vector3(0.0, 0.0, -0.12)
@@ -99,7 +99,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var screen := MeshInstance3D.new()
 	screen.name = "PhoneScreen3D"
 	var screen_mesh := BoxMesh.new()
-	screen_mesh.size = Vector3(0.274, 0.484, 0.006)
+	screen_mesh.size = Vector3(0.332, 0.604, 0.006)
 	screen.mesh = screen_mesh
 	screen.material_override = screen_material
 	screen.position = Vector3(0.0, 0.0, -0.101)
@@ -114,12 +114,12 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	camera_notch.position = Vector3(0.0, 0.235, -0.096)
 	rig.add_child(camera_notch)
 
-	_add_phone_text(rig, "IRIS", Vector3(-0.112, 0.185, -0.092), 13, Color(0.08, 0.13, 0.18))
-	_add_phone_text(rig, "TODAY", Vector3(-0.045, 0.105, -0.092), 7, Color(0.30, 0.36, 0.40))
-	_add_phone_text(rig, "Hey, Iris. Are you home?", Vector3(-0.118, 0.045, -0.092), 7, Color(0.08, 0.13, 0.18))
-	_add_phone_text(rig, "Delivered", Vector3(0.035, -0.035, -0.092), 6, Color(0.27, 0.37, 0.39))
-	_add_phone_text(rig, "Can we talk when I get there?", Vector3(-0.118, -0.105, -0.092), 7, Color(0.08, 0.13, 0.18))
-	_add_phone_text(rig, "Delivered  •  No reply", Vector3(-0.105, -0.205, -0.092), 6, Color(0.27, 0.37, 0.39))
+	_add_phone_text(rig, "IRIS", Vector3(-0.14, 0.245, -0.092), 22, Color(0.08, 0.13, 0.18))
+	_add_phone_text(rig, "TODAY", Vector3(-0.05, 0.135, -0.092), 15, Color(0.30, 0.36, 0.40))
+	_add_phone_text(rig, "Hey, Iris.\nAre you home?", Vector3(-0.14, 0.045, -0.092), 17, Color(0.08, 0.13, 0.18))
+	_add_phone_text(rig, "Delivered", Vector3(0.025, -0.075, -0.092), 13, Color(0.27, 0.37, 0.39))
+	_add_phone_text(rig, "Can we talk when\nI get there?", Vector3(-0.14, -0.17, -0.092), 17, Color(0.08, 0.13, 0.18))
+	_add_phone_text(rig, "Delivered  •  No reply", Vector3(-0.12, -0.285, -0.092), 13, Color(0.27, 0.37, 0.39))
 
 
 func _add_phone_text(parent: Node3D, value: String, at: Vector3, size: int, color: Color) -> void:
@@ -128,7 +128,7 @@ func _add_phone_text(parent: Node3D, value: String, at: Vector3, size: int, colo
 	label.position = at
 	label.font_size = size
 	label.modulate = color
-	label.pixel_size = 0.0015
+	label.pixel_size = 0.0024
 	label.no_depth_test = true
 	label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	parent.add_child(label)
