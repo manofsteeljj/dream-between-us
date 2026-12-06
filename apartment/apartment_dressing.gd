@@ -53,9 +53,9 @@ func _cylinder(parent: Node3D, node_name: String, at: Vector3, radius: float, he
 	return item
 
 func _apply_room_materials() -> void:
-	var floor := get_node_or_null("Floor") as MeshInstance3D
-	if floor:
-		floor.material_override = _material(Color(0.29, 0.22, 0.19), 0.92)
+	var floor_mesh := get_node_or_null("Floor") as MeshInstance3D
+	if floor_mesh:
+		floor_mesh.material_override = _material(Color(0.29, 0.22, 0.19), 0.92)
 	var roof := get_node_or_null("Roof") as MeshInstance3D
 	if roof:
 		roof.material_override = _material(Color(0.19, 0.20, 0.24), 0.96)
