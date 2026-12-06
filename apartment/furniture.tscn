@@ -445,6 +445,8 @@ metallic = 0.12
 roughness = 0.3
 
 
+[node name="Furniture" type="Node3D"]
+
 [node name="Bedroom" type="Node3D" parent="."]
 position = Vector3(-5.5, 0, -5.5)
 
