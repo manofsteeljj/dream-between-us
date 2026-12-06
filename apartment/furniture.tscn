@@ -1,0 +1,671 @@
+[gd_scene load_steps=55 format=3]
+
+[sub_resource type="BoxMesh" id="BedFrameMesh"]
+size = Vector3(3,.48,4)
+[sub_resource type="StandardMaterial3D" id="BedFrameMat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="MattressMesh"]
+size = Vector3(2.92,.28,3.88)
+[sub_resource type="StandardMaterial3D" id="MattressMat"]
+albedo_color = Color(.82,.76,.66,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="HeadboardMesh"]
+size = Vector3(3.05,1.35,.18)
+[sub_resource type="StandardMaterial3D" id="HeadboardMat"]
+albedo_color = Color(.36,.22,.16,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="FoldedBlanketMesh"]
+size = Vector3(2.94,.12,1.55)
+[sub_resource type="StandardMaterial3D" id="FoldedBlanketMat"]
+albedo_color = Color(.28,.36,.43,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PillowLeftMesh"]
+size = Vector3(1.05,.2,.72)
+[sub_resource type="StandardMaterial3D" id="PillowLeftMat"]
+albedo_color = Color(.91,.87,.79,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PillowRightMesh"]
+size = Vector3(1.05,.2,.72)
+[sub_resource type="StandardMaterial3D" id="PillowRightMat"]
+albedo_color = Color(.91,.87,.79,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
+size = Vector3(.18,.3,.18)
+[sub_resource type="StandardMaterial3D" id="BedLeg125165Mat"]
+albedo_color = Color(.12,.08,.07,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
+size = Vector3(.18,.3,.18)
+[sub_resource type="StandardMaterial3D" id="BedLeg125165Mat"]
+albedo_color = Color(.12,.08,.07,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
+size = Vector3(.18,.3,.18)
+[sub_resource type="StandardMaterial3D" id="BedLeg125165Mat"]
+albedo_color = Color(.12,.08,.07,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
+size = Vector3(.18,.3,.18)
+[sub_resource type="StandardMaterial3D" id="BedLeg125165Mat"]
+albedo_color = Color(.12,.08,.07,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BedroomRugMesh"]
+size = Vector3(4.5,.035,3)
+[sub_resource type="StandardMaterial3D" id="BedroomRugMat"]
+albedo_color = Color(.36,.32,.34,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="NightstandCabinetMesh"]
+size = Vector3(1,1.1,.9)
+[sub_resource type="StandardMaterial3D" id="NightstandCabinetMat"]
+albedo_color = Color(.36,.22,.16,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="NightstandDrawerMesh"]
+size = Vector3(.82,.28,.035)
+[sub_resource type="StandardMaterial3D" id="NightstandDrawerMat"]
+albedo_color = Color(.52,.35,.25,1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="LampBaseMesh"]
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.08
+[sub_resource type="StandardMaterial3D" id="LampBaseMat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="LampStemMesh"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.48
+[sub_resource type="StandardMaterial3D" id="LampStemMat"]
+albedo_color = Color(.22,.2,.19,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="LampShadeMesh"]
+size = Vector3(.42,.32,.42)
+[sub_resource type="StandardMaterial3D" id="LampShadeMat"]
+albedo_color = Color(.88,.7,.48,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="DesktopMesh"]
+size = Vector3(3.6,.16,1.45)
+[sub_resource type="StandardMaterial3D" id="DesktopMat"]
+albedo_color = Color(.52,.35,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
+size = Vector3(.13,1.1,.13)
+[sub_resource type="StandardMaterial3D" id="DeskLeg155055Mat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
+size = Vector3(.13,1.1,.13)
+[sub_resource type="StandardMaterial3D" id="DeskLeg155055Mat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
+size = Vector3(.13,1.1,.13)
+[sub_resource type="StandardMaterial3D" id="DeskLeg155055Mat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
+size = Vector3(.13,1.1,.13)
+[sub_resource type="StandardMaterial3D" id="DeskLeg155055Mat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="MonitorBodyMesh"]
+size = Vector3(1.45,.88,.1)
+[sub_resource type="StandardMaterial3D" id="MonitorBodyMat"]
+albedo_color = Color(.055,.065,.08,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="MonitorScreenMesh"]
+size = Vector3(1.3,.72,.018)
+[sub_resource type="StandardMaterial3D" id="MonitorScreenMat"]
+albedo_color = Color(.12,.17,.23,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="MonitorStandMesh"]
+size = Vector3(.12,.45,.12)
+[sub_resource type="StandardMaterial3D" id="MonitorStandMat"]
+albedo_color = Color(.12,.13,.15,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="KeyboardMesh"]
+size = Vector3(1,.045,.34)
+[sub_resource type="StandardMaterial3D" id="KeyboardMat"]
+albedo_color = Color(.12,.13,.15,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="NotebookMesh"]
+size = Vector3(.55,.045,.72)
+[sub_resource type="StandardMaterial3D" id="NotebookMat"]
+albedo_color = Color(.68,.48,.34,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="ChairSeatMesh"]
+size = Vector3(1.05,.18,1)
+[sub_resource type="StandardMaterial3D" id="ChairSeatMat"]
+albedo_color = Color(.19,.21,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="ChairBackrestMesh"]
+size = Vector3(1.05,1.15,.18)
+[sub_resource type="StandardMaterial3D" id="ChairBackrestMat"]
+albedo_color = Color(.19,.21,.25,1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="ChairStemMesh"]
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.58
+[sub_resource type="StandardMaterial3D" id="ChairStemMat"]
+albedo_color = Color(.16,.17,.18,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="WardrobeBodyMesh"]
+size = Vector3(2,2.9,1)
+[sub_resource type="StandardMaterial3D" id="WardrobeBodyMat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="WardrobeLeftDoorMesh"]
+size = Vector3(.94,2.72,.06)
+[sub_resource type="StandardMaterial3D" id="WardrobeLeftDoorMat"]
+albedo_color = Color(.36,.22,.16,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="WardrobeRightDoorMesh"]
+size = Vector3(.94,2.72,.06)
+[sub_resource type="StandardMaterial3D" id="WardrobeRightDoorMat"]
+albedo_color = Color(.36,.22,.16,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BookshelfBackMesh"]
+size = Vector3(1.8,2.6,.12)
+[sub_resource type="StandardMaterial3D" id="BookshelfBackMat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="ShelfBoard035Mesh"]
+size = Vector3(1.8,.1,.65)
+[sub_resource type="StandardMaterial3D" id="ShelfBoard035Mat"]
+albedo_color = Color(.52,.35,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="ShelfBoard115Mesh"]
+size = Vector3(1.8,.1,.65)
+[sub_resource type="StandardMaterial3D" id="ShelfBoard115Mat"]
+albedo_color = Color(.52,.35,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="ShelfBoard195Mesh"]
+size = Vector3(1.8,.1,.65)
+[sub_resource type="StandardMaterial3D" id="ShelfBoard195Mat"]
+albedo_color = Color(.52,.35,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="ShelfBoard265Mesh"]
+size = Vector3(1.8,.1,.65)
+[sub_resource type="StandardMaterial3D" id="ShelfBoard265Mat"]
+albedo_color = Color(.52,.35,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Book0Mesh"]
+size = Vector3(.14,0.65,.38)
+[sub_resource type="StandardMaterial3D" id="Book0Mat"]
+albedo_color = Color(.42,.25,.22,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Book1Mesh"]
+size = Vector3(.14,0.73,.38)
+[sub_resource type="StandardMaterial3D" id="Book1Mat"]
+albedo_color = Color(.25,.34,.39,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Book2Mesh"]
+size = Vector3(.14,0.81,.38)
+[sub_resource type="StandardMaterial3D" id="Book2Mat"]
+albedo_color = Color(.62,.48,.31,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Book3Mesh"]
+size = Vector3(.14,0.65,.38)
+[sub_resource type="StandardMaterial3D" id="Book3Mat"]
+albedo_color = Color(.42,.25,.22,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Book4Mesh"]
+size = Vector3(.14,0.73,.38)
+[sub_resource type="StandardMaterial3D" id="Book4Mat"]
+albedo_color = Color(.25,.34,.39,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Book5Mesh"]
+size = Vector3(.14,0.81,.38)
+[sub_resource type="StandardMaterial3D" id="Book5Mat"]
+albedo_color = Color(.62,.48,.31,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="Book6Mesh"]
+size = Vector3(.14,0.65,.38)
+[sub_resource type="StandardMaterial3D" id="Book6Mat"]
+albedo_color = Color(.42,.25,.22,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="MemoryPhotoFrameMesh"]
+size = Vector3(1.25,.9,.1)
+[sub_resource type="StandardMaterial3D" id="MemoryPhotoFrameMat"]
+albedo_color = Color(.2,.12,.1,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="MemoryPhotoMatMesh"]
+size = Vector3(1.08,.73,.025)
+[sub_resource type="StandardMaterial3D" id="MemoryPhotoMatMat"]
+albedo_color = Color(.82,.76,.66,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="MemoryPhotoImageMesh"]
+size = Vector3(.92,.57,.02)
+[sub_resource type="StandardMaterial3D" id="MemoryPhotoImageMat"]
+albedo_color = Color(.31,.39,.43,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PhotographTearMesh"]
+size = Vector3(.78,.018,.018)
+[sub_resource type="StandardMaterial3D" id="PhotographTearMat"]
+albedo_color = Color(.91,.87,.79,1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="PlantPotMesh"]
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.34
+[sub_resource type="StandardMaterial3D" id="PlantPotMat"]
+albedo_color = Color(.48,.28,.22,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PlantLeaf0Mesh"]
+size = Vector3(.12,.55,.1)
+[sub_resource type="StandardMaterial3D" id="PlantLeaf0Mat"]
+albedo_color = Color(.2,.34,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PlantLeaf1Mesh"]
+size = Vector3(.12,.55,.1)
+[sub_resource type="StandardMaterial3D" id="PlantLeaf1Mat"]
+albedo_color = Color(.2,.34,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PlantLeaf2Mesh"]
+size = Vector3(.12,.55,.1)
+[sub_resource type="StandardMaterial3D" id="PlantLeaf2Mat"]
+albedo_color = Color(.2,.34,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PlantLeaf3Mesh"]
+size = Vector3(.12,.55,.1)
+[sub_resource type="StandardMaterial3D" id="PlantLeaf3Mat"]
+albedo_color = Color(.2,.34,.25,1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="PlantLeaf4Mesh"]
+size = Vector3(.12,.55,.1)
+[sub_resource type="StandardMaterial3D" id="PlantLeaf4Mat"]
+albedo_color = Color(.2,.34,.25,1)
+roughness = 0.88
+
+[node name="Bedroom" type="Node3D" parent="."]
+position = Vector3(-5.5, 0, -5.5)
+
+[node name="BedFrame" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(0,.34,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BedFrameMesh")
+material_override = SubResource("BedFrameMat")
+
+[node name="Mattress" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(0,.68,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MattressMesh")
+material_override = SubResource("MattressMat")
+
+[node name="Headboard" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(0,1.05,-1.92)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("HeadboardMesh")
+material_override = SubResource("HeadboardMat")
+
+[node name="FoldedBlanket" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(0,.86,1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("FoldedBlanketMesh")
+material_override = SubResource("FoldedBlanketMat")
+
+[node name="PillowLeft" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(-0.78,.91,-1.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("PillowLeftMesh")
+material_override = SubResource("PillowLeftMat")
+
+[node name="PillowRight" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(0.78,.91,-1.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("PillowRightMesh")
+material_override = SubResource("PillowRightMat")
+
+[node name="BedLeg-1.25-1.65" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(-1.25,.12,-1.65)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BedLeg125165Mesh")
+material_override = SubResource("BedLeg125165Mat")
+
+[node name="BedLeg-1.251.65" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(-1.25,.12,1.65)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BedLeg125165Mesh")
+material_override = SubResource("BedLeg125165Mat")
+
+[node name="BedLeg1.25-1.65" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(1.25,.12,-1.65)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BedLeg125165Mesh")
+material_override = SubResource("BedLeg125165Mat")
+
+[node name="BedLeg1.251.65" type="MeshInstance3D" parent="Bedroom"]
+position = Vector3(1.25,.12,1.65)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BedLeg125165Mesh")
+material_override = SubResource("BedLeg125165Mat")
+
+[node name="BedroomRug" type="MeshInstance3D" parent="."]
+position = Vector3(-5.5,.015,-2.4)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BedroomRugMesh")
+material_override = SubResource("BedroomRugMat")
+
+[node name="Nightstand" type="Node3D" parent="."]
+position = Vector3(-7.55,0,-5.5)
+
+[node name="NightstandCabinet" type="MeshInstance3D" parent="Nightstand"]
+position = Vector3(0,.55,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("NightstandCabinetMesh")
+material_override = SubResource("NightstandCabinetMat")
+
+[node name="NightstandDrawer" type="MeshInstance3D" parent="Nightstand"]
+position = Vector3(0,.72,.47)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("NightstandDrawerMesh")
+material_override = SubResource("NightstandDrawerMat")
+
+[node name="LampBase" type="MeshInstance3D" parent="Nightstand"]
+position = Vector3(0,1.18,0)
+mesh = SubResource("LampBaseMesh")
+material_override = SubResource("LampBaseMat")
+
+[node name="LampStem" type="MeshInstance3D" parent="Nightstand"]
+position = Vector3(0,1.43,0)
+mesh = SubResource("LampStemMesh")
+material_override = SubResource("LampStemMat")
+
+[node name="LampShade" type="MeshInstance3D" parent="Nightstand"]
+position = Vector3(0,1.72,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("LampShadeMesh")
+material_override = SubResource("LampShadeMat")
+
+[node name="StudyDesk" type="Node3D" parent="."]
+position = Vector3(4.4,0,-6)
+
+[node name="Desktop" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(0,1.15,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DesktopMesh")
+material_override = SubResource("DesktopMat")
+
+[node name="DeskLeg-1.55-0.55" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(-1.55,.55,-0.55)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DeskLeg155055Mesh")
+material_override = SubResource("DeskLeg155055Mat")
+
+[node name="DeskLeg-1.550.55" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(-1.55,.55,0.55)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DeskLeg155055Mesh")
+material_override = SubResource("DeskLeg155055Mat")
+
+[node name="DeskLeg1.55-0.55" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(1.55,.55,-0.55)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DeskLeg155055Mesh")
+material_override = SubResource("DeskLeg155055Mat")
+
+[node name="DeskLeg1.550.55" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(1.55,.55,0.55)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DeskLeg155055Mesh")
+material_override = SubResource("DeskLeg155055Mat")
+
+[node name="MonitorBody" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(0,1.95,-.42)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MonitorBodyMesh")
+material_override = SubResource("MonitorBodyMat")
+
+[node name="MonitorScreen" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(0,1.96,-.355)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MonitorScreenMesh")
+material_override = SubResource("MonitorScreenMat")
+
+[node name="MonitorStand" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(0,1.55,-.42)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MonitorStandMesh")
+material_override = SubResource("MonitorStandMat")
+
+[node name="Keyboard" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(0,1.26,.34)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("KeyboardMesh")
+material_override = SubResource("KeyboardMat")
+
+[node name="Notebook" type="MeshInstance3D" parent="StudyDesk"]
+position = Vector3(-1.12,1.26,.22)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("NotebookMesh")
+material_override = SubResource("NotebookMat")
+
+[node name="DeskChair" type="Node3D" parent="."]
+position = Vector3(4.4,0,-3.8)
+
+[node name="ChairSeat" type="MeshInstance3D" parent="DeskChair"]
+position = Vector3(0,.72,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ChairSeatMesh")
+material_override = SubResource("ChairSeatMat")
+
+[node name="ChairBackrest" type="MeshInstance3D" parent="DeskChair"]
+position = Vector3(0,1.35,-.42)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ChairBackrestMesh")
+material_override = SubResource("ChairBackrestMat")
+
+[node name="ChairStem" type="MeshInstance3D" parent="DeskChair"]
+position = Vector3(0,.34,0)
+mesh = SubResource("ChairStemMesh")
+material_override = SubResource("ChairStemMat")
+
+[node name="Wardrobe" type="Node3D" parent="."]
+position = Vector3(8,0,-5.8)
+
+[node name="WardrobeBody" type="MeshInstance3D" parent="Wardrobe"]
+position = Vector3(0,1.45,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WardrobeBodyMesh")
+material_override = SubResource("WardrobeBodyMat")
+
+[node name="WardrobeLeftDoor" type="MeshInstance3D" parent="Wardrobe"]
+position = Vector3(-.49,1.45,.53)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WardrobeLeftDoorMesh")
+material_override = SubResource("WardrobeLeftDoorMat")
+
+[node name="WardrobeRightDoor" type="MeshInstance3D" parent="Wardrobe"]
+position = Vector3(.49,1.45,.53)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WardrobeRightDoorMesh")
+material_override = SubResource("WardrobeRightDoorMat")
+
+[node name="MemoryBookshelf" type="Node3D" parent="."]
+position = Vector3(-9,0,-1)
+
+[node name="BookshelfBack" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0,1.3,0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BookshelfBackMesh")
+material_override = SubResource("BookshelfBackMat")
+
+[node name="ShelfBoard0.35" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0,0.35,.28)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ShelfBoard035Mesh")
+material_override = SubResource("ShelfBoard035Mat")
+
+[node name="ShelfBoard1.15" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0,1.15,.28)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ShelfBoard115Mesh")
+material_override = SubResource("ShelfBoard115Mat")
+
+[node name="ShelfBoard1.95" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0,1.95,.28)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ShelfBoard195Mesh")
+material_override = SubResource("ShelfBoard195Mat")
+
+[node name="ShelfBoard2.65" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0,2.65,.28)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ShelfBoard265Mesh")
+material_override = SubResource("ShelfBoard265Mat")
+
+[node name="Book0" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(-0.62,.78,.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Book0Mesh")
+material_override = SubResource("Book0Mat")
+
+[node name="Book1" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(-0.43,.78,.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Book1Mesh")
+material_override = SubResource("Book1Mat")
+
+[node name="Book2" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(-0.24,.78,.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Book2Mesh")
+material_override = SubResource("Book2Mat")
+
+[node name="Book3" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(-0.04999999999999993,.78,.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Book3Mesh")
+material_override = SubResource("Book3Mat")
+
+[node name="Book4" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0.14,.78,.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Book4Mesh")
+material_override = SubResource("Book4Mat")
+
+[node name="Book5" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0.32999999999999996,.78,.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Book5Mesh")
+material_override = SubResource("Book5Mat")
+
+[node name="Book6" type="MeshInstance3D" parent="MemoryBookshelf"]
+position = Vector3(0.5200000000000001,.78,.25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Book6Mesh")
+material_override = SubResource("Book6Mat")
+
+[node name="MemoryPhotoFrame" type="MeshInstance3D" parent="."]
+position = Vector3(4.4,2.55,-7)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MemoryPhotoFrameMesh")
+material_override = SubResource("MemoryPhotoFrameMat")
+
+[node name="MemoryPhotoMat" type="MeshInstance3D" parent="."]
+position = Vector3(4.4,2.55,-6.94)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MemoryPhotoMatMesh")
+material_override = SubResource("MemoryPhotoMatMat")
+
+[node name="MemoryPhotoImage" type="MeshInstance3D" parent="."]
+position = Vector3(4.4,2.55,-6.92)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("MemoryPhotoImageMesh")
+material_override = SubResource("MemoryPhotoImageMat")
+
+[node name="PhotographTear" type="MeshInstance3D" parent="."]
+position = Vector3(4.4,2.55,-6.935)
+rotation = Vector3(0,0,.087)
+mesh = SubResource("PhotographTearMesh")
+material_override = SubResource("PhotographTearMat")
+
+[node name="PlantPot" type="MeshInstance3D" parent="."]
+position = Vector3(6,1.34,-6)
+mesh = SubResource("PlantPotMesh")
+material_override = SubResource("PlantPotMat")
+
+[node name="PlantLeaf0" type="MeshInstance3D" parent="."]
+position = Vector3(6.16,1.72,-6)
+rotation = Vector3(0,0,-0.44)
+mesh = SubResource("PlantLeaf0Mesh")
+material_override = SubResource("PlantLeaf0Mat")
+
+[node name="PlantLeaf1" type="MeshInstance3D" parent="."]
+position = Vector3(6.049539650089124,1.72,-5.847862486318965)
+rotation = Vector3(0,0,-0.23)
+mesh = SubResource("PlantLeaf1Mesh")
+material_override = SubResource("PlantLeaf1Mat")
+
+[node name="PlantLeaf2" type="MeshInstance3D" parent="."]
+position = Vector3(5.87067721163691,1.72,-5.905789510085153)
+rotation = Vector3(0,0,-0.020000000000000018)
+mesh = SubResource("PlantLeaf2Mesh")
+material_override = SubResource("PlantLeaf2Mat")
+
+[node name="PlantLeaf3" type="MeshInstance3D" parent="."]
+position = Vector3(5.87037777886016,1.72,-6.093798079867204)
+rotation = Vector3(0,0,0.19)
+mesh = SubResource("PlantLeaf3Mesh")
+material_override = SubResource("PlantLeaf3Mat")
+
+[node name="PlantLeaf4" type="MeshInstance3D" parent="."]
+position = Vector3(6.0490547948750555,1.72,-6.15229454061051)
+rotation = Vector3(0,0,0.39999999999999997)
+mesh = SubResource("PlantLeaf4Mesh")
+material_override = SubResource("PlantLeaf4Mat")
