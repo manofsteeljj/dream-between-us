@@ -126,14 +126,14 @@ func _build_opening_phone() -> void:
 	rig.position = Vector3(0.42, -0.82, -0.92)
 	rig.rotation = Vector3(deg_to_rad(-8.0), deg_to_rad(-5.0), deg_to_rad(5.0))
 	var raise_phone := create_tween().set_parallel(true)
-	raise_phone.tween_property(rig, "position", Vector3(0.42, -0.38, -0.92), 1.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	raise_phone.tween_property(rig, "rotation", Vector3(deg_to_rad(-2.0), 0.0, deg_to_rad(-2.0)), 1.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	raise_phone.tween_property(rig, "position", Vector3(0.42, -0.38, -0.92), 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	raise_phone.tween_property(rig, "rotation", Vector3(deg_to_rad(-2.0), 0.0, deg_to_rad(-2.0)), 3.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	await raise_phone.finished
 
 	# Keep the unread messages visible while the street gradually becomes visible.
-	await get_tree().create_timer(6.0).timeout
+	await get_tree().create_timer(12.0).timeout
 	var lower_phone := create_tween().set_parallel(true)
-	lower_phone.tween_property(rig, "position", Vector3(0.42, -0.9, -0.92), 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	lower_phone.tween_property(rig, "rotation", Vector3(deg_to_rad(12.0), 0.0, deg_to_rad(8.0)), 1.0)
+	lower_phone.tween_property(rig, "position", Vector3(0.42, -1.15, -0.92), 2.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	lower_phone.tween_property(rig, "rotation", Vector3(deg_to_rad(18.0), 0.0, deg_to_rad(12.0)), 2.4)
 	await lower_phone.finished
 	rig.visible = false
