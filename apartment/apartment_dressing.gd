@@ -11,6 +11,7 @@ const WALL := Color(0.56, 0.51, 0.48)
 
 var story_player: CharacterBody3D
 var story_hint: Label
+var story_fade: ColorRect
 var photo_seen := false
 var story_message_until := 0
 
@@ -334,6 +335,12 @@ func _setup_story_progression() -> void:
 	story_hint.add_theme_font_size_override("font_size", 19)
 	story_hint.add_theme_color_override("font_color", Color(0.93, 0.88, 0.82))
 	layer.add_child(story_hint)
+	story_fade = ColorRect.new()
+	story_fade.color = Color.BLACK
+	story_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	story_fade.modulate.a = 0.0
+	story_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(story_fade)
 
 func _process(_delta: float) -> void:
 	if story_player == null or not is_instance_valid(story_player) or story_hint == null:
@@ -360,8 +367,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		photo_seen = true
 		_show_story_message("The photograph has a small tear across the middle. Sam once asked Justin to repair it. He remembers promising he would — but he never did.", 7.0)
 	elif photo_seen and player_xz.distance_to(Vector2(-5.5, -5.5)) < 3.2:
-		_show_story_message("Exhausted, Justin finally closes his eyes...", 2.0)
-		await get_tree().create_timer(2.0).timeout
+		_show_story_message("Exhausted, Justin finally closes his eyes...", 3.0)
+		await get_tree().create_timer(1.0).timeout
+		var camera_pivot := story_player.get_node_or_null("CameraPivot") as Node3D
+		if camera_pivot:
+			var look_down := create_tween()
+			look_down.tween_property(camera_pivot, "rotation:x", deg_to_rad(-68.0), 1.2)
+			await look_down.finished
+		var fade_out := create_tween()
+		fade_out.tween_property(story_fade, "modulate:a", 1.0, 1.4)
+		await fade_out.finished
 		get_tree().change_scene_to_file("res://chapters/memory_sequence.tscn")
 
 func _show_story_message(message: String, duration: float) -> void:
