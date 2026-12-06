@@ -8,11 +8,11 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_2xep8"]
 size = Vector3(2.0014648, 0.07788086, 2.0131226)
 
-[sub_resource type="BoxShape3D" id="WallLongCollision"]
-size = Vector3(20, 10, 0.5)
+[sub_resource type="BoxShape3D" id="FloorCollisionShape"]
+size = Vector3(40, 0.2, 40)
 
-[sub_resource type="BoxShape3D" id="WallSideCollision"]
-size = Vector3(0.5, 10, 20)
+[sub_resource type="BoxShape3D" id="WallCollisionShape"]
+size = Vector3(20, 10, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2xep8"]
 
@@ -30,12 +30,6 @@ script = ExtResource("2_dressing")
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=694514936]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0.34861755, -0.11909342, -0.5223441)
 mesh = SubResource("PlaneMesh_mkb1g")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=847778476]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=1106107751]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009033203, -0.036499023, -0.0016174316)
-shape = SubResource("BoxShape3D_2xep8")
 
 [node name="Wall1" type="MeshInstance3D" parent="." unique_id=431350156]
 transform = Transform3D(20, 0, 0, 0, 10, 0, 0, 0, 0.5, -10.034988, 5.022398, -19.773)
@@ -70,53 +64,67 @@ transform = Transform3D(-8.742278e-07, 0, 0.5, 0, 10, 0, -20, 0, -2.1855694e-08,
 mesh = SubResource("BoxMesh_2xep8")
 
 
+[node name="FloorCollision" type="StaticBody3D" parent="."]
+position = Vector3(0.34861755, -0.21909342, -0.5223441)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorCollision"]
+shape = SubResource("FloorCollisionShape")
+
 [node name="Wall1Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(20, 0, 0, 0, 10, 0, 0, 0, 0.5, -10.034988, 5.022398, -19.773)
+position = Vector3(-10.034988, 5.022398, -19.773)
+rotation = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall1Collision"]
-shape = SubResource("WallLongCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Wall2Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(20, 0, 0, 0, 10, 0, 0, 0, 0.5, 9.932087, 5.022398, -19.773)
+position = Vector3(9.932087, 5.022398, -19.773)
+rotation = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall2Collision"]
-shape = SubResource("WallLongCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Wall3Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(20, 0, 0, 0, 10, 0, 0, 0, 0.5, 9.932087, 5.022398, 19.788332)
+position = Vector3(9.932087, 5.022398, 19.788332)
+rotation = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall3Collision"]
-shape = SubResource("WallLongCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Wall4Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(20, 0, 0, 0, 10, 0, 0, 0, 0.5, -9.979802, 5.022398, 19.788332)
+position = Vector3(-9.979802, 5.022398, 19.788332)
+rotation = Vector3(0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall4Collision"]
-shape = SubResource("WallLongCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Wall5Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.680035, 5.0203614, 9.962517)
+position = Vector3(-19.680035, 5.0203614, 9.962517)
+rotation = Vector3(0, 1.5707963267948966, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall5Collision"]
-shape = SubResource("WallSideCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Wall6Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -19.680035, 5.0203614, -9.891399)
+position = Vector3(-19.680035, 5.0203614, -9.891399)
+rotation = Vector3(0, 1.5707963267948966, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall6Collision"]
-shape = SubResource("WallSideCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Wall7Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 19.842083, 5.0203614, -9.891399)
+position = Vector3(19.842083, 5.0203614, -9.891399)
+rotation = Vector3(0, 1.5707963267948966, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall7Collision"]
-shape = SubResource("WallSideCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Wall8Collision" type="StaticBody3D" parent="."]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 19.842083, 5.0203614, 10.022133)
+position = Vector3(19.842083, 5.0203614, 10.022133)
+rotation = Vector3(0, 1.5707963267948966, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Wall8Collision"]
-shape = SubResource("WallSideCollision")
+shape = SubResource("WallCollisionShape")
 
 [node name="Justin" type="CharacterBody3D" parent="." unique_id=1281923468]
 script = ExtResource("1_apbky")
