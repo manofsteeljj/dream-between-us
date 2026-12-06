@@ -47,8 +47,8 @@ func _build_memory_snapshots() -> void:
 	var colors := [Color(0.40,0.29,0.25), Color(0.28,0.34,0.43), Color(0.47,0.37,0.29)]
 	for i in range(3):
 		var card := PanelContainer.new()
-		card.position = Vector2(115 + i * 370, 570)
-		card.size = Vector2(330, 112)
+		card.position = Vector2(90 + i * 340, 570)
+		card.size = Vector2(300, 112)
 		var style := StyleBoxFlat.new()
 		style.bg_color = colors[i].darkened(0.18)
 		style.border_color = colors[i].lightened(0.18)
