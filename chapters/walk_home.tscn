@@ -1,4 +1,809 @@
 [gd_scene load_steps=2 format=3]
+
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
+
+
+[sub_resource type="Environment" id="StreetEnvironment"]
+background_mode = 1
+background_color = Color(0.018, 0.025, 0.05, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.34, 0.38, 0.5, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+
 [node name="WalkHome" type="Node3D"]
 script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("StreetEnvironment")
+
+[sub_resource type="BoxMesh" id="Road_mesh"]
+size = Vector3(12, 0.3, 70)
+
+[sub_resource type="StandardMaterial3D" id="Road_mat"]
+albedo_color = Color(0.07, 0.08, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="Road_shape"]
+size = Vector3(12, 0.3, 70)
+
+[node name="Road" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.15, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./Road"]
+mesh = SubResource("Road_mesh")
+material_override = SubResource("Road_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./Road"]
+shape = SubResource("Road_shape")
+
+[sub_resource type="BoxMesh" id="LeftSidewalk_mesh"]
+size = Vector3(2.4, 0.3, 70)
+
+[sub_resource type="StandardMaterial3D" id="LeftSidewalk_mat"]
+albedo_color = Color(0.25, 0.25, 0.27, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="LeftSidewalk_shape"]
+size = Vector3(2.4, 0.3, 70)
+
+[node name="LeftSidewalk" type="StaticBody3D" parent="."]
+position = Vector3(-7.2, -0.02, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./LeftSidewalk"]
+mesh = SubResource("LeftSidewalk_mesh")
+material_override = SubResource("LeftSidewalk_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./LeftSidewalk"]
+shape = SubResource("LeftSidewalk_shape")
+
+[sub_resource type="BoxMesh" id="RightSidewalk_mesh"]
+size = Vector3(2.4, 0.3, 70)
+
+[sub_resource type="StandardMaterial3D" id="RightSidewalk_mat"]
+albedo_color = Color(0.25, 0.25, 0.27, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="RightSidewalk_shape"]
+size = Vector3(2.4, 0.3, 70)
+
+[node name="RightSidewalk" type="StaticBody3D" parent="."]
+position = Vector3(7.2, -0.02, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./RightSidewalk"]
+mesh = SubResource("RightSidewalk_mesh")
+material_override = SubResource("RightSidewalk_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./RightSidewalk"]
+shape = SubResource("RightSidewalk_shape")
+
+[sub_resource type="BoxMesh" id="ApartmentBuilding_mesh"]
+size = Vector3(17, 10.4, 8)
+
+[sub_resource type="StandardMaterial3D" id="ApartmentBuilding_mat"]
+albedo_color = Color(0.27, 0.25, 0.27, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="ApartmentBuilding_shape"]
+size = Vector3(17, 10.4, 8)
+
+[node name="ApartmentBuilding" type="StaticBody3D" parent="."]
+position = Vector3(0, 5.2, -27)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./ApartmentBuilding"]
+mesh = SubResource("ApartmentBuilding_mesh")
+material_override = SubResource("ApartmentBuilding_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./ApartmentBuilding"]
+shape = SubResource("ApartmentBuilding_shape")
+
+[sub_resource type="BoxMesh" id="ApartmentFacade_mesh"]
+size = Vector3(16.8, 9.8, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="ApartmentFacade_mat"]
+albedo_color = Color(0.39, 0.34, 0.34, 1)
+roughness = 0.9
+
+[node name="ApartmentFacade" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.3, -22.8)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ApartmentFacade_mesh")
+material_override = SubResource("ApartmentFacade_mat")
+
+[sub_resource type="BoxMesh" id="EntranceCanopy_mesh"]
+size = Vector3(4.6, 0.22, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="EntranceCanopy_mat"]
+albedo_color = Color(0.12, 0.13, 0.17, 1)
+roughness = 0.9
+
+[node name="EntranceCanopy" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.35, -21.5)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("EntranceCanopy_mesh")
+material_override = SubResource("EntranceCanopy_mat")
+
+[sub_resource type="BoxMesh" id="EntranceDoor_mesh"]
+size = Vector3(2, 2.4, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="EntranceDoor_mat"]
+albedo_color = Color(0.09, 0.08, 0.09, 1)
+roughness = 0.9
+
+[node name="EntranceDoor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.2, -21.0)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("EntranceDoor_mesh")
+material_override = SubResource("EntranceDoor_mat")
+
+[sub_resource type="BoxMesh" id="FacadeWindow5522_mesh"]
+size = Vector3(2, 1.4, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="FacadeWindow5522_mat"]
+albedo_color = Color(0.7, 0.5, 0.3, 1)
+roughness = 0.9
+
+[node name="FacadeWindow_-5.5_2.2" type="MeshInstance3D" parent="."]
+position = Vector3(-5.5, 2.2, -22.72)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("FacadeWindow5522_mesh")
+material_override = SubResource("FacadeWindow5522_mat")
+
+[sub_resource type="BoxMesh" id="FacadeWindow555_mesh"]
+size = Vector3(2, 1.4, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="FacadeWindow555_mat"]
+albedo_color = Color(0.7, 0.5, 0.3, 1)
+roughness = 0.9
+
+[node name="FacadeWindow_-5.5_5" type="MeshInstance3D" parent="."]
+position = Vector3(-5.5, 5, -22.72)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("FacadeWindow555_mesh")
+material_override = SubResource("FacadeWindow555_mat")
+
+[sub_resource type="BoxMesh" id="FacadeWindow5578_mesh"]
+size = Vector3(2, 1.4, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="FacadeWindow5578_mat"]
+albedo_color = Color(0.7, 0.5, 0.3, 1)
+roughness = 0.9
+
+[node name="FacadeWindow_-5.5_7.8" type="MeshInstance3D" parent="."]
+position = Vector3(-5.5, 7.8, -22.72)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("FacadeWindow5578_mesh")
+material_override = SubResource("FacadeWindow5578_mat")
+
+[sub_resource type="BoxMesh" id="FacadeWindow5522_mesh"]
+size = Vector3(2, 1.4, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="FacadeWindow5522_mat"]
+albedo_color = Color(0.7, 0.5, 0.3, 1)
+roughness = 0.9
+
+[node name="FacadeWindow_5.5_2.2" type="MeshInstance3D" parent="."]
+position = Vector3(5.5, 2.2, -22.72)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("FacadeWindow5522_mesh")
+material_override = SubResource("FacadeWindow5522_mat")
+
+[sub_resource type="BoxMesh" id="FacadeWindow555_mesh"]
+size = Vector3(2, 1.4, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="FacadeWindow555_mat"]
+albedo_color = Color(0.7, 0.5, 0.3, 1)
+roughness = 0.9
+
+[node name="FacadeWindow_5.5_5" type="MeshInstance3D" parent="."]
+position = Vector3(5.5, 5, -22.72)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("FacadeWindow555_mesh")
+material_override = SubResource("FacadeWindow555_mat")
+
+[sub_resource type="BoxMesh" id="FacadeWindow5578_mesh"]
+size = Vector3(2, 1.4, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="FacadeWindow5578_mat"]
+albedo_color = Color(0.7, 0.5, 0.3, 1)
+roughness = 0.9
+
+[node name="FacadeWindow_5.5_7.8" type="MeshInstance3D" parent="."]
+position = Vector3(5.5, 7.8, -22.72)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("FacadeWindow5578_mesh")
+material_override = SubResource("FacadeWindow5578_mat")
+
+[sub_resource type="BoxMesh" id="DistantBuilding1_mesh"]
+size = Vector3(7, 8, 11)
+
+[sub_resource type="StandardMaterial3D" id="DistantBuilding1_mat"]
+albedo_color = Color(0.14, 0.15, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="DistantBuilding1_shape"]
+size = Vector3(7, 8, 11)
+
+[node name="DistantBuilding1" type="StaticBody3D" parent="."]
+position = Vector3(-13, 4, -8)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./DistantBuilding1"]
+mesh = SubResource("DistantBuilding1_mesh")
+material_override = SubResource("DistantBuilding1_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./DistantBuilding1"]
+shape = SubResource("DistantBuilding1_shape")
+
+[sub_resource type="BoxMesh" id="DistantFacade1_mesh"]
+size = Vector3(6.7, 7.7, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="DistantFacade1_mat"]
+albedo_color = Color(0.2, 0.21, 0.25, 1)
+roughness = 0.9
+
+[node name="DistantFacade1" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 4, -2.4400000000000004)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DistantFacade1_mesh")
+material_override = SubResource("DistantFacade1_mat")
+
+[sub_resource type="BoxMesh" id="DistantBuilding2_mesh"]
+size = Vector3(7, 8, 11)
+
+[sub_resource type="StandardMaterial3D" id="DistantBuilding2_mat"]
+albedo_color = Color(0.14, 0.15, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="DistantBuilding2_shape"]
+size = Vector3(7, 8, 11)
+
+[node name="DistantBuilding2" type="StaticBody3D" parent="."]
+position = Vector3(13, 4, -8)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./DistantBuilding2"]
+mesh = SubResource("DistantBuilding2_mesh")
+material_override = SubResource("DistantBuilding2_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./DistantBuilding2"]
+shape = SubResource("DistantBuilding2_shape")
+
+[sub_resource type="BoxMesh" id="DistantFacade2_mesh"]
+size = Vector3(6.7, 7.7, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="DistantFacade2_mat"]
+albedo_color = Color(0.2, 0.21, 0.25, 1)
+roughness = 0.9
+
+[node name="DistantFacade2" type="MeshInstance3D" parent="."]
+position = Vector3(13, 4, -2.4400000000000004)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DistantFacade2_mesh")
+material_override = SubResource("DistantFacade2_mat")
+
+[sub_resource type="BoxMesh" id="DistantBuilding3_mesh"]
+size = Vector3(5.5, 8, 11)
+
+[sub_resource type="StandardMaterial3D" id="DistantBuilding3_mat"]
+albedo_color = Color(0.14, 0.15, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="DistantBuilding3_shape"]
+size = Vector3(5.5, 8, 11)
+
+[node name="DistantBuilding3" type="StaticBody3D" parent="."]
+position = Vector3(-13, 4, 9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./DistantBuilding3"]
+mesh = SubResource("DistantBuilding3_mesh")
+material_override = SubResource("DistantBuilding3_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./DistantBuilding3"]
+shape = SubResource("DistantBuilding3_shape")
+
+[sub_resource type="BoxMesh" id="DistantFacade3_mesh"]
+size = Vector3(5.2, 7.7, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="DistantFacade3_mat"]
+albedo_color = Color(0.2, 0.21, 0.25, 1)
+roughness = 0.9
+
+[node name="DistantFacade3" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 4, 14.559999999999999)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DistantFacade3_mesh")
+material_override = SubResource("DistantFacade3_mat")
+
+[sub_resource type="BoxMesh" id="DistantBuilding4_mesh"]
+size = Vector3(5.5, 8, 11)
+
+[sub_resource type="StandardMaterial3D" id="DistantBuilding4_mat"]
+albedo_color = Color(0.14, 0.15, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="DistantBuilding4_shape"]
+size = Vector3(5.5, 8, 11)
+
+[node name="DistantBuilding4" type="StaticBody3D" parent="."]
+position = Vector3(13, 4, 9)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./DistantBuilding4"]
+mesh = SubResource("DistantBuilding4_mesh")
+material_override = SubResource("DistantBuilding4_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./DistantBuilding4"]
+shape = SubResource("DistantBuilding4_shape")
+
+[sub_resource type="BoxMesh" id="DistantFacade4_mesh"]
+size = Vector3(5.2, 7.7, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="DistantFacade4_mat"]
+albedo_color = Color(0.2, 0.21, 0.25, 1)
+roughness = 0.9
+
+[node name="DistantFacade4" type="MeshInstance3D" parent="."]
+position = Vector3(13, 4, 14.559999999999999)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DistantFacade4_mesh")
+material_override = SubResource("DistantFacade4_mat")
+
+[sub_resource type="BoxMesh" id="DistantBuilding5_mesh"]
+size = Vector3(7, 8, 11)
+
+[sub_resource type="StandardMaterial3D" id="DistantBuilding5_mat"]
+albedo_color = Color(0.14, 0.15, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="DistantBuilding5_shape"]
+size = Vector3(7, 8, 11)
+
+[node name="DistantBuilding5" type="StaticBody3D" parent="."]
+position = Vector3(-13, 4, 26)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./DistantBuilding5"]
+mesh = SubResource("DistantBuilding5_mesh")
+material_override = SubResource("DistantBuilding5_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./DistantBuilding5"]
+shape = SubResource("DistantBuilding5_shape")
+
+[sub_resource type="BoxMesh" id="DistantFacade5_mesh"]
+size = Vector3(6.7, 7.7, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="DistantFacade5_mat"]
+albedo_color = Color(0.2, 0.21, 0.25, 1)
+roughness = 0.9
+
+[node name="DistantFacade5" type="MeshInstance3D" parent="."]
+position = Vector3(-13, 4, 31.56)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DistantFacade5_mesh")
+material_override = SubResource("DistantFacade5_mat")
+
+[sub_resource type="BoxMesh" id="DistantBuilding6_mesh"]
+size = Vector3(7, 8, 11)
+
+[sub_resource type="StandardMaterial3D" id="DistantBuilding6_mat"]
+albedo_color = Color(0.14, 0.15, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="DistantBuilding6_shape"]
+size = Vector3(7, 8, 11)
+
+[node name="DistantBuilding6" type="StaticBody3D" parent="."]
+position = Vector3(13, 4, 26)
+rotation = Vector3(0, 0, 0)
+
+[node name="Visual" type="MeshInstance3D" parent="./DistantBuilding6"]
+mesh = SubResource("DistantBuilding6_mesh")
+material_override = SubResource("DistantBuilding6_mat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="./DistantBuilding6"]
+shape = SubResource("DistantBuilding6_shape")
+
+[sub_resource type="BoxMesh" id="DistantFacade6_mesh"]
+size = Vector3(6.7, 7.7, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="DistantFacade6_mat"]
+albedo_color = Color(0.2, 0.21, 0.25, 1)
+roughness = 0.9
+
+[node name="DistantFacade6" type="MeshInstance3D" parent="."]
+position = Vector3(13, 4, 31.56)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("DistantFacade6_mesh")
+material_override = SubResource("DistantFacade6_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking1_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking1_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -31)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking1_mesh")
+material_override = SubResource("RoadMarking1_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking2_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking2_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -24)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking2_mesh")
+material_override = SubResource("RoadMarking2_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking3_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking3_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -17)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking3_mesh")
+material_override = SubResource("RoadMarking3_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking4_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking4_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -10)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking4_mesh")
+material_override = SubResource("RoadMarking4_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking5_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking5_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, -3)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking5_mesh")
+material_override = SubResource("RoadMarking5_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking6_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking6_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking6" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 4)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking6_mesh")
+material_override = SubResource("RoadMarking6_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking7_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking7_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking7" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 11)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking7_mesh")
+material_override = SubResource("RoadMarking7_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking8_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking8_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking8" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 18)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking8_mesh")
+material_override = SubResource("RoadMarking8_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking9_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking9_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking9" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 25)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking9_mesh")
+material_override = SubResource("RoadMarking9_mat")
+
+[sub_resource type="BoxMesh" id="RoadMarking10_mesh"]
+size = Vector3(0.12, 0.025, 3.2)
+
+[sub_resource type="StandardMaterial3D" id="RoadMarking10_mat"]
+albedo_color = Color(0.62, 0.57, 0.43, 1)
+roughness = 0.9
+
+[node name="RoadMarking10" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.012, 32)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RoadMarking10_mesh")
+material_override = SubResource("RoadMarking10_mat")
+
+[sub_resource type="CylinderMesh" id="TreeTrunk01_mesh"]
+top_radius = 0.12
+bottom_radius = 0.18
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="TreeTrunk01_mat"]
+albedo_color = Color(0.16, 0.11, 0.09, 1)
+roughness = 0.9
+
+[node name="TreeTrunk_0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-7.7, 1, -15)
+mesh = SubResource("TreeTrunk01_mesh")
+material_override = SubResource("TreeTrunk01_mat")
+
+[sub_resource type="SphereMesh" id="TreeCrown01_mesh"]
+radius = 1.15
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="TreeCrown01_mat"]
+albedo_color = Color(0.07, 0.13, 0.12, 1)
+roughness = 0.9
+
+[node name="TreeCrown_0_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-7.7, 2.5, -15)
+mesh = SubResource("TreeCrown01_mesh")
+material_override = SubResource("TreeCrown01_mat")
+
+[sub_resource type="CylinderMesh" id="TreeTrunk01_mesh"]
+top_radius = 0.12
+bottom_radius = 0.18
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="TreeTrunk01_mat"]
+albedo_color = Color(0.16, 0.11, 0.09, 1)
+roughness = 0.9
+
+[node name="TreeTrunk_0_1" type="MeshInstance3D" parent="."]
+position = Vector3(7.7, 1, -15)
+mesh = SubResource("TreeTrunk01_mesh")
+material_override = SubResource("TreeTrunk01_mat")
+
+[sub_resource type="SphereMesh" id="TreeCrown01_mesh"]
+radius = 1.15
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="TreeCrown01_mat"]
+albedo_color = Color(0.07, 0.13, 0.12, 1)
+roughness = 0.9
+
+[node name="TreeCrown_0_1" type="MeshInstance3D" parent="."]
+position = Vector3(7.7, 2.5, -15)
+mesh = SubResource("TreeCrown01_mesh")
+material_override = SubResource("TreeCrown01_mat")
+
+[sub_resource type="CylinderMesh" id="TreeTrunk11_mesh"]
+top_radius = 0.12
+bottom_radius = 0.18
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="TreeTrunk11_mat"]
+albedo_color = Color(0.16, 0.11, 0.09, 1)
+roughness = 0.9
+
+[node name="TreeTrunk_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-7.7, 1, 2)
+mesh = SubResource("TreeTrunk11_mesh")
+material_override = SubResource("TreeTrunk11_mat")
+
+[sub_resource type="SphereMesh" id="TreeCrown11_mesh"]
+radius = 1.15
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="TreeCrown11_mat"]
+albedo_color = Color(0.07, 0.13, 0.12, 1)
+roughness = 0.9
+
+[node name="TreeCrown_1_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-7.7, 2.5, 2)
+mesh = SubResource("TreeCrown11_mesh")
+material_override = SubResource("TreeCrown11_mat")
+
+[sub_resource type="CylinderMesh" id="TreeTrunk11_mesh"]
+top_radius = 0.12
+bottom_radius = 0.18
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="TreeTrunk11_mat"]
+albedo_color = Color(0.16, 0.11, 0.09, 1)
+roughness = 0.9
+
+[node name="TreeTrunk_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(7.7, 1, 2)
+mesh = SubResource("TreeTrunk11_mesh")
+material_override = SubResource("TreeTrunk11_mat")
+
+[sub_resource type="SphereMesh" id="TreeCrown11_mesh"]
+radius = 1.15
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="TreeCrown11_mat"]
+albedo_color = Color(0.07, 0.13, 0.12, 1)
+roughness = 0.9
+
+[node name="TreeCrown_1_1" type="MeshInstance3D" parent="."]
+position = Vector3(7.7, 2.5, 2)
+mesh = SubResource("TreeCrown11_mesh")
+material_override = SubResource("TreeCrown11_mat")
+
+[sub_resource type="CylinderMesh" id="TreeTrunk21_mesh"]
+top_radius = 0.12
+bottom_radius = 0.18
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="TreeTrunk21_mat"]
+albedo_color = Color(0.16, 0.11, 0.09, 1)
+roughness = 0.9
+
+[node name="TreeTrunk_2_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-7.7, 1, 19)
+mesh = SubResource("TreeTrunk21_mesh")
+material_override = SubResource("TreeTrunk21_mat")
+
+[sub_resource type="SphereMesh" id="TreeCrown21_mesh"]
+radius = 1.15
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="TreeCrown21_mat"]
+albedo_color = Color(0.07, 0.13, 0.12, 1)
+roughness = 0.9
+
+[node name="TreeCrown_2_-1" type="MeshInstance3D" parent="."]
+position = Vector3(-7.7, 2.5, 19)
+mesh = SubResource("TreeCrown21_mesh")
+material_override = SubResource("TreeCrown21_mat")
+
+[sub_resource type="CylinderMesh" id="TreeTrunk21_mesh"]
+top_radius = 0.12
+bottom_radius = 0.18
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="TreeTrunk21_mat"]
+albedo_color = Color(0.16, 0.11, 0.09, 1)
+roughness = 0.9
+
+[node name="TreeTrunk_2_1" type="MeshInstance3D" parent="."]
+position = Vector3(7.7, 1, 19)
+mesh = SubResource("TreeTrunk21_mesh")
+material_override = SubResource("TreeTrunk21_mat")
+
+[sub_resource type="SphereMesh" id="TreeCrown21_mesh"]
+radius = 1.15
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="TreeCrown21_mat"]
+albedo_color = Color(0.07, 0.13, 0.12, 1)
+roughness = 0.9
+
+[node name="TreeCrown_2_1" type="MeshInstance3D" parent="."]
+position = Vector3(7.7, 2.5, 19)
+mesh = SubResource("TreeCrown21_mesh")
+material_override = SubResource("TreeCrown21_mat")
+
+[sub_resource type="BoxMesh" id="StreetLampPole1_mesh"]
+size = Vector3(0.12, 6, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StreetLampPole1_mat"]
+albedo_color = Color(0.12, 0.13, 0.16, 1)
+roughness = 0.9
+
+[node name="StreetLampPole1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.7, 3, -8)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("StreetLampPole1_mesh")
+material_override = SubResource("StreetLampPole1_mat")
+
+[node name="StreetLamp1" type="OmniLight3D" parent="."]
+position = Vector3(-5.7, 5.8, -8)
+light_color = Color(1, 0.7, 0.46, 1)
+light_energy = 1.35
+omni_range = 8.0
+
+[sub_resource type="BoxMesh" id="StreetLampPole2_mesh"]
+size = Vector3(0.12, 6, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StreetLampPole2_mat"]
+albedo_color = Color(0.12, 0.13, 0.16, 1)
+roughness = 0.9
+
+[node name="StreetLampPole2" type="MeshInstance3D" parent="."]
+position = Vector3(-5.7, 3, 4)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("StreetLampPole2_mesh")
+material_override = SubResource("StreetLampPole2_mat")
+
+[node name="StreetLamp2" type="OmniLight3D" parent="."]
+position = Vector3(-5.7, 5.8, 4)
+light_color = Color(1, 0.7, 0.46, 1)
+light_energy = 1.35
+omni_range = 8.0
+
+[sub_resource type="BoxMesh" id="StreetLampPole3_mesh"]
+size = Vector3(0.12, 6, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StreetLampPole3_mat"]
+albedo_color = Color(0.12, 0.13, 0.16, 1)
+roughness = 0.9
+
+[node name="StreetLampPole3" type="MeshInstance3D" parent="."]
+position = Vector3(-5.7, 3, 16)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("StreetLampPole3_mesh")
+material_override = SubResource("StreetLampPole3_mat")
+
+[node name="StreetLamp3" type="OmniLight3D" parent="."]
+position = Vector3(-5.7, 5.8, 16)
+light_color = Color(1, 0.7, 0.46, 1)
+light_energy = 1.35
+omni_range = 8.0
+
+[node name="Moonlight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-35, -25, 0)
+light_color = Color(0.4, 0.46, 0.62, 1)
+light_energy = 0.2
+
+[ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="JustinCapsule"]
+radius = 0.34
+height = 1.8
+
+[node name="Justin" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.05, 19)
+groups = [&"player"]
+script = ExtResource("2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Justin"]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("JustinCapsule")
+
+[node name="CameraPivot" type="Node3D" parent="Justin"]
+position = Vector3(0, 1.62, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Justin/CameraPivot"]
+current = true
+fov = 75.0
+near = 0.05
+
+[sub_resource type="BoxShape3D" id="EntranceTriggerShape"]
+size = Vector3(3.8, 2.8, 2.8)
+
+[node name="ApartmentEntranceTrigger" type="Area3D" parent="."]
+position = Vector3(0, 1.2, -19.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ApartmentEntranceTrigger"]
+shape = SubResource("EntranceTriggerShape")
