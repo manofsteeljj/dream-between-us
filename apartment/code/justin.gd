@@ -6,6 +6,7 @@ extends CharacterBody3D
 
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var camera_pitch: float = 0.0
+var walk_cycle: float = 0.0
 var camera_pivot: Node3D
 
 func _ready() -> void:
@@ -119,6 +120,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_S): vertical += 1.0
 	if Input.is_key_pressed(KEY_W): vertical -= 1.0
 	var input_dir := Vector2(horizontal, vertical).normalized()
+	_animate_justin(delta, input_dir.length_squared() > 0.0)
 	var move_direction := (global_transform.basis * Vector3(input_dir.x, 0.0, input_dir.y)).normalized()
 	if move_direction.length_squared() > 0.0:
 		velocity.x = move_direction.x * move_speed
@@ -128,3 +130,20 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
 	move_and_slide()
 
+
+func _animate_justin(delta: float, moving: bool) -> void:
+	var model := get_node_or_null("JustinModel") as Node3D
+	if model == null:
+		return
+	if moving:
+		walk_cycle += delta * 8.5
+		model.position.y = absf(sin(walk_cycle * 2.0)) * 0.035
+	else:
+		walk_cycle = 0.0
+		model.position.y = move_toward(model.position.y, 0.0, delta * 0.12)
+	for part in model.get_children():
+		if part is Node3D:
+			if part.name.begins_with("Arm"):
+				part.rotation.x = sin(walk_cycle) * (0.48 if moving else 0.0)
+			elif part.name.begins_with("Leg"):
+				part.rotation.x = -sin(walk_cycle) * (0.42 if moving else 0.0)
