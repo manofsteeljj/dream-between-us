@@ -78,18 +78,18 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var sleeve := _make_material(Color(0.10, 0.14, 0.20))
 	var phone_frame := _make_material(Color(0.018, 0.022, 0.03))
 
-	# Minimal first-person grip. The handset is the foreground object; the
-	# palm and curled fingers stay behind it so they do not appear as blobs
-	# around the screen. Only a small thumb edge is visible to sell the grip.
+	# A compact, readable grip: wrist enters from the lower-right, palm wraps
+	# the handset edge, three curled fingers sit on the far edge, and the thumb
+	# rests on the near bezel. All skin parts sit just in front of the screen.
 	var forearm := MeshInstance3D.new()
 	forearm.name = "JustinForearm"
 	var forearm_mesh := CapsuleMesh.new()
-	forearm_mesh.radius = 0.062
-	forearm_mesh.height = 0.48
+	forearm_mesh.radius = 0.055
+	forearm_mesh.height = 0.43
 	forearm.mesh = forearm_mesh
 	forearm.material_override = sleeve
-	forearm.position = Vector3(0.29, -0.39, -0.34)
-	forearm.rotation = Vector3(deg_to_rad(-10.0), 0.0, deg_to_rad(-18.0))
+	forearm.position = Vector3(0.31, -0.39, -0.27)
+	forearm.rotation = Vector3(deg_to_rad(-12.0), 0.0, deg_to_rad(-24.0))
 	rig.add_child(forearm)
 
 	var palm := MeshInstance3D.new()
@@ -98,20 +98,32 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	palm_mesh.radius = 0.5
 	palm_mesh.height = 1.0
 	palm.mesh = palm_mesh
-	palm.scale = Vector3(0.145, 0.205, 0.075)
+	palm.scale = Vector3(0.105, 0.19, 0.055)
 	palm.material_override = skin
-	palm.position = Vector3(0.145, -0.045, -0.205)
+	palm.position = Vector3(0.235, -0.055, -0.035)
 	rig.add_child(palm)
+
+	for finger_index in range(3):
+		var finger := MeshInstance3D.new()
+		finger.name = "JustinFinger%d" % finger_index
+		var finger_mesh := CapsuleMesh.new()
+		finger_mesh.radius = 0.024
+		finger_mesh.height = 0.135
+		finger.mesh = finger_mesh
+		finger.material_override = skin
+		finger.position = Vector3(0.255, 0.105 - float(finger_index) * 0.115, -0.025)
+		finger.rotation = Vector3(deg_to_rad(8.0), 0.0, deg_to_rad(-12.0))
+		rig.add_child(finger)
 
 	var thumb := MeshInstance3D.new()
 	thumb.name = "JustinThumb"
 	var thumb_mesh := CapsuleMesh.new()
-	thumb_mesh.radius = 0.026
-	thumb_mesh.height = 0.145
+	thumb_mesh.radius = 0.027
+	thumb_mesh.height = 0.17
 	thumb.mesh = thumb_mesh
 	thumb.material_override = skin
-	thumb.position = Vector3(-0.184, -0.12, -0.135)
-	thumb.rotation = Vector3(deg_to_rad(8.0), 0.0, deg_to_rad(-42.0))
+	thumb.position = Vector3(-0.192, -0.16, -0.025)
+	thumb.rotation = Vector3(deg_to_rad(4.0), 0.0, deg_to_rad(-48.0))
 	rig.add_child(thumb)
 
 	var thumb_tip := MeshInstance3D.new()
@@ -120,15 +132,15 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	thumb_tip_mesh.radius = 0.5
 	thumb_tip_mesh.height = 1.0
 	thumb_tip.mesh = thumb_tip_mesh
-	thumb_tip.scale = Vector3(0.047, 0.052, 0.038)
+	thumb_tip.scale = Vector3(0.045, 0.05, 0.035)
 	thumb_tip.material_override = skin
-	thumb_tip.position = Vector3(-0.145, -0.185, -0.128)
+	thumb_tip.position = Vector3(-0.15, -0.205, -0.02)
 	rig.add_child(thumb_tip)
 
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
 	var body_mesh := BoxMesh.new()
-	body_mesh.size = Vector3(0.42, 0.76, 0.032)
+	body_mesh.size = Vector3(0.39, 0.72, 0.032)
 	phone.mesh = body_mesh
 	phone.material_override = phone_frame
 	phone.position = Vector3(0.0, 0.0, -0.12)
@@ -139,7 +151,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var screen := MeshInstance3D.new()
 	screen.name = "PhoneScreen3D"
 	var screen_mesh := QuadMesh.new()
-	screen_mesh.size = Vector2(0.394, 0.724)
+	screen_mesh.size = Vector2(0.366, 0.684)
 	screen.mesh = screen_mesh
 	screen.position = Vector3(0.0, 0.0, -0.100)
 	screen.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -175,7 +187,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	contact.text = "IRIS"
 	contact.position = Vector2(108, 124)
 	contact.size = Vector2(1320, 140)
-	contact.add_theme_font_size_override("font_size", 72)
+	contact.add_theme_font_size_override("font_size", 82)
 	contact.add_theme_color_override("font_color", Color(0.08, 0.12, 0.18))
 	ui.add_child(contact)
 
@@ -183,7 +195,7 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	status.text = "Today"
 	status.position = Vector2(108, 290)
 	status.size = Vector2(1320, 84)
-	status.add_theme_font_size_override("font_size", 42)
+	status.add_theme_font_size_override("font_size", 48)
 	status.add_theme_color_override("font_color", Color(0.38, 0.43, 0.49))
 	ui.add_child(status)
 
@@ -232,7 +244,7 @@ func _add_phone_bubble(parent: Control, message: String, at: Vector2, bubble_siz
 	label.size = bubble_size - Vector2(44, 36)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 62)
+	label.add_theme_font_size_override("font_size", 78)
 	label.add_theme_color_override("font_color", Color(0.08, 0.11, 0.16))
 	bubble.add_child(label)
 
@@ -242,7 +254,7 @@ func _add_phone_status(parent: Control, value: String, at: Vector2) -> void:
 	label.text = value
 	label.position = at
 	label.size = Vector2(340, 48)
-	label.add_theme_font_size_override("font_size", 44)
+	label.add_theme_font_size_override("font_size", 50)
 	label.add_theme_color_override("font_color", Color(0.28, 0.43, 0.48))
 	parent.add_child(label)
 
