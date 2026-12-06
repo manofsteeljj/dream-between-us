@@ -91,7 +91,7 @@ roughness = 0.9
 size = Vector3(12,0.3,70)
 
 [sub_resource type="BoxShape3D" id="SidewalkShape"]
-size = Vector3(2.4,0.3,70)
+size = Vector3(3.4,0.3,70)
 
 [sub_resource type="BoxShape3D" id="ApartmentShape"]
 size = Vector3(17,10.4,8)
