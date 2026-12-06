@@ -1,4 +1,4 @@
-[gd_scene load_steps=84 format=3]
+[gd_scene load_steps=89 format=3]
 
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -223,6 +223,17 @@ size = Vector3(4.5,0.3,5.5)
 size = Vector3(34,0.3,2.0)
 [sub_resource type="BoxShape3D" id="BranchSidewalkShape"]
 size = Vector3(34,0.3,3.4)
+[sub_resource type="BoxMesh" id="CrosswalkStripeMesh"]
+size = Vector3(1.05,0.045,8.8)
+[sub_resource type="StandardMaterial3D" id="CrosswalkWhiteMat"]
+albedo_color = Color(0.88,0.9,0.88,1)
+roughness = 0.88
+[sub_resource type="BoxMesh" id="RoadEdgeLineMesh"]
+size = Vector3(140,0.035,0.16)
+[sub_resource type="BoxMesh" id="BranchEdgeLineMesh"]
+size = Vector3(34,0.035,0.16)
+[sub_resource type="BoxMesh" id="StopLineMesh"]
+size = Vector3(0.18,0.04,8.8)
 [sub_resource type="BoxMesh" id="RainStreakMesh"]
 size = Vector3(0.025,0.8,0.025)
 [sub_resource type="StandardMaterial3D" id="RainStreakMat"]
@@ -343,6 +354,90 @@ material_override = SubResource("SidewalkMat")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ApartmentWalkway"]
 shape = SubResource("ApartmentWalkShape")
 
+[node name="RightTurnCrosswalk_1" type="MeshInstance3D" parent="."]
+position = Vector3(8.00,0.035,-30)
+mesh = SubResource("CrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightTurnCrosswalk_2" type="MeshInstance3D" parent="."]
+position = Vector3(9.35,0.035,-30)
+mesh = SubResource("CrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightTurnCrosswalk_3" type="MeshInstance3D" parent="."]
+position = Vector3(10.70,0.035,-30)
+mesh = SubResource("CrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightTurnCrosswalk_4" type="MeshInstance3D" parent="."]
+position = Vector3(12.05,0.035,-30)
+mesh = SubResource("CrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightTurnCrosswalk_5" type="MeshInstance3D" parent="."]
+position = Vector3(13.40,0.035,-30)
+mesh = SubResource("CrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightTurnCrosswalk_6" type="MeshInstance3D" parent="."]
+position = Vector3(14.75,0.035,-30)
+mesh = SubResource("CrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightTurnCrosswalk_7" type="MeshInstance3D" parent="."]
+position = Vector3(16.10,0.035,-30)
+mesh = SubResource("CrosswalkStripeMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightTurnStopLine" type="MeshInstance3D" parent="."]
+position = Vector3(17.2,0.035,-30)
+mesh = SubResource("StopLineMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadEdgeLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-5.65,0.025,0)
+mesh = SubResource("RoadEdgeLineMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="MainRoadEdgeRight" type="MeshInstance3D" parent="."]
+position = Vector3(5.65,0.025,0)
+mesh = SubResource("RoadEdgeLineMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightBranchEdgeNorth" type="MeshInstance3D" parent="."]
+position = Vector3(23,0.025,-35.55)
+mesh = SubResource("BranchEdgeLineMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightBranchEdgeSouth" type="MeshInstance3D" parent="."]
+position = Vector3(23,0.025,-24.45)
+mesh = SubResource("BranchEdgeLineMesh")
+material_override = SubResource("CrosswalkWhiteMat")
+
+[node name="RightBranchCenterMark0" type="MeshInstance3D" parent="."]
+position = Vector3(20.0,0.028,-30)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("RoadMarkMesh")
+material_override = SubResource("RoadMarkMat")
+
+[node name="RightBranchCenterMark1" type="MeshInstance3D" parent="."]
+position = Vector3(26.2,0.028,-30)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("RoadMarkMesh")
+material_override = SubResource("RoadMarkMat")
+
+[node name="RightBranchCenterMark2" type="MeshInstance3D" parent="."]
+position = Vector3(32.4,0.028,-30)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("RoadMarkMesh")
+material_override = SubResource("RoadMarkMat")
+
+[node name="RightBranchCenterMark3" type="MeshInstance3D" parent="."]
+position = Vector3(38.6,0.028,-30)
+rotation_degrees = Vector3(0,90,0)
+mesh = SubResource("RoadMarkMesh")
+material_override = SubResource("RoadMarkMat")
+
 [node name="ApartmentBuilding" type="StaticBody3D" parent="."]
 position = Vector3(28,5.2,-42)
 [node name="Visual" type="MeshInstance3D" parent="./ApartmentBuilding"]
@@ -408,37 +503,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat1")
 
 [node name="Building1Window00" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,-10)
+position = Vector3(-9.32,2.1,-10)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building1Window01" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,-10)
+position = Vector3(-9.32,4.1,-10)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building1Window02" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,-10)
+position = Vector3(-9.32,6.1,-10)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building1Window10" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,-6)
+position = Vector3(-9.32,2.1,-6)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building1Window11" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,-6)
+position = Vector3(-9.32,4.1,-6)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building1Window12" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,-6)
+position = Vector3(-9.32,6.1,-6)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -460,37 +555,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat2")
 
 [node name="Building2Window00" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,-10)
+position = Vector3(9.32,2.1,-10)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building2Window01" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,-10)
+position = Vector3(9.32,4.1,-10)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building2Window02" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,-10)
+position = Vector3(9.32,6.1,-10)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building2Window10" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,-6)
+position = Vector3(9.32,2.1,-6)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building2Window11" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,-6)
+position = Vector3(9.32,4.1,-6)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building2Window12" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,-6)
+position = Vector3(9.32,6.1,-6)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -512,37 +607,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat3")
 
 [node name="Building3Window00" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,7)
+position = Vector3(-9.32,2.1,7)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building3Window01" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,7)
+position = Vector3(-9.32,4.1,7)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building3Window02" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,7)
+position = Vector3(-9.32,6.1,7)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building3Window10" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,11)
+position = Vector3(-9.32,2.1,11)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building3Window11" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,11)
+position = Vector3(-9.32,4.1,11)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building3Window12" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,11)
+position = Vector3(-9.32,6.1,11)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -564,37 +659,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat4")
 
 [node name="Building4Window00" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,7)
+position = Vector3(9.32,2.1,7)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building4Window01" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,7)
+position = Vector3(9.32,4.1,7)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building4Window02" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,7)
+position = Vector3(9.32,6.1,7)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building4Window10" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,11)
+position = Vector3(9.32,2.1,11)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building4Window11" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,11)
+position = Vector3(9.32,4.1,11)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building4Window12" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,11)
+position = Vector3(9.32,6.1,11)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -616,37 +711,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat5")
 
 [node name="Building5Window00" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,24)
+position = Vector3(-9.32,2.1,24)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building5Window01" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,24)
+position = Vector3(-9.32,4.1,24)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building5Window02" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,24)
+position = Vector3(-9.32,6.1,24)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building5Window10" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,28)
+position = Vector3(-9.32,2.1,28)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building5Window11" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,28)
+position = Vector3(-9.32,4.1,28)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building5Window12" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,28)
+position = Vector3(-9.32,6.1,28)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -668,37 +763,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat6")
 
 [node name="Building6Window00" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,24)
+position = Vector3(9.32,2.1,24)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building6Window01" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,24)
+position = Vector3(9.32,4.1,24)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building6Window02" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,24)
+position = Vector3(9.32,6.1,24)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building6Window10" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,28)
+position = Vector3(9.32,2.1,28)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building6Window11" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,28)
+position = Vector3(9.32,4.1,28)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="Building6Window12" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,28)
+position = Vector3(9.32,6.1,28)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1374,37 +1469,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat3")
 
 [node name="ShopAWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,-61)
+position = Vector3(-9.32,2.1,-61)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopAWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,-61)
+position = Vector3(-9.32,4.1,-61)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopAWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,-61)
+position = Vector3(-9.32,6.1,-61)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopAWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,-57)
+position = Vector3(-9.32,2.1,-57)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopAWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,-57)
+position = Vector3(-9.32,4.1,-57)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopAWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,-57)
+position = Vector3(-9.32,6.1,-57)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1424,37 +1519,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat2")
 
 [node name="HouseAWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,-61)
+position = Vector3(9.32,2.1,-61)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseAWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,-61)
+position = Vector3(9.32,4.1,-61)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseAWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,-61)
+position = Vector3(9.32,6.1,-61)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseAWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,-57)
+position = Vector3(9.32,2.1,-57)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseAWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,-57)
+position = Vector3(9.32,4.1,-57)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseAWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,-57)
+position = Vector3(9.32,6.1,-57)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1474,37 +1569,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat3")
 
 [node name="HouseBWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,-43)
+position = Vector3(-9.32,2.1,-43)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseBWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,-43)
+position = Vector3(-9.32,4.1,-43)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseBWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,-43)
+position = Vector3(-9.32,6.1,-43)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseBWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,-39)
+position = Vector3(-9.32,2.1,-39)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseBWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,-39)
+position = Vector3(-9.32,4.1,-39)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseBWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,-39)
+position = Vector3(-9.32,6.1,-39)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1524,37 +1619,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat2")
 
 [node name="ShopBWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,-45)
+position = Vector3(9.32,2.1,-45)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopBWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,-45)
+position = Vector3(9.32,4.1,-45)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopBWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,-45)
+position = Vector3(9.32,6.1,-45)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopBWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,-41)
+position = Vector3(9.32,2.1,-41)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopBWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,-41)
+position = Vector3(9.32,4.1,-41)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopBWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,-41)
+position = Vector3(9.32,6.1,-41)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1574,37 +1669,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat3")
 
 [node name="HouseCWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,42)
+position = Vector3(-9.32,2.1,42)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseCWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,42)
+position = Vector3(-9.32,4.1,42)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseCWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,42)
+position = Vector3(-9.32,6.1,42)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseCWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,46)
+position = Vector3(-9.32,2.1,46)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseCWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,46)
+position = Vector3(-9.32,4.1,46)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseCWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,46)
+position = Vector3(-9.32,6.1,46)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1624,37 +1719,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat2")
 
 [node name="HouseDWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,42)
+position = Vector3(9.32,2.1,42)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseDWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,42)
+position = Vector3(9.32,4.1,42)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseDWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,42)
+position = Vector3(9.32,6.1,42)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseDWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,46)
+position = Vector3(9.32,2.1,46)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseDWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,46)
+position = Vector3(9.32,4.1,46)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseDWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,46)
+position = Vector3(9.32,6.1,46)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1674,37 +1769,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat3")
 
 [node name="ShopCWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,60)
+position = Vector3(-9.32,2.1,60)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopCWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,60)
+position = Vector3(-9.32,4.1,60)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopCWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,60)
+position = Vector3(-9.32,6.1,60)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopCWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,2.1,64)
+position = Vector3(-9.32,2.1,64)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopCWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,4.1,64)
+position = Vector3(-9.32,4.1,64)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="ShopCWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(-9.475,6.1,64)
+position = Vector3(-9.32,6.1,64)
 rotation_degrees = Vector3(0,90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
@@ -1724,37 +1819,37 @@ mesh = SubResource("FacadeMesh")
 material_override = SubResource("FacadeMat2")
 
 [node name="HouseEWindow00" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,60)
+position = Vector3(9.32,2.1,60)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseEWindow01" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,60)
+position = Vector3(9.32,4.1,60)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseEWindow02" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,60)
+position = Vector3(9.32,6.1,60)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseEWindow10" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,2.1,64)
+position = Vector3(9.32,2.1,64)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseEWindow11" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,4.1,64)
+position = Vector3(9.32,4.1,64)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
 
 [node name="HouseEWindow12" type="MeshInstance3D" parent="."]
-position = Vector3(9.475,6.1,64)
+position = Vector3(9.32,6.1,64)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
