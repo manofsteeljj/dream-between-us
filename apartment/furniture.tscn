@@ -1,4 +1,4 @@
-[gd_scene load_steps=141 format=3]
+[gd_scene load_steps=161 format=3]
 
 
 [sub_resource type="BoxMesh" id="BedFrameMesh"]
@@ -528,6 +528,67 @@ size = Vector3(0.94, 1.19, 0.025)
 [sub_resource type="StandardMaterial3D" id="WallArtCanvasMat"]
 albedo_color = Color(0.52, 0.57, 0.49, 1)
 roughness = 0.9
+
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape1"]
+size = Vector3(3.1, 1.05, 4.05)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape2"]
+size = Vector3(3.1, 1.75, 0.22)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape3"]
+size = Vector3(1.05, 1.15, 0.95)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape4"]
+size = Vector3(3.75, 1.2, 1.55)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape5"]
+size = Vector3(1.55, 1.0, 0.22)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape6"]
+size = Vector3(1.15, 1.0, 1.1)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape7"]
+size = Vector3(1.15, 1.3, 0.25)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape8"]
+size = Vector3(2.1, 3.0, 1.15)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape9"]
+size = Vector3(1.95, 2.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape10"]
+size = Vector3(3.55, 1.65, 1.35)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape11"]
+size = Vector3(2.2, 0.62, 1.25)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape12"]
+size = Vector3(3.3, 0.72, 0.58)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape13"]
+size = Vector3(2.8, 1.7, 0.25)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape14"]
+size = Vector3(0.95, 0.85, 0.95)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape15"]
+size = Vector3(2.6, 0.9, 1.6)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape16"]
+size = Vector3(0.9, 1.5, 0.95)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape17"]
+size = Vector3(0.9, 1.5, 0.95)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape18"]
+size = Vector3(0.55, 2.25, 0.55)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape19"]
+size = Vector3(0.65, 1.35, 0.65)
+
+[sub_resource type="BoxShape3D" id="FurnitureCollisionShape20"]
+size = Vector3(0.7, 1.35, 0.7)
 
 [node name="Furniture" type="Node3D"]
 
@@ -1228,3 +1289,85 @@ position = Vector3(8.28, 0.65, 5.4)
 rotation = Vector3(0, 0, 0.3)
 mesh = SubResource("PlantLeaf1Mesh")
 material_override = SubResource("PlantLeaf1Mat")
+
+[node name="FurnitureCollisions" type="StaticBody3D" parent="."]
+[node name="BedBaseCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(-5.5, 0.52, -5.5)
+shape = SubResource("FurnitureCollisionShape1")
+
+[node name="BedHeadboardCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(-5.5, 0.88, -7.42)
+shape = SubResource("FurnitureCollisionShape2")
+
+[node name="NightstandCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(-7.55, 0.58, -5.5)
+shape = SubResource("FurnitureCollisionShape3")
+
+[node name="DeskTopAndFrameCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(4.4, 0.62, -6)
+shape = SubResource("FurnitureCollisionShape4")
+
+[node name="DeskMonitorCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(4.4, 1.95, -6.42)
+shape = SubResource("FurnitureCollisionShape5")
+
+[node name="DeskChairSeatCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(4.4, 0.75, -3.8)
+shape = SubResource("FurnitureCollisionShape6")
+
+[node name="DeskChairBackCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(4.4, 1.35, -4.22)
+shape = SubResource("FurnitureCollisionShape7")
+
+[node name="WardrobeCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(8, 1.5, -5.8)
+shape = SubResource("FurnitureCollisionShape8")
+
+[node name="BookshelfCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(-9.4, 1.4, -1.0)
+shape = SubResource("FurnitureCollisionShape9")
+
+[node name="LivingRoomSofaCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(0, 0.83, 2.6)
+shape = SubResource("FurnitureCollisionShape10")
+
+[node name="CoffeeTableCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(0, 0.55, 0.15)
+shape = SubResource("FurnitureCollisionShape11")
+
+[node name="TVStandCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(0, 0.38, -8.85)
+shape = SubResource("FurnitureCollisionShape12")
+
+[node name="TelevisionCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(0, 1.65, -9.05)
+shape = SubResource("FurnitureCollisionShape13")
+
+[node name="SideTableCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(-2.5, 0.43, 2.55)
+shape = SubResource("FurnitureCollisionShape14")
+
+[node name="DiningTableTopCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(6, 0.45, 2.2)
+shape = SubResource("FurnitureCollisionShape15")
+
+[node name="DiningChairLeftCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(4.25, 0.75, 2.2)
+shape = SubResource("FurnitureCollisionShape16")
+
+[node name="DiningChairRightCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(7.75, 0.75, 2.2)
+shape = SubResource("FurnitureCollisionShape17")
+
+[node name="FloorLampBaseAndStemCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(-3.2, 1.12, 3.0)
+shape = SubResource("FurnitureCollisionShape18")
+
+[node name="PlantPotAndLeavesCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(6, 1.0, -6)
+shape = SubResource("FurnitureCollisionShape19")
+
+[node name="CornerPlantCollision" type="CollisionShape3D" parent="FurnitureCollisions"]
+position = Vector3(8.1, 0.7, 5.4)
+shape = SubResource("FurnitureCollisionShape20")
+
