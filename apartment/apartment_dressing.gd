@@ -277,7 +277,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var player_xz := Vector2(story_player.global_position.x, story_player.global_position.z)
 	if not photo_seen and player_xz.distance_to(Vector2(4.4, -8.0)) < 3.2:
 		photo_seen = true
-		_show_story_message("The photograph has a small tear across the middle. Sam once asked Justin to repair it. He remembers promising he would — but he never did.", 7.0)
+		_show_story_message("The photograph has a small tear across the middle. Iris once asked Justin to repair it. He remembers promising he would — but he never did.", 7.0)
 	elif photo_seen and player_xz.distance_to(Vector2(-5.5, -5.5)) < 3.2:
 		_show_story_message("Exhausted, Justin finally closes his eyes...", 3.0)
 		await get_tree().create_timer(1.0).timeout
