@@ -343,7 +343,7 @@ func _process(_delta: float) -> void:
 	if Time.get_ticks_msec() < story_message_until:
 		return
 	var player_xz := Vector2(story_player.global_position.x, story_player.global_position.z)
-	var photo_distance := player_xz.distance_to(Vector2(4.4, -5.8))
+	var photo_distance := player_xz.distance_to(Vector2(4.4, -8.0))
 	var bed_distance := player_xz.distance_to(Vector2(-5.5, -5.5))
 	if not photo_seen and photo_distance < 3.2:
 		story_hint.text = "PRESS E TO INSPECT THE PHOTOGRAPH"
@@ -358,7 +358,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if story_player == null or story_hint == null:
 		return
 	var player_xz := Vector2(story_player.global_position.x, story_player.global_position.z)
-	if not photo_seen and player_xz.distance_to(Vector2(4.4, -5.8)) < 3.2:
+	if not photo_seen and player_xz.distance_to(Vector2(4.4, -8.0)) < 3.2:
 		photo_seen = true
 		_show_story_message("The photograph has a small tear across the middle. Sam once asked Justin to repair it. He remembers promising he would — but he never did.", 7.0)
 	elif photo_seen and player_xz.distance_to(Vector2(-5.5, -5.5)) < 3.2:
