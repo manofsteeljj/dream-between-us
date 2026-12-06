@@ -52,6 +52,9 @@ func _apply_room_materials() -> void:
 	var floor := get_node_or_null("Floor") as MeshInstance3D
 	if floor:
 		floor.material_override = _material(Color(0.29, 0.22, 0.19), 0.92)
+	var roof := get_node_or_null("Roof") as MeshInstance3D
+	if roof:
+		roof.material_override = _material(Color(0.19, 0.20, 0.24), 0.96)
 	for wall_name in ["Wall1", "Wall2", "Wall3", "Wall4", "Wall5", "Wall6", "Wall7", "Wall8"]:
 		var wall := get_node_or_null(wall_name) as MeshInstance3D
 		if wall:
