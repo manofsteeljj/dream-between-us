@@ -1,4 +1,4 @@
-[gd_scene load_steps=89 format=3]
+[gd_scene load_steps=93 format=3]
 
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -234,6 +234,18 @@ size = Vector3(140,0.035,0.16)
 size = Vector3(34,0.035,0.16)
 [sub_resource type="BoxMesh" id="StopLineMesh"]
 size = Vector3(0.18,0.04,8.8)
+[sub_resource type="StandardMaterial3D" id="YellowBoxMat"]
+albedo_color = Color(1.0,0.78,0.02,1)
+emission_enabled = true
+emission = Color(0.65,0.38,0.005,1)
+emission_energy_multiplier = 0.45
+roughness = 0.85
+[sub_resource type="BoxMesh" id="YellowBoxLongMesh"]
+size = Vector3(12,0.045,0.22)
+[sub_resource type="BoxMesh" id="YellowBoxShortMesh"]
+size = Vector3(0.22,0.045,12)
+[sub_resource type="BoxMesh" id="YellowBoxDiagonalMesh"]
+size = Vector3(0.22,0.045,17)
 [sub_resource type="BoxMesh" id="RainStreakMesh"]
 size = Vector3(0.025,0.8,0.025)
 [sub_resource type="StandardMaterial3D" id="RainStreakMat"]
@@ -348,43 +360,75 @@ material_override = SubResource("SidewalkMat")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RightTurnSidewalk_South"]
 shape = SubResource("BranchSidewalkShape")
 
+[node name="JunctionYellowBox_North" type="MeshInstance3D" parent="."]
+position = Vector3(12.5,0.045,-36)
+mesh = SubResource("YellowBoxLongMesh")
+material_override = SubResource("YellowBoxMat")
+
+[node name="JunctionYellowBox_South" type="MeshInstance3D" parent="."]
+position = Vector3(12.5,0.045,-24)
+mesh = SubResource("YellowBoxLongMesh")
+material_override = SubResource("YellowBoxMat")
+
+[node name="JunctionYellowBox_West" type="MeshInstance3D" parent="."]
+position = Vector3(6.5,0.045,-30)
+mesh = SubResource("YellowBoxShortMesh")
+material_override = SubResource("YellowBoxMat")
+
+[node name="JunctionYellowBox_East" type="MeshInstance3D" parent="."]
+position = Vector3(18.5,0.045,-30)
+mesh = SubResource("YellowBoxShortMesh")
+material_override = SubResource("YellowBoxMat")
+
+[node name="JunctionYellowBox_DiagonalA" type="MeshInstance3D" parent="."]
+position = Vector3(12.5,0.05,-30)
+rotation_degrees = Vector3(0,45,0)
+mesh = SubResource("YellowBoxDiagonalMesh")
+material_override = SubResource("YellowBoxMat")
+
+[node name="JunctionYellowBox_DiagonalB" type="MeshInstance3D" parent="."]
+position = Vector3(12.5,0.05,-30)
+rotation_degrees = Vector3(0,-45,0)
+mesh = SubResource("YellowBoxDiagonalMesh")
+material_override = SubResource("YellowBoxMat")
+
 [node name="RightTurnCrosswalk_1" type="MeshInstance3D" parent="."]
-position = Vector3(8.00,0.035,-30)
+position = Vector3(20.30,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="RightTurnCrosswalk_2" type="MeshInstance3D" parent="."]
-position = Vector3(9.35,0.035,-30)
+position = Vector3(21.65,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="RightTurnCrosswalk_3" type="MeshInstance3D" parent="."]
-position = Vector3(10.70,0.035,-30)
+position = Vector3(23.00,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="RightTurnCrosswalk_4" type="MeshInstance3D" parent="."]
-position = Vector3(12.05,0.035,-30)
+position = Vector3(24.35,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="RightTurnCrosswalk_5" type="MeshInstance3D" parent="."]
-position = Vector3(13.40,0.035,-30)
+position = Vector3(25.70,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="RightTurnCrosswalk_6" type="MeshInstance3D" parent="."]
-position = Vector3(14.75,0.035,-30)
+position = Vector3(27.05,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="RightTurnCrosswalk_7" type="MeshInstance3D" parent="."]
-position = Vector3(16.10,0.035,-30)
+position = Vector3(28.40,0.035,-30)
 mesh = SubResource("CrosswalkStripeMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
 [node name="RightTurnStopLine" type="MeshInstance3D" parent="."]
-position = Vector3(17.2,0.035,-30)
+position = Vector3(18.9,0.035,-30)
 mesh = SubResource("StopLineMesh")
 material_override = SubResource("CrosswalkWhiteMat")
 
