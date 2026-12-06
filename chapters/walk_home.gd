@@ -84,12 +84,12 @@ func _build_hud() -> void:
 	toast_title.add_theme_constant_override("outline_size", 1)
 	toast_text.add_child(toast_title)
 	var toast_body := Label.new()
-	toast_body.text = "Make your way home."
+	toast_body.text = "Follow the sidewalk to your apartment."
 	toast_body.add_theme_font_size_override("font_size", 17)
 	toast_body.add_theme_color_override("font_color", Color(0.94, 0.93, 0.91))
 	toast_text.add_child(toast_body)
 	var toast_hint := Label.new()
-	toast_hint.text = "WASD  Move     ·     Mouse  Look"
+	toast_hint.text = "WASD Move  ·  Mouse Look  ·  Cross at the marked junction"
 	toast_hint.add_theme_font_size_override("font_size", 10)
 	toast_hint.add_theme_color_override("font_color", Color(0.67, 0.69, 0.76))
 	toast_text.add_child(toast_hint)
