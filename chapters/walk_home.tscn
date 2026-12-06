@@ -304,36 +304,6 @@ mesh = SubResource("SidewalkMesh")
 material_override = SubResource("SidewalkMat")
 
 
-[node name="Visual" type="MeshInstance3D" parent="CurvedRoad1"]
-mesh = SubResource("CurveRoadSegmentMesh")
-material_override = SubResource("RoadWetMat")
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CurvedRoad1"]
-shape = SubResource("CurveRoadSegmentShape")
-
-[node name="Visual" type="MeshInstance3D" parent="CurvedRoad2"]
-mesh = SubResource("CurveRoadSegmentMesh")
-material_override = SubResource("RoadWetMat")
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CurvedRoad2"]
-shape = SubResource("CurveRoadSegmentShape")
-
-[node name="Visual" type="MeshInstance3D" parent="CurvedRoad3"]
-mesh = SubResource("CurveRoadSegmentMesh")
-material_override = SubResource("RoadWetMat")
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CurvedRoad3"]
-shape = SubResource("CurveRoadSegmentShape")
-
-[node name="Visual" type="MeshInstance3D" parent="CurvedRoad4"]
-mesh = SubResource("CurveRoadSegmentMesh")
-material_override = SubResource("RoadWetMat")
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CurvedRoad4"]
-shape = SubResource("CurveRoadSegmentShape")
-
-[node name="Visual" type="MeshInstance3D" parent="RightRoadStraight"]
-mesh = SubResource("CurveRoadExitMesh")
-material_override = SubResource("RoadWetMat")
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RightRoadStraight"]
-shape = SubResource("CurveRoadExitShape")
-
 [node name="ApartmentWalkway" type="StaticBody3D" parent="."]
 position = Vector3(28,-0.15,-36.1)
 [node name="Visual" type="MeshInstance3D" parent="ApartmentWalkway"]
