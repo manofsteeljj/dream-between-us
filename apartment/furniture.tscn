@@ -1193,3 +1193,38 @@ position = Vector3(-7.6, 2.55, 9.405)
 rotation = Vector3(0, 3.14159265, 0)
 mesh = SubResource("WallArtCanvasMesh")
 material_override = SubResource("WallArtCanvasMat")
+
+
+[node name="RightWallArtFrame01" type="MeshInstance3D" parent="."]
+position = Vector3(9.48, 2.65, -1.8)
+rotation = Vector3(0, -1.57079633, 0)
+mesh = SubResource("WallArtFrameMesh")
+material_override = SubResource("WallArtFrameMat")
+[node name="RightWallArtCanvas01" type="MeshInstance3D" parent="."]
+position = Vector3(9.405, 2.65, -1.8)
+rotation = Vector3(0, -1.57079633, 0)
+mesh = SubResource("WallArtCanvasMesh")
+material_override = SubResource("WallArtCanvasMat")
+[node name="RightWallArtFrame02" type="MeshInstance3D" parent="."]
+position = Vector3(9.48, 2.65, 1.0)
+rotation = Vector3(0, -1.57079633, 0)
+mesh = SubResource("WallArtFrameMesh")
+material_override = SubResource("WallArtFrameMat")
+[node name="RightWallArtCanvas02" type="MeshInstance3D" parent="."]
+position = Vector3(9.405, 2.65, 1.0)
+rotation = Vector3(0, -1.57079633, 0)
+mesh = SubResource("WallArtCanvasMesh")
+material_override = SubResource("WallArtCanvasMat")
+[node name="CornerPlantPot" type="MeshInstance3D" parent="."]
+position = Vector3(8.1, 0.22, 5.4)
+mesh = SubResource("PlantPotMesh")
+material_override = SubResource("PlantPotMat")
+[node name="CornerPlantLeaf01" type="MeshInstance3D" parent="."]
+position = Vector3(8.1, 0.65, 5.4)
+mesh = SubResource("PlantLeaf0Mesh")
+material_override = SubResource("PlantLeaf0Mat")
+[node name="CornerPlantLeaf02" type="MeshInstance3D" parent="."]
+position = Vector3(8.28, 0.65, 5.4)
+rotation = Vector3(0, 0, 0.3)
+mesh = SubResource("PlantLeaf1Mesh")
+material_override = SubResource("PlantLeaf1Mat")
