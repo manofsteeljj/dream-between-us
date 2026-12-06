@@ -194,8 +194,6 @@ current = true
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1037938558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.116318, 12.784742)
 
-[node name="Dreamdoor" type="Area3D" parent="." unique_id=459384621]
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("ApartmentEnvironment")
 
