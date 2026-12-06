@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=3]
+[gd_scene load_steps=114 format=3]
 
 [ext_resource type="Script" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" path="res://apartment/code/justin.gd" id="2"]
@@ -283,6 +283,61 @@ size = Vector3(100,0.25,180)
 [sub_resource type="StandardMaterial3D" id="StreetGroundVisualMat"]
 albedo_color = Color(0.055,0.065,0.075,1)
 roughness = 0.98
+
+
+[sub_resource type="BoxMesh" id="BranchBuildingMesh"]
+size = Vector3(8,8,6)
+[sub_resource type="BoxShape3D" id="BranchBuildingShape"]
+size = Vector3(8,8,6)
+[sub_resource type="BoxMesh" id="BranchFacadeMesh"]
+size = Vector3(7.7,7.7,0.12)
+[sub_resource type="BoxMesh" id="BranchDoorMesh"]
+size = Vector3(1.35,2.6,0.16)
+[sub_resource type="StandardMaterial3D" id="BranchDoorMat"]
+albedo_color = Color(0.055,0.07,0.09,1)
+roughness = 0.72
+[sub_resource type="BoxMesh" id="BranchAwningMesh"]
+size = Vector3(7.6,0.35,1.0)
+[sub_resource type="StandardMaterial3D" id="BranchAwningRed"]
+albedo_color = Color(0.42,0.095,0.065,1)
+roughness = 0.8
+[sub_resource type="StandardMaterial3D" id="BranchAwningTeal"]
+albedo_color = Color(0.035,0.22,0.22,1)
+roughness = 0.8
+[sub_resource type="BoxMesh" id="BranchSignMesh"]
+size = Vector3(4.0,0.72,0.18)
+[sub_resource type="StandardMaterial3D" id="BranchSignWarm"]
+albedo_color = Color(0.88,0.55,0.22,1)
+emission_enabled = true
+emission = Color(0.48,0.19,0.045,1)
+emission_energy_multiplier = 0.55
+[sub_resource type="BoxMesh" id="StreetBinMesh"]
+size = Vector3(0.72,1.0,0.72)
+[sub_resource type="StandardMaterial3D" id="StreetBinMat"]
+albedo_color = Color(0.055,0.13,0.12,1)
+roughness = 0.88
+[sub_resource type="BoxMesh" id="BenchSeatMesh"]
+size = Vector3(1.8,0.14,0.55)
+[sub_resource type="BoxMesh" id="BenchLegMesh"]
+size = Vector3(0.12,0.55,0.12)
+[sub_resource type="StandardMaterial3D" id="BenchWoodMat"]
+albedo_color = Color(0.25,0.12,0.07,1)
+roughness = 0.88
+[sub_resource type="BoxShape3D" id="StreetPropCollision"]
+size = Vector3(0.9,1.2,0.9)
+[sub_resource type="BoxMesh" id="ShopShutterMesh"]
+size = Vector3(2.2,2.6,0.12)
+[sub_resource type="StandardMaterial3D" id="ShopShutterMat"]
+albedo_color = Color(0.12,0.15,0.17,1)
+roughness = 0.9
+[sub_resource type="BoxMesh" id="BranchWindowGlowMesh"]
+size = Vector3(1.45,1.25,0.08)
+[sub_resource type="StandardMaterial3D" id="BranchWindowGlowMat"]
+albedo_color = Color(1.0,0.64,0.34,1)
+emission_enabled = true
+emission = Color(1.0,0.38,0.12,1)
+emission_energy_multiplier = 0.75
+roughness = 0.32
 
 [node name="WalkHome" type="Node3D"]
 script = ExtResource("1")
@@ -1923,3 +1978,190 @@ position = Vector3(9.32,6.1,64)
 rotation_degrees = Vector3(0,-90,0)
 mesh = SubResource("WindowMesh")
 material_override = SubResource("WindowMat")
+
+
+[node name="BranchMiniMart" type="StaticBody3D" parent="."]
+position = Vector3(10,4,-48)
+[node name="Visual" type="MeshInstance3D" parent="BranchMiniMart"]
+mesh = SubResource("BranchBuildingMesh")
+material_override = SubResource("BldMat3")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BranchMiniMart"]
+shape = SubResource("BranchBuildingShape")
+[node name="Facade" type="MeshInstance3D" parent="."]
+position = Vector3(10,4,-44.94)
+mesh = SubResource("BranchFacadeMesh")
+material_override = SubResource("FacadeMat3")
+[node name="WindowLeft" type="MeshInstance3D" parent="."]
+position = Vector3(7.7,4.1,-44.84)
+mesh = SubResource("BranchWindowGlowMesh")
+material_override = SubResource("BranchWindowGlowMat")
+[node name="WindowRight" type="MeshInstance3D" parent="."]
+position = Vector3(12.3,4.1,-44.84)
+mesh = SubResource("BranchWindowGlowMesh")
+material_override = SubResource("BranchWindowGlowMat")
+[node name="Door" type="MeshInstance3D" parent="."]
+position = Vector3(10,1.65,-44.82)
+mesh = SubResource("BranchDoorMesh")
+material_override = SubResource("BranchDoorMat")
+[node name="Awning" type="MeshInstance3D" parent="."]
+position = Vector3(10,2.9,-44.25)
+mesh = SubResource("BranchAwningMesh")
+material_override = SubResource("BranchAwningRed")
+[node name="Sign" type="MeshInstance3D" parent="."]
+position = Vector3(10,6.55,-44.82)
+mesh = SubResource("BranchSignMesh")
+material_override = SubResource("BranchSignWarm")
+
+[node name="BranchCafe" type="StaticBody3D" parent="."]
+position = Vector3(10,4,-12)
+[node name="Visual" type="MeshInstance3D" parent="BranchCafe"]
+mesh = SubResource("BranchBuildingMesh")
+material_override = SubResource("BldMat4")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BranchCafe"]
+shape = SubResource("BranchBuildingShape")
+[node name="Facade" type="MeshInstance3D" parent="."]
+position = Vector3(10,4,-15.06)
+rotation_degrees = Vector3(0,180,0)
+mesh = SubResource("BranchFacadeMesh")
+material_override = SubResource("FacadeMat4")
+[node name="WindowLeft" type="MeshInstance3D" parent="."]
+position = Vector3(7.7,4.1,-15.16)
+rotation_degrees = Vector3(0,180,0)
+mesh = SubResource("BranchWindowGlowMesh")
+material_override = SubResource("BranchWindowGlowMat")
+[node name="WindowRight" type="MeshInstance3D" parent="."]
+position = Vector3(12.3,4.1,-15.16)
+rotation_degrees = Vector3(0,180,0)
+mesh = SubResource("BranchWindowGlowMesh")
+material_override = SubResource("BranchWindowGlowMat")
+[node name="Door" type="MeshInstance3D" parent="."]
+position = Vector3(10,1.65,-15.18)
+rotation_degrees = Vector3(0,180,0)
+mesh = SubResource("BranchDoorMesh")
+material_override = SubResource("BranchDoorMat")
+[node name="Awning" type="MeshInstance3D" parent="."]
+position = Vector3(10,2.9,-15.75)
+mesh = SubResource("BranchAwningMesh")
+material_override = SubResource("BranchAwningTeal")
+[node name="Sign" type="MeshInstance3D" parent="."]
+position = Vector3(10,6.55,-15.18)
+rotation_degrees = Vector3(0,180,0)
+mesh = SubResource("BranchSignMesh")
+material_override = SubResource("BranchSignWarm")
+
+[node name="BranchResidence" type="StaticBody3D" parent="."]
+position = Vector3(34,4,-48)
+scale = Vector3(1.0,1.15,1.0)
+[node name="Visual" type="MeshInstance3D" parent="BranchResidence"]
+mesh = SubResource("BranchBuildingMesh")
+material_override = SubResource("BldMat2")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BranchResidence"]
+shape = SubResource("BranchBuildingShape")
+[node name="Facade" type="MeshInstance3D" parent="."]
+position = Vector3(34,4,-44.94)
+mesh = SubResource("BranchFacadeMesh")
+material_override = SubResource("FacadeMat2")
+[node name="WindowLeft" type="MeshInstance3D" parent="."]
+position = Vector3(31.7,4.2,-44.84)
+mesh = SubResource("BranchWindowGlowMesh")
+material_override = SubResource("BranchWindowGlowMat")
+[node name="WindowRight" type="MeshInstance3D" parent="."]
+position = Vector3(36.3,4.2,-44.84)
+mesh = SubResource("BranchWindowGlowMesh")
+material_override = SubResource("BranchWindowGlowMat")
+[node name="Door" type="MeshInstance3D" parent="."]
+position = Vector3(34,1.65,-44.82)
+mesh = SubResource("BranchDoorMesh")
+material_override = SubResource("BranchDoorMat")
+
+[node name="BranchLampPoleA" type="MeshInstance3D" parent="."]
+position = Vector3(6.8,3.0,-38.2)
+mesh = SubResource("LampPoleMesh")
+material_override = SubResource("LampPoleMat")
+[node name="BranchLampArmA" type="MeshInstance3D" parent="."]
+position = Vector3(7.2,5.7,-38.2)
+mesh = SubResource("LampArmMesh")
+material_override = SubResource("LampArmMat")
+[node name="BranchLampHeadA" type="MeshInstance3D" parent="."]
+position = Vector3(7.6,5.85,-38.2)
+mesh = SubResource("LampHeadMesh")
+material_override = SubResource("LampHeadMat")
+[node name="BranchLampLightA" type="OmniLight3D" parent="."]
+position = Vector3(7.6,5.55,-38.2)
+light_color = Color(0.62,0.76,1,1)
+light_energy = 2.6
+omni_range = 14.0
+shadow_enabled = false
+
+[node name="BranchLampPoleB" type="MeshInstance3D" parent="."]
+position = Vector3(23,3.0,-38.2)
+mesh = SubResource("LampPoleMesh")
+material_override = SubResource("LampPoleMat")
+[node name="BranchLampArmB" type="MeshInstance3D" parent="."]
+position = Vector3(23.4,5.7,-38.2)
+mesh = SubResource("LampArmMesh")
+material_override = SubResource("LampArmMat")
+[node name="BranchLampHeadB" type="MeshInstance3D" parent="."]
+position = Vector3(23.8,5.85,-38.2)
+mesh = SubResource("LampHeadMesh")
+material_override = SubResource("LampHeadMat")
+[node name="BranchLampLightB" type="OmniLight3D" parent="."]
+position = Vector3(23.8,5.55,-38.2)
+light_color = Color(0.62,0.76,1,1)
+light_energy = 3.2
+omni_range = 16.0
+shadow_enabled = false
+
+[node name="BranchLampPoleC" type="MeshInstance3D" parent="."]
+position = Vector3(39,3.0,-38.2)
+mesh = SubResource("LampPoleMesh")
+material_override = SubResource("LampPoleMat")
+[node name="BranchLampArmC" type="MeshInstance3D" parent="."]
+position = Vector3(39.4,5.7,-38.2)
+mesh = SubResource("LampArmMesh")
+material_override = SubResource("LampArmMat")
+[node name="BranchLampHeadC" type="MeshInstance3D" parent="."]
+position = Vector3(39.8,5.85,-38.2)
+mesh = SubResource("LampHeadMesh")
+material_override = SubResource("LampHeadMat")
+[node name="BranchLampLightC" type="OmniLight3D" parent="."]
+position = Vector3(39.8,5.55,-38.2)
+light_color = Color(0.62,0.76,1,1)
+light_energy = 2.8
+omni_range = 15.0
+shadow_enabled = false
+
+[node name="BranchTrashBinA" type="MeshInstance3D" parent="."]
+position = Vector3(16,0.65,-38.0)
+mesh = SubResource("StreetBinMesh")
+material_override = SubResource("StreetBinMat")
+[node name="BranchTrashBinB" type="MeshInstance3D" parent="."]
+position = Vector3(30,0.65,-21.7)
+mesh = SubResource("StreetBinMesh")
+material_override = SubResource("StreetBinMat")
+
+[node name="BranchBenchSeat" type="MeshInstance3D" parent="."]
+position = Vector3(25,1.0,-21.8)
+mesh = SubResource("BenchSeatMesh")
+material_override = SubResource("BenchWoodMat")
+[node name="BranchBenchLegA" type="MeshInstance3D" parent="."]
+position = Vector3(24.25,0.72,-21.8)
+mesh = SubResource("BenchLegMesh")
+material_override = SubResource("BenchWoodMat")
+[node name="BranchBenchLegB" type="MeshInstance3D" parent="."]
+position = Vector3(25.75,0.72,-21.8)
+mesh = SubResource("BenchLegMesh")
+material_override = SubResource("BenchWoodMat")
+
+[node name="BranchShopWindowGlowA" type="OmniLight3D" parent="."]
+position = Vector3(10,3.8,-44.0)
+light_color = Color(1,0.55,0.28,1)
+light_energy = 1.1
+omni_range = 7.0
+shadow_enabled = false
+[node name="BranchShopWindowGlowB" type="OmniLight3D" parent="."]
+position = Vector3(10,3.8,-16.0)
+light_color = Color(0.35,0.8,0.72,1)
+light_energy = 1.0
+omni_range = 7.0
+shadow_enabled = false
