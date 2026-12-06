@@ -387,7 +387,7 @@ mesh = SubResource("YellowBoxDiagonalMesh")
 material_override = SubResource("YellowBoxMat")
 
 [node name="JunctionYellowBox_DiagonalB" type="MeshInstance3D" parent="."]
-position = Vector3(12.5,0.05,-30)
+position = Vector3(6,0.05,-30)
 rotation_degrees = Vector3(0,-45,0)
 mesh = SubResource("YellowBoxDiagonalMesh")
 material_override = SubResource("YellowBoxMat")
