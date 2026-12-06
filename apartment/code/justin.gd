@@ -167,21 +167,21 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var header := ColorRect.new()
 	header.color = Color(0.99, 0.99, 1.0)
 	header.position = Vector2(0, 0)
-	header.size = Vector2(768, 205)
+	header.size = Vector2(1536, 410)
 	ui.add_child(header)
 
 	var contact := Label.new()
 	contact.text = "IRIS"
-	contact.position = Vector2(54, 62)
-	contact.size = Vector2(660, 70)
+	contact.position = Vector2(108, 124)
+	contact.size = Vector2(1320, 140)
 	contact.add_theme_font_size_override("font_size", 72)
 	contact.add_theme_color_override("font_color", Color(0.08, 0.12, 0.18))
 	ui.add_child(contact)
 
 	var status := Label.new()
 	status.text = "Today"
-	status.position = Vector2(54, 145)
-	status.size = Vector2(660, 42)
+	status.position = Vector2(108, 290)
+	status.size = Vector2(1320, 84)
 	status.add_theme_font_size_override("font_size", 42)
 	status.add_theme_color_override("font_color", Color(0.38, 0.43, 0.49))
 	ui.add_child(status)
@@ -194,14 +194,14 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var home_bar := ColorRect.new()
 	home_bar.color = Color(0.16, 0.19, 0.23)
 	home_bar.position = Vector2(568, 2680)
-	home_bar.size = Vector2(400, 16)
+	home_bar.size = Vector2(400, 20)
 	home_bar.add_theme_constant_override("corner_radius", 5)
 	ui.add_child(home_bar)
 
 	var screen_material := StandardMaterial3D.new()
 	screen_material.albedo_texture = phone_viewport.get_texture()
 	screen_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	screen_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	screen_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 	screen_material.roughness = 1.0
 	screen_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	screen_material.disable_receive_shadows = true
