@@ -1,4 +1,4 @@
-[gd_scene load_steps=123 format=3]
+[gd_scene load_steps=111 format=3]
 
 [sub_resource type="BoxMesh" id="BedFrameMesh"]
 size = Vector3(3,.48,4)
@@ -34,24 +34,6 @@ roughness = 0.88
 size = Vector3(1.05,.2,.72)
 [sub_resource type="StandardMaterial3D" id="PillowRightMat"]
 albedo_color = Color(.91,.87,.79,1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
-size = Vector3(.18,.3,.18)
-[sub_resource type="StandardMaterial3D" id="BedLeg125165Mat"]
-albedo_color = Color(.12,.08,.07,1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
-size = Vector3(.18,.3,.18)
-[sub_resource type="StandardMaterial3D" id="BedLeg125165Mat"]
-albedo_color = Color(.12,.08,.07,1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
-size = Vector3(.18,.3,.18)
-[sub_resource type="StandardMaterial3D" id="BedLeg125165Mat"]
-albedo_color = Color(.12,.08,.07,1)
 roughness = 0.88
 
 [sub_resource type="BoxMesh" id="BedLeg125165Mesh"]
@@ -104,24 +86,6 @@ roughness = 0.88
 size = Vector3(3.6,.16,1.45)
 [sub_resource type="StandardMaterial3D" id="DesktopMat"]
 albedo_color = Color(.52,.35,.25,1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
-size = Vector3(.13,1.1,.13)
-[sub_resource type="StandardMaterial3D" id="DeskLeg155055Mat"]
-albedo_color = Color(.2,.12,.1,1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
-size = Vector3(.13,1.1,.13)
-[sub_resource type="StandardMaterial3D" id="DeskLeg155055Mat"]
-albedo_color = Color(.2,.12,.1,1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
-size = Vector3(.13,1.1,.13)
-[sub_resource type="StandardMaterial3D" id="DeskLeg155055Mat"]
-albedo_color = Color(.2,.12,.1,1)
 roughness = 0.88
 
 [sub_resource type="BoxMesh" id="DeskLeg155055Mesh"]
