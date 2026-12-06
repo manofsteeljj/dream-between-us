@@ -23,7 +23,8 @@ func _ready() -> void:
 			existing_camera.reparent(camera_pivot, true)
 		else:
 			var new_camera := Camera3D.new()
-			new_camera.position = Vector3(0.0, 2.0, 7.0)
+			new_camera.position = Vector3(0.0, 1.3, 5.2)
+			new_camera.fov = 65.0
 			camera_pivot.add_child(new_camera)
 			new_camera.make_current()
 
