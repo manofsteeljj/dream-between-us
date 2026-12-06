@@ -1,4 +1,4 @@
-[gd_scene load_steps=111 format=3]
+[gd_scene load_steps=119 format=3]
 
 
 [sub_resource type="BoxMesh" id="BedFrameMesh"]
@@ -445,6 +445,28 @@ metallic = 0.12
 roughness = 0.3
 
 
+
+[sub_resource type="BoxMesh" id="WallPhotoFrameMesh"]
+size = Vector3(1.35, 1.0, 0.12)
+[sub_resource type="StandardMaterial3D" id="WallPhotoFrameMat"]
+albedo_color = Color(0.16, 0.10, 0.075, 1)
+roughness = 0.68
+[sub_resource type="BoxMesh" id="WallPhotoMatMesh"]
+size = Vector3(1.15, 0.8, 0.025)
+[sub_resource type="StandardMaterial3D" id="WallPhotoMatMat"]
+albedo_color = Color(0.82, 0.76, 0.66, 1)
+roughness = 0.92
+[sub_resource type="BoxMesh" id="WallPhotoPlaceholderMesh"]
+size = Vector3(0.98, 0.62, 0.02)
+[sub_resource type="StandardMaterial3D" id="WallPhotoPlaceholderMat"]
+albedo_color = Color(0.38, 0.43, 0.48, 1)
+roughness = 0.85
+[sub_resource type="BoxMesh" id="CoffeeTableLegMesh"]
+size = Vector3(0.12, 0.48, 0.12)
+[sub_resource type="StandardMaterial3D" id="CoffeeTableLegMat"]
+albedo_color = Color(0.20, 0.12, 0.10, 1)
+roughness = 0.8
+
 [node name="Furniture" type="Node3D"]
 
 [node name="Bedroom" type="Node3D" parent="."]
@@ -640,9 +662,10 @@ material_override = SubResource("NotebookMat")
 
 
 [node name="DeskChair" type="Node3D" parent="."]
-position = Vector3(4.4,0,-3.8)
+position = Vector3(4.4, 0, -3.8)
 
 
+rotation = Vector3(0, 3.14159265, 0)
 [node name="ChairSeat" type="MeshInstance3D" parent="DeskChair"]
 position = Vector3(0,0.72,0)
 rotation = Vector3(0, 0, 0)
@@ -689,9 +712,10 @@ material_override = SubResource("WardrobeRightDoorMat")
 
 
 [node name="MemoryBookshelf" type="Node3D" parent="."]
-position = Vector3(-9,0,-1)
+position = Vector3(-8.35, 0, -1.0)
 
 
+rotation = Vector3(0, 1.57079633, 0)
 [node name="BookshelfBack" type="MeshInstance3D" parent="MemoryBookshelf"]
 position = Vector3(0,1.3,0)
 rotation = Vector3(0, 0, 0)
@@ -777,28 +801,28 @@ material_override = SubResource("Book6Mat")
 
 
 [node name="MemoryPhotoFrame" type="MeshInstance3D" parent="."]
-position = Vector3(4.4,2.55,-7)
+position = Vector3(4.4, 2.55, -9.42)
 rotation = Vector3(0, 0, 0)
 mesh = SubResource("MemoryPhotoFrameMesh")
 material_override = SubResource("MemoryPhotoFrameMat")
 
 
 [node name="MemoryPhotoMat" type="MeshInstance3D" parent="."]
-position = Vector3(4.4,2.55,-6.94)
+position = Vector3(4.4, 2.55, -9.35)
 rotation = Vector3(0, 0, 0)
 mesh = SubResource("MemoryPhotoMatMesh")
 material_override = SubResource("MemoryPhotoMatMat")
 
 
 [node name="MemoryPhotoImage" type="MeshInstance3D" parent="."]
-position = Vector3(4.4,2.55,-6.92)
+position = Vector3(4.4, 2.55, -9.33)
 rotation = Vector3(0, 0, 0)
 mesh = SubResource("MemoryPhotoImageMesh")
 material_override = SubResource("MemoryPhotoImageMat")
 
 
 [node name="PhotographTear" type="MeshInstance3D" parent="."]
-position = Vector3(4.4,2.55,-6.935)
+position = Vector3(4.4, 2.55, -9.345)
 rotation = Vector3(0,0,0.087)
 mesh = SubResource("PhotographTearMesh")
 material_override = SubResource("PhotographTearMat")
@@ -848,6 +872,7 @@ material_override = SubResource("PlantLeaf4Mat")
 [node name="LivingRoomSofa" type="Node3D" parent="."]
 position = Vector3(0, 0, 3.7)
 
+rotation = Vector3(0, 3.14159265, 0)
 [node name="SofaBase" type="MeshInstance3D" parent="LivingRoomSofa"]
 position = Vector3(0, 0.55, 0)
 mesh = SubResource("SofaBaseMesh")
@@ -869,7 +894,7 @@ mesh = SubResource("SofaArmMesh")
 material_override = SubResource("SofaArmMat")
 
 [node name="CoffeeTable" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.52, 0.9)
+position = Vector3(0, 0.52, 2.15)
 mesh = SubResource("CoffeeTableMesh")
 material_override = SubResource("CoffeeTableMat")
 
@@ -882,4 +907,142 @@ material_override = SubResource("TVStandMat")
 position = Vector3(0, 1.65, -9.05)
 mesh = SubResource("TVScreenMesh")
 material_override = SubResource("TVScreenMat")
+
+
+[node name="WallPhotoSlot01" type="Node3D" parent="."]
+position = Vector3(-7.6, 2.55, -9.42)
+[node name="Frame" type="MeshInstance3D" parent="WallPhotoSlot01"]
+mesh = SubResource("WallPhotoFrameMesh")
+material_override = SubResource("WallPhotoFrameMat")
+[node name="Mat" type="MeshInstance3D" parent="WallPhotoSlot01"]
+position = Vector3(0, 0, 0.071)
+mesh = SubResource("WallPhotoMatMesh")
+material_override = SubResource("WallPhotoMatMat")
+[node name="EmptyPhotoPlaceholder" type="MeshInstance3D" parent="WallPhotoSlot01"]
+position = Vector3(0, 0, 0.086)
+mesh = SubResource("WallPhotoPlaceholderMesh")
+material_override = SubResource("WallPhotoPlaceholderMat")
+[node name="SlotLabel" type="Label3D" parent="WallPhotoSlot01"]
+position = Vector3(0, -0.62, 0.09)
+text = "PHOTO 01"
+font_size = 30
+pixel_size = 0.004
+modulate = Color(0.9, 0.85, 0.76, 1)
+
+[node name="WallPhotoSlot02" type="Node3D" parent="."]
+position = Vector3(-5, 2.55, -9.42)
+[node name="Frame" type="MeshInstance3D" parent="WallPhotoSlot02"]
+mesh = SubResource("WallPhotoFrameMesh")
+material_override = SubResource("WallPhotoFrameMat")
+[node name="Mat" type="MeshInstance3D" parent="WallPhotoSlot02"]
+position = Vector3(0, 0, 0.071)
+mesh = SubResource("WallPhotoMatMesh")
+material_override = SubResource("WallPhotoMatMat")
+[node name="EmptyPhotoPlaceholder" type="MeshInstance3D" parent="WallPhotoSlot02"]
+position = Vector3(0, 0, 0.086)
+mesh = SubResource("WallPhotoPlaceholderMesh")
+material_override = SubResource("WallPhotoPlaceholderMat")
+[node name="SlotLabel" type="Label3D" parent="WallPhotoSlot02"]
+position = Vector3(0, -0.62, 0.09)
+text = "PHOTO 02"
+font_size = 30
+pixel_size = 0.004
+modulate = Color(0.9, 0.85, 0.76, 1)
+
+[node name="WallPhotoSlot03" type="Node3D" parent="."]
+position = Vector3(-2.4, 2.55, -9.42)
+[node name="Frame" type="MeshInstance3D" parent="WallPhotoSlot03"]
+mesh = SubResource("WallPhotoFrameMesh")
+material_override = SubResource("WallPhotoFrameMat")
+[node name="Mat" type="MeshInstance3D" parent="WallPhotoSlot03"]
+position = Vector3(0, 0, 0.071)
+mesh = SubResource("WallPhotoMatMesh")
+material_override = SubResource("WallPhotoMatMat")
+[node name="EmptyPhotoPlaceholder" type="MeshInstance3D" parent="WallPhotoSlot03"]
+position = Vector3(0, 0, 0.086)
+mesh = SubResource("WallPhotoPlaceholderMesh")
+material_override = SubResource("WallPhotoPlaceholderMat")
+[node name="SlotLabel" type="Label3D" parent="WallPhotoSlot03"]
+position = Vector3(0, -0.62, 0.09)
+text = "PHOTO 03"
+font_size = 30
+pixel_size = 0.004
+modulate = Color(0.9, 0.85, 0.76, 1)
+
+[node name="WallPhotoSlot04" type="Node3D" parent="."]
+position = Vector3(2.4, 2.55, -9.42)
+[node name="Frame" type="MeshInstance3D" parent="WallPhotoSlot04"]
+mesh = SubResource("WallPhotoFrameMesh")
+material_override = SubResource("WallPhotoFrameMat")
+[node name="Mat" type="MeshInstance3D" parent="WallPhotoSlot04"]
+position = Vector3(0, 0, 0.071)
+mesh = SubResource("WallPhotoMatMesh")
+material_override = SubResource("WallPhotoMatMat")
+[node name="EmptyPhotoPlaceholder" type="MeshInstance3D" parent="WallPhotoSlot04"]
+position = Vector3(0, 0, 0.086)
+mesh = SubResource("WallPhotoPlaceholderMesh")
+material_override = SubResource("WallPhotoPlaceholderMat")
+[node name="SlotLabel" type="Label3D" parent="WallPhotoSlot04"]
+position = Vector3(0, -0.62, 0.09)
+text = "PHOTO 04"
+font_size = 30
+pixel_size = 0.004
+modulate = Color(0.9, 0.85, 0.76, 1)
+
+[node name="WallPhotoSlot05" type="Node3D" parent="."]
+position = Vector3(5, 2.55, -9.42)
+[node name="Frame" type="MeshInstance3D" parent="WallPhotoSlot05"]
+mesh = SubResource("WallPhotoFrameMesh")
+material_override = SubResource("WallPhotoFrameMat")
+[node name="Mat" type="MeshInstance3D" parent="WallPhotoSlot05"]
+position = Vector3(0, 0, 0.071)
+mesh = SubResource("WallPhotoMatMesh")
+material_override = SubResource("WallPhotoMatMat")
+[node name="EmptyPhotoPlaceholder" type="MeshInstance3D" parent="WallPhotoSlot05"]
+position = Vector3(0, 0, 0.086)
+mesh = SubResource("WallPhotoPlaceholderMesh")
+material_override = SubResource("WallPhotoPlaceholderMat")
+[node name="SlotLabel" type="Label3D" parent="WallPhotoSlot05"]
+position = Vector3(0, -0.62, 0.09)
+text = "PHOTO 05"
+font_size = 30
+pixel_size = 0.004
+modulate = Color(0.9, 0.85, 0.76, 1)
+
+[node name="WallPhotoSlot06" type="Node3D" parent="."]
+position = Vector3(7.6, 2.55, -9.42)
+[node name="Frame" type="MeshInstance3D" parent="WallPhotoSlot06"]
+mesh = SubResource("WallPhotoFrameMesh")
+material_override = SubResource("WallPhotoFrameMat")
+[node name="Mat" type="MeshInstance3D" parent="WallPhotoSlot06"]
+position = Vector3(0, 0, 0.071)
+mesh = SubResource("WallPhotoMatMesh")
+material_override = SubResource("WallPhotoMatMat")
+[node name="EmptyPhotoPlaceholder" type="MeshInstance3D" parent="WallPhotoSlot06"]
+position = Vector3(0, 0, 0.086)
+mesh = SubResource("WallPhotoPlaceholderMesh")
+material_override = SubResource("WallPhotoPlaceholderMat")
+[node name="SlotLabel" type="Label3D" parent="WallPhotoSlot06"]
+position = Vector3(0, -0.62, 0.09)
+text = "PHOTO 06"
+font_size = 30
+pixel_size = 0.004
+modulate = Color(0.9, 0.85, 0.76, 1)
+
+[node name="CoffeeTableLegFrontLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.88, 0.24, 1.72)
+mesh = SubResource("CoffeeTableLegMesh")
+material_override = SubResource("CoffeeTableLegMat")
+[node name="CoffeeTableLegFrontRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.88, 0.24, 1.72)
+mesh = SubResource("CoffeeTableLegMesh")
+material_override = SubResource("CoffeeTableLegMat")
+[node name="CoffeeTableLegBackLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.88, 0.24, 2.58)
+mesh = SubResource("CoffeeTableLegMesh")
+material_override = SubResource("CoffeeTableLegMat")
+[node name="CoffeeTableLegBackRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.88, 0.24, 2.58)
+mesh = SubResource("CoffeeTableLegMesh")
+material_override = SubResource("CoffeeTableLegMat")
 
