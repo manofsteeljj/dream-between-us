@@ -240,9 +240,6 @@ initial_velocity_max = 25.0
 gravity = Vector3(0,-1.5,0)
 scale_min = 0.7
 scale_max = 1.25
-[sub_resource type="QuadMesh" id="RainQuad"]
-size = Vector2(0.035,0.85)
-material = SubResource("RainMaterial")
 [sub_resource type="StandardMaterial3D" id="RainMaterial"]
 albedo_color = Color(0.62,0.74,0.88,0.82)
 transparency = 1
@@ -251,6 +248,10 @@ billboard_mode = 1
 emission_enabled = true
 emission = Color(0.20,0.28,0.38,1)
 emission_energy_multiplier = 0.45
+
+[sub_resource type="QuadMesh" id="RainQuad"]
+size = Vector2(0.035,0.85)
+material = SubResource("RainMaterial")
 
 
 
@@ -315,6 +316,13 @@ shape = SubResource("CornerRoadShape")
 
 
 [node name="ApartmentWalkway" type="StaticBody3D" parent="."]
+position = Vector3(28,-0.15,-36.1)
+[node name="Visual" type="MeshInstance3D" parent="ApartmentWalkway"]
+mesh = SubResource("ApartmentWalkMesh")
+material_override = SubResource("SidewalkMat")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ApartmentWalkway"]
+shape = SubResource("ApartmentWalkShape")
+
 [node name="BranchSidewalkNear" type="StaticBody3D" parent="."]
 position = Vector3(14,-0.15,-36.7)
 [node name="Visual" type="MeshInstance3D" parent="BranchSidewalkNear"]
@@ -329,13 +337,6 @@ mesh = SubResource("BranchSidewalkMesh")
 material_override = SubResource("SidewalkMat")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BranchSidewalkFar"]
 shape = SubResource("BranchSidewalkShape")
-
-position = Vector3(28,-0.15,-36.1)
-[node name="Visual" type="MeshInstance3D" parent="ApartmentWalkway"]
-mesh = SubResource("ApartmentWalkMesh")
-material_override = SubResource("SidewalkMat")
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ApartmentWalkway"]
-shape = SubResource("ApartmentWalkShape")
 
 [node name="ApartmentBuilding" type="StaticBody3D" parent="."]
 position = Vector3(28,5.2,-42)
@@ -1352,77 +1353,6 @@ light_energy = 3.6
 omni_range = 22.0
 shadow_enabled = false
 
-
-[node name="PoleLight0L" type="OmniLight3D" parent="."]
-position = Vector3(-8.95,6.8,-16)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="PoleLight0R" type="OmniLight3D" parent="."]
-position = Vector3(8.95,6.8,-16)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="PoleLight1L" type="OmniLight3D" parent="."]
-position = Vector3(-8.95,6.8,-2)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="PoleLight1R" type="OmniLight3D" parent="."]
-position = Vector3(8.95,6.8,-2)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="PoleLight2L" type="OmniLight3D" parent="."]
-position = Vector3(-8.95,6.8,12)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="PoleLight2R" type="OmniLight3D" parent="."]
-position = Vector3(8.95,6.8,12)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="PoleLight3L" type="OmniLight3D" parent="."]
-position = Vector3(-8.95,6.8,26)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="PoleLight3R" type="OmniLight3D" parent="."]
-position = Vector3(8.95,6.8,26)
-light_color = Color(0.48,0.67,0.95,1)
-light_energy = 2.4
-omni_range = 17.0
-omni_attenuation = 1.4
-shadow_enabled = false
-
-[node name="CornerStreetLight" type="OmniLight3D" parent="."]
-position = Vector3(20,5.8,-29)
-light_color = Color(0.58,0.72,1,1)
-light_energy = 3.6
-omni_range = 22.0
-shadow_enabled = false
 
 [node name="ShopA" type="StaticBody3D" parent="."]
 position = Vector3(-13,4,-59)
