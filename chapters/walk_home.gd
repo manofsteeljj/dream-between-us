@@ -87,13 +87,13 @@ func _build_player() -> void:
 	p.add_to_group("player")
 	p.position = Vector3(0,0.05,19)
 	p.set_script(load("res://apartment/code/justin.gd"))
-	add_child(p)
 	var c := CollisionShape3D.new()
 	var sh := CapsuleShape3D.new()
 	sh.radius = 0.34
 	sh.height = 1.8
 	c.shape = sh
 	p.add_child(c)
+	add_child(p)
 func _build_entrance() -> void:
 	var area := Area3D.new()
 	area.position = Vector3(0,1.2,-19.4)
