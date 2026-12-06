@@ -78,30 +78,19 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	var sleeve := _make_material(Color(0.10, 0.14, 0.20))
 	var phone_frame := _make_material(Color(0.018, 0.022, 0.03))
 
-	# A restrained right-hand grip: the sleeve and palm sit behind the phone,
-	# while only the thumb and curled fingertips cross its edges. This avoids
-	# the oversized segmented mannequin-hand silhouette.
+	# Minimal first-person grip. The handset is the foreground object; the
+	# palm and curled fingers stay behind it so they do not appear as blobs
+	# around the screen. Only a small thumb edge is visible to sell the grip.
 	var forearm := MeshInstance3D.new()
 	forearm.name = "JustinForearm"
 	var forearm_mesh := CapsuleMesh.new()
-	forearm_mesh.radius = 0.072
-	forearm_mesh.height = 0.52
+	forearm_mesh.radius = 0.062
+	forearm_mesh.height = 0.48
 	forearm.mesh = forearm_mesh
 	forearm.material_override = sleeve
-	forearm.position = Vector3(0.31, -0.36, -0.27)
-	forearm.rotation = Vector3(deg_to_rad(-8.0), 0.0, deg_to_rad(-0.42))
+	forearm.position = Vector3(0.29, -0.39, -0.34)
+	forearm.rotation = Vector3(deg_to_rad(-10.0), 0.0, deg_to_rad(-18.0))
 	rig.add_child(forearm)
-
-	var wrist := MeshInstance3D.new()
-	wrist.name = "JustinWrist"
-	var wrist_mesh := SphereMesh.new()
-	wrist_mesh.radius = 0.5
-	wrist_mesh.height = 1.0
-	wrist.mesh = wrist_mesh
-	wrist.scale = Vector3(0.14, 0.17, 0.13)
-	wrist.material_override = skin
-	wrist.position = Vector3(0.255, -0.13, -0.235)
-	rig.add_child(wrist)
 
 	var palm := MeshInstance3D.new()
 	palm.name = "JustinPalm"
@@ -109,56 +98,32 @@ func _build_first_person_phone(camera: Camera3D) -> void:
 	palm_mesh.radius = 0.5
 	palm_mesh.height = 1.0
 	palm.mesh = palm_mesh
-	palm.scale = Vector3(0.235, 0.30, 0.105)
+	palm.scale = Vector3(0.145, 0.205, 0.075)
 	palm.material_override = skin
-	palm.position = Vector3(0.245, 0.035, -0.235)
+	palm.position = Vector3(0.145, -0.045, -0.205)
 	rig.add_child(palm)
 
-	# The thumb rests naturally on the front-left edge of the phone.
 	var thumb := MeshInstance3D.new()
 	thumb.name = "JustinThumb"
 	var thumb_mesh := CapsuleMesh.new()
-	thumb_mesh.radius = 0.034
-	thumb_mesh.height = 0.19
+	thumb_mesh.radius = 0.026
+	thumb_mesh.height = 0.145
 	thumb.mesh = thumb_mesh
 	thumb.material_override = skin
-	thumb.position = Vector3(-0.185, -0.16, -0.065)
-	thumb.rotation = Vector3(deg_to_rad(-12.0), 0.0, deg_to_rad(-0.72))
+	thumb.position = Vector3(-0.184, -0.12, -0.135)
+	thumb.rotation = Vector3(deg_to_rad(8.0), 0.0, deg_to_rad(-42.0))
 	rig.add_child(thumb)
+
 	var thumb_tip := MeshInstance3D.new()
 	thumb_tip.name = "JustinThumbTip"
 	var thumb_tip_mesh := SphereMesh.new()
 	thumb_tip_mesh.radius = 0.5
 	thumb_tip_mesh.height = 1.0
 	thumb_tip.mesh = thumb_tip_mesh
-	thumb_tip.scale = Vector3(0.075, 0.075, 0.065)
+	thumb_tip.scale = Vector3(0.047, 0.052, 0.038)
 	thumb_tip.material_override = skin
-	thumb_tip.position = Vector3(-0.145, -0.225, -0.058)
+	thumb_tip.position = Vector3(-0.145, -0.185, -0.128)
 	rig.add_child(thumb_tip)
-
-	# Four softly rounded fingertips curl around the far/right edge. Most of
-	# each finger stays behind the handset, as it would in a real grip.
-	for finger_index in range(4):
-		var finger := MeshInstance3D.new()
-		finger.name = "PhoneFinger%d" % finger_index
-		var finger_mesh := CapsuleMesh.new()
-		finger_mesh.radius = 0.026
-		finger_mesh.height = 0.135
-		finger.mesh = finger_mesh
-		finger.material_override = skin
-		finger.position = Vector3(0.218, 0.17 - float(finger_index) * 0.105, -0.19)
-		finger.rotation = Vector3(deg_to_rad(8.0), 0.0, deg_to_rad(0.18))
-		rig.add_child(finger)
-		var knuckle := MeshInstance3D.new()
-		knuckle.name = "PhoneFingerKnuckle%d" % finger_index
-		var knuckle_mesh := SphereMesh.new()
-		knuckle_mesh.radius = 0.5
-		knuckle_mesh.height = 1.0
-		knuckle.mesh = knuckle_mesh
-		knuckle.scale = Vector3(0.052, 0.055, 0.045)
-		knuckle.material_override = skin
-		knuckle.position = Vector3(0.205, 0.225 - float(finger_index) * 0.105, -0.155)
-		rig.add_child(knuckle)
 
 	var phone := MeshInstance3D.new()
 	phone.name = "PhoneBody3D"
