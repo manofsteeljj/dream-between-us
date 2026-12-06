@@ -220,7 +220,7 @@ size = Vector3(4.5,0.3,5.5)
 [sub_resource type="BoxShape3D" id="ApartmentWalkShape"]
 size = Vector3(4.5,0.3,5.5)
 [sub_resource type="BoxMesh" id="BranchSidewalkMesh"]
-size = Vector3(34,0.3,3.4)
+size = Vector3(34,0.3,2.0)
 [sub_resource type="BoxShape3D" id="BranchSidewalkShape"]
 size = Vector3(34,0.3,3.4)
 [sub_resource type="BoxMesh" id="RainStreakMesh"]
@@ -322,7 +322,7 @@ material_override = SubResource("RoadWetMat")
 shape = SubResource("RightTurnRoadShape")
 
 [node name="RightTurnSidewalk_North" type="StaticBody3D" parent="."]
-position = Vector3(23,-0.15,-37.7)
+position = Vector3(23,-0.15,-37.0)
 [node name="Visual" type="MeshInstance3D" parent="RightTurnSidewalk_North"]
 mesh = SubResource("BranchSidewalkMesh")
 material_override = SubResource("SidewalkMat")
@@ -330,7 +330,7 @@ material_override = SubResource("SidewalkMat")
 shape = SubResource("BranchSidewalkShape")
 
 [node name="RightTurnSidewalk_South" type="StaticBody3D" parent="."]
-position = Vector3(23,-0.15,-22.3)
+position = Vector3(23,-0.15,-23.0)
 [node name="Visual" type="MeshInstance3D" parent="RightTurnSidewalk_South"]
 mesh = SubResource("BranchSidewalkMesh")
 material_override = SubResource("SidewalkMat")
