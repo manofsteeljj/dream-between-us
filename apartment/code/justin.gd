@@ -8,6 +8,10 @@ var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 var camera_pitch: float = 0.0
 var walk_cycle: float = 0.0
 var camera_pivot: Node3D
+var cinematic_walk_path: Array[Vector3] = []
+var cinematic_walk_index: int = 0
+var cinematic_walk_active: bool = false
+var cinematic_walk_speed: float = 1.55
 
 func _ready() -> void:
 	camera_pivot = get_node_or_null("CameraPivot") as Node3D
@@ -273,9 +277,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func begin_cinematic_walk(points: Array[Vector3], speed: float = 1.55) -> void:
+	cinematic_walk_path = points.duplicate()
+	cinematic_walk_index = 0
+	cinematic_walk_speed = speed
+	cinematic_walk_active = not cinematic_walk_path.is_empty()
+
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+	if cinematic_walk_active:
+		_physics_cinematic_walk(delta)
+		return
 	var horizontal := Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
 	var vertical := Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
 	if Input.is_key_pressed(KEY_D): horizontal += 1.0
@@ -291,6 +305,29 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0.0, move_speed * 8.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, move_speed * 8.0 * delta)
+	move_and_slide()
+
+
+func _physics_cinematic_walk(delta: float) -> void:
+	if cinematic_walk_index >= cinematic_walk_path.size():
+		cinematic_walk_active = false
+		velocity.x = 0.0
+		velocity.z = 0.0
+		_animate_justin(delta, false)
+		move_and_slide()
+		return
+	var target := cinematic_walk_path[cinematic_walk_index]
+	var offset := target - global_position
+	offset.y = 0.0
+	if offset.length() < 0.45:
+		cinematic_walk_index += 1
+		return
+	var direction := offset.normalized()
+	var target_yaw := atan2(-direction.x, -direction.z)
+	rotation.y = lerp_angle(rotation.y, target_yaw, minf(delta * 2.4, 1.0))
+	velocity.x = direction.x * cinematic_walk_speed
+	velocity.z = direction.z * cinematic_walk_speed
+	_animate_justin(delta, true)
 	move_and_slide()
 
 
