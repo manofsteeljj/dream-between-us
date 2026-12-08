@@ -2003,7 +2003,7 @@ material_override = SubResource("BranchSignWarm")
 mesh = SubResource("BranchSignMesh")
 
 [node name="BranchResidence" type="StaticBody3D" parent="." unique_id=1014094365]
-transform = Transform3D(1, 0, 0, 0, 1.15, 0, 0, 0, 1, 29, 4, -12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 4, -12)
 
 [node name="Visual" type="MeshInstance3D" parent="BranchResidence" unique_id=1147472082]
 material_override = SubResource("BldMat2")
