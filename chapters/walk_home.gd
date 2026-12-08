@@ -11,7 +11,6 @@ func _ready() -> void:
 	_build_opening_phone()
 	_build_playable_block_limits()
 	_add_city_block_variation()
-	_populate_building_gaps()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_enter(body: Node3D) -> void:
