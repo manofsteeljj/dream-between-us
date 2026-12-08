@@ -365,6 +365,33 @@ size = Vector3(1.8, 0.14, 0.55)
 [sub_resource type="BoxMesh" id="BenchLegMesh"]
 size = Vector3(0.12, 0.55, 0.12)
 
+
+[sub_resource type="StandardMaterial3D" id="AlleyConcreteMat"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="AlleyEdgeMat"]
+albedo_color = Color(0.075, 0.085, 0.095, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="MainAlleyFloorMesh"]
+size = Vector3(3.6, 0.12, 22.0)
+
+[sub_resource type="BoxShape3D" id="MainAlleyFloorShape"]
+size = Vector3(3.6, 0.18, 22.0)
+
+[sub_resource type="BoxMesh" id="SideAlleyFloorMesh"]
+size = Vector3(2.4, 0.12, 7.0)
+
+[sub_resource type="BoxShape3D" id="SideAlleyFloorShape"]
+size = Vector3(2.4, 0.18, 7.0)
+
+[sub_resource type="BoxMesh" id="AlleyBoundaryMesh"]
+size = Vector3(0.12, 1.8, 20.0)
+
+[sub_resource type="BoxMesh" id="AlleyUtilityMesh"]
+size = Vector3(0.65, 0.9, 0.55)
+
 [node name="WalkHome" type="Node3D" unique_id=1859650873]
 script = ExtResource("1")
 
@@ -2130,3 +2157,50 @@ omni_range = 7.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.8, -16)
 light_color = Color(0.35, 0.8, 0.72, 1)
 omni_range = 7.0
+
+
+[node name="Alleyways_EditorVisible" type="Node3D" parent="."]
+[node name="CafeResidenceAlleyFloor" type="MeshInstance3D" parent="Alleyways_EditorVisible"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.055, -4.0)
+material_override = SubResource("AlleyConcreteMat")
+mesh = SubResource("MainAlleyFloorMesh")
+
+[node name="CafeResidenceAlleyCollision" type="StaticBody3D" parent="Alleyways_EditorVisible"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Alleyways_EditorVisible/CafeResidenceAlleyCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.055, -4.0)
+shape = SubResource("MainAlleyFloorShape")
+
+[node name="CafeResidenceAlleyBoundaryLeft" type="MeshInstance3D" parent="Alleyways_EditorVisible"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.65, 0.9, -4.0)
+material_override = SubResource("AlleyEdgeMat")
+mesh = SubResource("AlleyBoundaryMesh")
+
+[node name="CafeResidenceAlleyBoundaryRight" type="MeshInstance3D" parent="Alleyways_EditorVisible"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 0.9, -4.0)
+material_override = SubResource("AlleyEdgeMat")
+mesh = SubResource("AlleyBoundaryMesh")
+
+[node name="CafeResidenceUtilityCabinet" type="MeshInstance3D" parent="Alleyways_EditorVisible"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.95, 0.45, -0.8)
+material_override = SubResource("AlleyEdgeMat")
+mesh = SubResource("AlleyUtilityMesh")
+
+[node name="HouseC_HouseE_AlleyFloor" type="MeshInstance3D" parent="Alleyways_EditorVisible"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0, 0.055, 53.0)
+material_override = SubResource("AlleyConcreteMat")
+mesh = SubResource("SideAlleyFloorMesh")
+
+[node name="HouseC_HouseE_AlleyCollision" type="StaticBody3D" parent="Alleyways_EditorVisible"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Alleyways_EditorVisible/HouseC_HouseE_AlleyCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0, 0.055, 53.0)
+shape = SubResource("SideAlleyFloorShape")
+
+[node name="HouseD_HouseE_AlleyFloor" type="MeshInstance3D" parent="Alleyways_EditorVisible"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0, 0.055, 53.0)
+material_override = SubResource("AlleyConcreteMat")
+mesh = SubResource("SideAlleyFloorMesh")
+
+[node name="HouseD_HouseE_AlleyCollision" type="StaticBody3D" parent="Alleyways_EditorVisible"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Alleyways_EditorVisible/HouseD_HouseE_AlleyCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.0, 0.055, 53.0)
+shape = SubResource("SideAlleyFloorShape")
