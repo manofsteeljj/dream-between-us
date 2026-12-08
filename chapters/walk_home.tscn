@@ -1206,7 +1206,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
 shape = SubResource("CarCollisionShape")
 
 [node name="ElectricPole0_L" type="Node3D" parent="." unique_id=1091431660]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, -16)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole0_L" unique_id=1621416143]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1229,7 +1229,7 @@ material_override = SubResource("ElectricPoleMat")
 mesh = SubResource("ElectricInsulatorMesh")
 
 [node name="ElectricPole0_R" type="Node3D" parent="." unique_id=1735627502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 0, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -16)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole0_R" unique_id=1563064056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1252,7 +1252,7 @@ material_override = SubResource("ElectricPoleMat")
 mesh = SubResource("ElectricInsulatorMesh")
 
 [node name="ElectricPole1_L" type="Node3D" parent="." unique_id=753051922]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 0, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, -2)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole1_L" unique_id=1104601288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1275,7 +1275,7 @@ material_override = SubResource("ElectricPoleMat")
 mesh = SubResource("ElectricInsulatorMesh")
 
 [node name="ElectricPole1_R" type="Node3D" parent="." unique_id=963581403]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 0, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, -2)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole1_R" unique_id=2069111419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1298,7 +1298,7 @@ material_override = SubResource("ElectricPoleMat")
 mesh = SubResource("ElectricInsulatorMesh")
 
 [node name="ElectricPole2_L" type="Node3D" parent="." unique_id=1368944480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 0, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, 12)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole2_L" unique_id=1132175130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1321,7 +1321,7 @@ material_override = SubResource("ElectricPoleMat")
 mesh = SubResource("ElectricInsulatorMesh")
 
 [node name="ElectricPole2_R" type="Node3D" parent="." unique_id=599521550]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 0, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 12)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole2_R" unique_id=1047302288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1344,7 +1344,7 @@ material_override = SubResource("ElectricPoleMat")
 mesh = SubResource("ElectricInsulatorMesh")
 
 [node name="ElectricPole3_L" type="Node3D" parent="." unique_id=1137281374]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 0, 26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, 26)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole3_L" unique_id=1470583800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1367,7 +1367,7 @@ material_override = SubResource("ElectricPoleMat")
 mesh = SubResource("ElectricInsulatorMesh")
 
 [node name="ElectricPole3_R" type="Node3D" parent="." unique_id=1197108690]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 0, 26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 26)
 
 [node name="Pole" type="MeshInstance3D" parent="ElectricPole3_R" unique_id=1637938939]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
@@ -1475,86 +1475,86 @@ material_override = SubResource("PuddleMat")
 mesh = SubResource("PuddleMesh")
 
 [node name="PowerCableLeft0" type="MeshInstance3D" parent="." unique_id=933063469]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 7.38, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 7.38, -9)
 material_override = SubResource("PowerCableMat")
 mesh = SubResource("PowerCableMesh")
 
 [node name="PowerCableRight0" type="MeshInstance3D" parent="." unique_id=1630747551]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 7.38, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 7.38, -9)
 material_override = SubResource("PowerCableMat")
 mesh = SubResource("PowerCableMesh")
 
 [node name="PowerCableLeft1" type="MeshInstance3D" parent="." unique_id=2095196470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 7.38, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 7.38, 5)
 material_override = SubResource("PowerCableMat")
 mesh = SubResource("PowerCableMesh")
 
 [node name="PowerCableRight1" type="MeshInstance3D" parent="." unique_id=926781706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 7.38, 5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 7.38, 5)
 material_override = SubResource("PowerCableMat")
 mesh = SubResource("PowerCableMesh")
 
 [node name="PowerCableLeft2" type="MeshInstance3D" parent="." unique_id=2079124941]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 7.38, 19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 7.38, 19)
 material_override = SubResource("PowerCableMat")
 mesh = SubResource("PowerCableMesh")
 
 [node name="PowerCableRight2" type="MeshInstance3D" parent="." unique_id=1078059309]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 7.38, 19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 7.38, 19)
 material_override = SubResource("PowerCableMat")
 mesh = SubResource("PowerCableMesh")
 
 [node name="PoleLight0L" type="OmniLight3D" parent="." unique_id=2009850148]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 6.8, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 6.8, -16)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
 omni_attenuation = 1.4
 
 [node name="PoleLight0R" type="OmniLight3D" parent="." unique_id=1037561177]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 6.8, -16)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 6.8, -16)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
 omni_attenuation = 1.4
 
 [node name="PoleLight1L" type="OmniLight3D" parent="." unique_id=476901984]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 6.8, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 6.8, -2)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
 omni_attenuation = 1.4
 
 [node name="PoleLight1R" type="OmniLight3D" parent="." unique_id=970876773]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 6.8, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 6.8, -2)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
 omni_attenuation = 1.4
 
 [node name="PoleLight2L" type="OmniLight3D" parent="." unique_id=2060309780]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 6.8, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 6.8, 12)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
 omni_attenuation = 1.4
 
 [node name="PoleLight2R" type="OmniLight3D" parent="." unique_id=56372698]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 6.8, 12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 6.8, 12)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
 omni_attenuation = 1.4
 
 [node name="PoleLight3L" type="OmniLight3D" parent="." unique_id=1158539553]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95, 6.8, 26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 6.8, 26)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
 omni_attenuation = 1.4
 
 [node name="PoleLight3R" type="OmniLight3D" parent="." unique_id=1813429270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 6.8, 26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 6.8, 26)
 light_color = Color(0.48, 0.67, 0.95, 1)
 light_energy = 2.4
 omni_range = 17.0
