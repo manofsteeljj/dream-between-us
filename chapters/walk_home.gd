@@ -142,9 +142,9 @@ func _build_opening_phone() -> void:
 
 	# After the phone moment, Justin continues home automatically. The route
 	# follows the long sidewalk first, then turns across the marked junction.
-	var player := get_node_or_null("Justin")
-	if player and player.has_method("begin_cinematic_walk"):
-		player.begin_cinematic_walk([
+	var walking_character := get_node_or_null("Justin")
+	if walking_character and walking_character.has_method("begin_cinematic_walk"):
+		walking_character.begin_cinematic_walk([
 			Vector3(-7.7, 0.05, -33.0),
 			Vector3(28.0, 0.05, -34.5)
 		], 1.55)
