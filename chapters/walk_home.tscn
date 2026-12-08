@@ -1923,7 +1923,7 @@ material_override = SubResource("WindowMat")
 mesh = SubResource("WindowMesh")
 
 [node name="BranchMiniMart" type="StaticBody3D" parent="." unique_id=1635568078]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -41)
 
 [node name="Visual" type="MeshInstance3D" parent="BranchMiniMart" unique_id=788407003]
 material_override = SubResource("BldMat3")
@@ -1933,32 +1933,32 @@ mesh = SubResource("BranchBuildingMesh")
 shape = SubResource("BranchBuildingShape")
 
 [node name="BranchMiniMartFacade" type="MeshInstance3D" parent="." unique_id=1869623302]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -44.94)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4, -37.94)
 material_override = SubResource("FacadeMat3")
 mesh = SubResource("BranchFacadeMesh")
 
 [node name="BranchMiniMartWindowLeft" type="MeshInstance3D" parent="." unique_id=582907080]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 4.1, -44.84)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 4.1, -37.84)
 material_override = SubResource("BranchWindowGlowMat")
 mesh = SubResource("BranchWindowGlowMesh")
 
 [node name="BranchMiniMartWindowRight" type="MeshInstance3D" parent="." unique_id=1153022225]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 4.1, -44.84)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 4.1, -37.84)
 material_override = SubResource("BranchWindowGlowMat")
 mesh = SubResource("BranchWindowGlowMesh")
 
 [node name="BranchMiniMartDoor" type="MeshInstance3D" parent="." unique_id=1366065141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.65, -44.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.65, -37.82)
 material_override = SubResource("BranchDoorMat")
 mesh = SubResource("BranchDoorMesh")
 
 [node name="BranchMiniMartAwning" type="MeshInstance3D" parent="." unique_id=416510959]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.9, -44.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2.9, -37.25)
 material_override = SubResource("BranchAwningRed")
 mesh = SubResource("BranchAwningMesh")
 
 [node name="BranchMiniMartSign" type="MeshInstance3D" parent="." unique_id=1786362574]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6.55, -44.82)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 6.55, -37.82)
 material_override = SubResource("BranchSignWarm")
 mesh = SubResource("BranchSignMesh")
 
@@ -2033,22 +2033,22 @@ material_override = SubResource("BranchDoorMat")
 mesh = SubResource("BranchDoorMesh")
 
 [node name="BranchLampPoleA" type="MeshInstance3D" parent="." unique_id=873770493]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 3, -38.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 3, -38.2)
 material_override = SubResource("LampPoleMat")
 mesh = SubResource("LampPoleMesh")
 
 [node name="BranchLampArmA" type="MeshInstance3D" parent="." unique_id=1711097769]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 5.7, -38.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 5.7, -38.2)
 material_override = SubResource("LampArmMat")
 mesh = SubResource("LampArmMesh")
 
 [node name="BranchLampHeadA" type="MeshInstance3D" parent="." unique_id=649590592]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 5.85, -38.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 5.85, -38.2)
 material_override = SubResource("LampHeadMat")
 mesh = SubResource("LampHeadMesh")
 
 [node name="BranchLampLightA" type="OmniLight3D" parent="." unique_id=1608283480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 5.55, -38.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 5.55, -38.2)
 light_color = Color(0.62, 0.76, 1, 1)
 light_energy = 2.6
 omni_range = 14.0
