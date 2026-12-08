@@ -305,25 +305,166 @@ func _add_parked_car(car_name: String, at: Vector3, paint_color: Color) -> void:
 # Small lived-in details placed in the setback between the branch buildings.
 # They stay close to the walls so the walking route remains clear.
 func _populate_building_gaps() -> void:
-	var bin_material := StandardMaterial3D.new()
-	bin_material.albedo_color = Color(0.075, 0.105, 0.095)
-	bin_material.roughness = 0.92
-	var lid_material := StandardMaterial3D.new()
-	lid_material.albedo_color = Color(0.12, 0.15, 0.13)
-	lid_material.roughness = 0.86
-	var cardboard_material := StandardMaterial3D.new()
-	cardboard_material.albedo_color = Color(0.30, 0.19, 0.11)
-	cardboard_material.roughness = 1.0
-	var bag_material := StandardMaterial3D.new()
-	bag_material.albedo_color = Color(0.025, 0.03, 0.035)
-	bag_material.roughness = 0.82
+	# Create an actual walkable service alley in the 11 m gap between
+	# BranchCafe (x=10) and BranchResidence (x=29). The entrance opens from
+	# the street-facing sidewalk and the passage runs behind the storefronts.
+	var alley := Node3D.new()
+	alley.name = "CafeResidenceServiceAlley"
+	alley.position = Vector3(19.5, 0.0, -8.7)
+	add_child(alley)
 
-	_add_gap_bin("GapWasteBin_CafeResidence", Vector3(20.7, 0.0, -12.6), bin_material, lid_material)
-	_add_gap_box("GapCardboardBox_Large", Vector3(18.7, 0.32, -13.5), Vector3(0.72, 0.64, 0.62), cardboard_material, -8.0)
-	_add_gap_box("GapCardboardBox_Small", Vector3(19.25, 0.22, -13.25), Vector3(0.48, 0.44, 0.46), cardboard_material, 11.0)
-	_add_gap_trash_bag("GapTrashBag_01", Vector3(21.7, 0.28, -13.15), bag_material, Vector3(0.42, 0.34, 0.38))
-	_add_gap_trash_bag("GapTrashBag_02", Vector3(22.25, 0.25, -12.95), bag_material, Vector3(0.34, 0.29, 0.32))
-	_add_gap_box("GapDeliveryCrate", Vector3(24.0, 0.28, -13.35), Vector3(0.62, 0.56, 0.58), bin_material, -3.0)
+	var paving := StandardMaterial3D.new()
+	paving.albedo_color = Color(0.105, 0.115, 0.13)
+	paving.roughness = 0.96
+	var concrete := StandardMaterial3D.new()
+	concrete.albedo_color = Color(0.19, 0.19, 0.20)
+	concrete.roughness = 0.94
+	var dark_metal := StandardMaterial3D.new()
+	dark_metal.albedo_color = Color(0.045, 0.055, 0.06)
+	dark_metal.metallic = 0.25
+	dark_metal.roughness = 0.82
+	var bin_green := StandardMaterial3D.new()
+	bin_green.albedo_color = Color(0.055, 0.12, 0.09)
+	bin_green.roughness = 0.9
+	var cardboard := StandardMaterial3D.new()
+	cardboard.albedo_color = Color(0.31, 0.20, 0.12)
+	cardboard.roughness = 1.0
+	var bag_black := StandardMaterial3D.new()
+	bag_black.albedo_color = Color(0.018, 0.022, 0.026)
+	bag_black.roughness = 0.9
+	var warm_light := StandardMaterial3D.new()
+	warm_light.albedo_color = Color(1.0, 0.58, 0.30)
+	warm_light.emission_enabled = true
+	warm_light.emission = Color(1.0, 0.34, 0.12)
+	warm_light.emission_energy_multiplier = 0.65
+
+	# A distinct alley floor, inset from both building walls.
+	var floor := MeshInstance3D.new()
+	floor.name = "AlleyPaving"
+	var floor_mesh := BoxMesh.new()
+	floor_mesh.size = Vector3(3.2, 0.12, 22.0)
+	floor.mesh = floor_mesh
+	floor.material_override = paving
+	floor.position = Vector3(0.0, -0.08, 11.0)
+	alley.add_child(floor)
+
+	var floor_collision := StaticBody3D.new()
+	floor_collision.name = "AlleyFloorCollision"
+	var floor_shape := CollisionShape3D.new()
+	var floor_box := BoxShape3D.new()
+	floor_box.size = Vector3(3.2, 0.18, 22.0)
+	floor_shape.shape = floor_box
+	floor_shape.position = Vector3(0.0, -0.08, 11.0)
+	floor_collision.add_child(floor_shape)
+	alley.add_child(floor_collision)
+
+	# Low service-yard boundary at the rear, with a visible metal gate.
+	_add_alley_box(alley, "RearBoundary", Vector3(0, 1.0, 22.0), Vector3(3.2, 2.0, 0.18), concrete)
+	_add_alley_box(alley, "RearGate", Vector3(0, 1.05, 20.7), Vector3(2.55, 1.9, 0.08), dark_metal)
+	for x in [-1.15, -0.38, 0.38, 1.15]:
+		_add_alley_box(alley, "GateBar_%s" % str(x), Vector3(x, 1.05, 20.62), Vector3(0.045, 1.9, 0.12), concrete)
+
+	# Wall-mounted utility details make the passage read as a real service alley.
+	_add_alley_box(alley, "CafeServiceDoor", Vector3(-1.48, 1.05, 5.0), Vector3(0.10, 2.1, 0.95), dark_metal)
+	_add_alley_box(alley, "ResidenceServiceDoor", Vector3(1.48, 1.05, 13.0), Vector3(0.10, 2.1, 0.95), dark_metal)
+	_add_alley_box(alley, "CafeACUnit", Vector3(-1.35, 2.65, 9.0), Vector3(0.42, 0.72, 1.15), concrete)
+	_add_alley_box(alley, "ResidenceACUnit", Vector3(1.35, 2.55, 16.0), Vector3(0.42, 0.65, 1.05), concrete)
+	_add_alley_box(alley, "DrainChannel", Vector3(0.0, 0.005, 10.5), Vector3(0.10, 0.015, 18.0), dark_metal)
+
+	# Practical clutter is kept against the walls so the central route stays clear.
+	_add_alley_bin(alley, "CafeWasteBin", Vector3(-1.05, 0.0, 2.8), bin_green)
+	_add_alley_bin(alley, "ResidenceWasteBin", Vector3(1.02, 0.0, 17.2), dark_metal)
+	_add_alley_box(alley, "CardboardStack_Large", Vector3(-1.05, 0.32, 7.0), Vector3(0.72, 0.64, 0.66), cardboard)
+	_add_alley_box(alley, "CardboardStack_Small", Vector3(-0.92, 0.20, 7.72), Vector3(0.48, 0.40, 0.48), cardboard)
+	_add_alley_bag(alley, "TrashBag_01", Vector3(1.03, 0.30, 4.1), bag_black, Vector3(0.42, 0.36, 0.40))
+	_add_alley_bag(alley, "TrashBag_02", Vector3(1.05, 0.27, 4.85), bag_black, Vector3(0.34, 0.30, 0.33))
+	_add_alley_box(alley, "PlasticDeliveryCrate", Vector3(1.05, 0.24, 11.0), Vector3(0.58, 0.48, 0.54), bin_green)
+	_add_alley_box(alley, "WoodenPallet", Vector3(-0.92, 0.09, 15.0), Vector3(0.78, 0.18, 1.05), cardboard)
+
+	# A warm wall sconce and a small overhead utility lamp illuminate the alley.
+	var sconce := MeshInstance3D.new()
+	sconce.name = "AlleyWallSconce"
+	var sconce_mesh := BoxMesh.new()
+	sconce_mesh.size = Vector3(0.12, 0.24, 0.32)
+	sconce.mesh = sconce_mesh
+	sconce.material_override = warm_light
+	sconce.position = Vector3(-1.43, 2.7, 1.2)
+	alley.add_child(sconce)
+	var sconce_light := OmniLight3D.new()
+	sconce_light.position = Vector3(-1.1, 2.55, 1.2)
+	sconce_light.light_color = Color(1.0, 0.56, 0.32)
+	sconce_light.light_energy = 0.85
+	sconce_light.omni_range = 5.5
+	alley.add_child(sconce_light)
+
+	# Additional shallow side passages between the repeated residential blocks
+	# are marked with service doors, bins and wall fixtures, not blocked off.
+	_add_secondary_service_gap("ServiceGap_West_North", Vector3(-13.0, 0.0, 53.0), 7.0)
+	_add_secondary_service_gap("ServiceGap_East_North", Vector3(13.0, 0.0, 53.0), 7.0)
+	_add_secondary_service_gap("ServiceGap_West_South", Vector3(-13.0, 0.0, 35.0), 7.0)
+	_add_secondary_service_gap("ServiceGap_East_South", Vector3(13.0, 0.0, 35.0), 7.0)
+
+
+func _add_alley_box(parent: Node3D, node_name: String, at: Vector3, dimensions: Vector3, material: Material) -> void:
+	var prop := MeshInstance3D.new()
+	prop.name = node_name
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	prop.mesh = mesh
+	prop.material_override = material
+	prop.position = at
+	parent.add_child(prop)
+
+
+func _add_alley_bin(parent: Node3D, node_name: String, at: Vector3, material: Material) -> void:
+	var bin := Node3D.new()
+	bin.name = node_name
+	bin.position = at
+	parent.add_child(bin)
+	_add_alley_box(bin, "Body", Vector3(0, 0.52, 0), Vector3(0.68, 1.04, 0.68), material)
+	_add_alley_box(bin, "Lid", Vector3(0, 1.08, 0), Vector3(0.76, 0.10, 0.76), material)
+	_add_alley_box(bin, "Handle", Vector3(0, 1.14, -0.34), Vector3(0.24, 0.045, 0.045), material)
+
+
+func _add_alley_bag(parent: Node3D, node_name: String, at: Vector3, material: Material, dimensions: Vector3) -> void:
+	var bag := MeshInstance3D.new()
+	bag.name = node_name
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	mesh.radial_segments = 14
+	mesh.rings = 9
+	bag.mesh = mesh
+	bag.material_override = material
+	bag.position = at
+	bag.scale = dimensions * 2.0
+	parent.add_child(bag)
+
+
+func _add_secondary_service_gap(gap_name: String, at: Vector3, gap_length: float) -> void:
+	var gap := Node3D.new()
+	gap.name = gap_name
+	gap.position = at
+	add_child(gap)
+	var ground_mat := StandardMaterial3D.new()
+	ground_mat.albedo_color = Color(0.12, 0.13, 0.14)
+	ground_mat.roughness = 0.98
+	var ground := MeshInstance3D.new()
+	ground.name = "ServicePassagePaving"
+	var ground_mesh := BoxMesh.new()
+	ground_mesh.size = Vector3(2.2, 0.08, gap_length)
+	ground.mesh = ground_mesh
+	ground.material_override = ground_mat
+	ground.position.y = -0.08
+	gap.add_child(ground)
+	var prop_mat := StandardMaterial3D.new()
+	prop_mat.albedo_color = Color(0.055, 0.085, 0.075)
+	prop_mat.roughness = 0.9
+	var cardboard_mat := StandardMaterial3D.new()
+	cardboard_mat.albedo_color = Color(0.29, 0.19, 0.12)
+	_add_alley_bin(gap, "ServiceBin", Vector3(-0.72, 0.0, -gap_length * 0.24), prop_mat)
+	_add_alley_box(gap, "DeliveryCrate", Vector3(0.72, 0.24, gap_length * 0.18), Vector3(0.52, 0.48, 0.52), cardboard_mat)
+	_add_alley_box(gap, "UtilityCabinet", Vector3(-0.72, 0.75, gap_length * 0.34), Vector3(0.48, 1.5, 0.32), prop_mat)
 
 
 func _add_gap_bin(bin_name: String, at: Vector3, body_material: Material, lid_material: Material) -> void:
