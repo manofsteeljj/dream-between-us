@@ -142,12 +142,15 @@ func _build_opening_phone() -> void:
 
 	# After the phone moment, Justin continues home automatically. The route
 	# follows the long sidewalk first, then turns across the marked junction.
-	var walking_character := get_node_or_null("Justin")
+	var walking_character := get_node_or_null("Justin") as CharacterBody3D
 	if walking_character and walking_character.has_method("begin_cinematic_walk"):
-		walking_character.begin_cinematic_walk([
+		# Explicitly type this path: begin_cinematic_walk expects Array[Vector3],
+		# while an inline array literal is inferred as an untyped Array here.
+		var cinematic_path: Array[Vector3] = [
 			Vector3(-7.7, 0.05, -33.0),
 			Vector3(28.0, 0.05, -34.5)
-		], 1.55)
+		]
+		walking_character.begin_cinematic_walk(cinematic_path, 1.55)
 
 
 # Keep the playable area focused on the walk home while leaving the larger
