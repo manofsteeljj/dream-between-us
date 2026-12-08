@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dge7510k6wljc" path="res://chapters/walk_home.gd" id="1"]
 [ext_resource type="Script" uid="uid://buyvvyukxhsu8" path="res://apartment/code/justin.gd" id="2"]
+[ext_resource type="StandardMaterial3D" path="res://materials/road_material.tres" id="3"]
 
 [sub_resource type="Environment" id="StreetEnvironment"]
 background_mode = 1
@@ -44,11 +45,6 @@ size = Vector3(140, 0.25, 220)
 
 [sub_resource type="BoxShape3D" id="StreetGroundShape"]
 size = Vector3(140, 0.3, 220)
-
-[sub_resource type="StandardMaterial3D" id="RoadWetMat"]
-albedo_color = Color(0.025, 0.045, 0.075, 1)
-metallic = 0.22
-roughness = 0.24
 
 [sub_resource type="BoxMesh" id="RoadMesh"]
 size = Vector3(12, 0.3, 180)
@@ -423,7 +419,7 @@ shape = SubResource("StreetGroundShape")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
 
 [node name="Visual" type="MeshInstance3D" parent="Road" unique_id=539779103]
-material_override = SubResource("RoadWetMat")
+material_override = ExtResource("3")
 mesh = SubResource("RoadMesh")
 
 [node name="LeftSidewalk" type="StaticBody3D" parent="." unique_id=260723807]
