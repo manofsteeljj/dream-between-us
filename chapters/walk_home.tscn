@@ -563,7 +563,7 @@ material_override = SubResource("ApartmentFaceMat")
 mesh = SubResource("ApartmentFaceMesh")
 
 [node name="EntranceDoor" type="MeshInstance3D" parent="." unique_id=1786120700]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.2, -36.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.2, -37.68)
 material_override = SubResource("EntranceMat")
 mesh = SubResource("EntranceMesh")
 
