@@ -461,7 +461,7 @@ shape = SubResource("ApartmentWalkShape")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, -0.15, -30)
 
 [node name="Visual" type="MeshInstance3D" parent="RightTurnStreet" unique_id=1651687258]
-material_override = SubResource("RoadWetMat")
+material_override = ExtResource("3")
 mesh = SubResource("RightTurnRoadMesh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RightTurnStreet" unique_id=810680193]
