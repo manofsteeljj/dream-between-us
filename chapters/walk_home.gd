@@ -98,7 +98,7 @@ func _build_hud() -> void:
 	var toast_fade := create_tween()
 	toast.modulate.a = 0.0
 	toast_fade.tween_property(toast, "modulate:a", 1.0, 0.55)
-	toast_fade.tween_interval(7.0)
+	toast_fade.tween_interval(17.0)
 	toast_fade.tween_property(toast, "modulate:a", 0.0, 1.0)
 
 func _build_opening_phone() -> void:
@@ -139,6 +139,15 @@ func _build_opening_phone() -> void:
 	lower_phone.tween_property(rig, "rotation", Vector3(deg_to_rad(18.0), 0.0, deg_to_rad(12.0)), 2.4)
 	await lower_phone.finished
 	rig.visible = false
+
+	# After the phone moment, Justin continues home automatically. The route
+	# follows the long sidewalk first, then turns across the marked junction.
+	var player := get_node_or_null("Justin")
+	if player and player.has_method("begin_cinematic_walk"):
+		player.begin_cinematic_walk([
+			Vector3(-7.7, 0.05, -33.0),
+			Vector3(28.0, 0.05, -34.5)
+		], 1.55)
 
 
 # Keep the playable area focused on the walk home while leaving the larger
