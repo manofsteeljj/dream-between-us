@@ -11,6 +11,7 @@ func _ready() -> void:
 	_build_opening_phone()
 	_build_playable_block_limits()
 	_add_city_block_variation()
+	_populate_building_gaps()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_enter(body: Node3D) -> void:
@@ -299,3 +300,75 @@ func _add_parked_car(car_name: String, at: Vector3, paint_color: Color) -> void:
 	collision.shape = collision_box
 	collision.position.y = 0.82
 	car.add_child(collision)
+
+
+# Small lived-in details placed in the setback between the branch buildings.
+# They stay close to the walls so the walking route remains clear.
+func _populate_building_gaps() -> void:
+	var bin_material := StandardMaterial3D.new()
+	bin_material.albedo_color = Color(0.075, 0.105, 0.095)
+	bin_material.roughness = 0.92
+	var lid_material := StandardMaterial3D.new()
+	lid_material.albedo_color = Color(0.12, 0.15, 0.13)
+	lid_material.roughness = 0.86
+	var cardboard_material := StandardMaterial3D.new()
+	cardboard_material.albedo_color = Color(0.30, 0.19, 0.11)
+	cardboard_material.roughness = 1.0
+	var bag_material := StandardMaterial3D.new()
+	bag_material.albedo_color = Color(0.025, 0.03, 0.035)
+	bag_material.roughness = 0.82
+
+	_add_gap_bin("GapWasteBin_CafeResidence", Vector3(20.7, 0.0, -12.6), bin_material, lid_material)
+	_add_gap_box("GapCardboardBox_Large", Vector3(18.7, 0.32, -13.5), Vector3(0.72, 0.64, 0.62), cardboard_material, -8.0)
+	_add_gap_box("GapCardboardBox_Small", Vector3(19.25, 0.22, -13.25), Vector3(0.48, 0.44, 0.46), cardboard_material, 11.0)
+	_add_gap_trash_bag("GapTrashBag_01", Vector3(21.7, 0.28, -13.15), bag_material, Vector3(0.42, 0.34, 0.38))
+	_add_gap_trash_bag("GapTrashBag_02", Vector3(22.25, 0.25, -12.95), bag_material, Vector3(0.34, 0.29, 0.32))
+	_add_gap_box("GapDeliveryCrate", Vector3(24.0, 0.28, -13.35), Vector3(0.62, 0.56, 0.58), bin_material, -3.0)
+
+
+func _add_gap_bin(bin_name: String, at: Vector3, body_material: Material, lid_material: Material) -> void:
+	var bin := Node3D.new()
+	bin.name = bin_name
+	bin.position = at
+	add_child(bin)
+	var body := MeshInstance3D.new()
+	var body_mesh := BoxMesh.new()
+	body_mesh.size = Vector3(0.72, 0.95, 0.72)
+	body.mesh = body_mesh
+	body.material_override = body_material
+	body.position.y = 0.48
+	bin.add_child(body)
+	var lid := MeshInstance3D.new()
+	var lid_mesh := BoxMesh.new()
+	lid_mesh.size = Vector3(0.78, 0.10, 0.78)
+	lid.mesh = lid_mesh
+	lid.material_override = lid_material
+	lid.position.y = 1.0
+	bin.add_child(lid)
+
+
+func _add_gap_box(box_name: String, at: Vector3, dimensions: Vector3, material: Material, yaw_degrees: float) -> void:
+	var box := MeshInstance3D.new()
+	box.name = box_name
+	var mesh := BoxMesh.new()
+	mesh.size = dimensions
+	box.mesh = mesh
+	box.material_override = material
+	box.position = at
+	box.rotation.y = deg_to_rad(yaw_degrees)
+	add_child(box)
+
+
+func _add_gap_trash_bag(bag_name: String, at: Vector3, material: Material, dimensions: Vector3) -> void:
+	var bag := MeshInstance3D.new()
+	bag.name = bag_name
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.5
+	mesh.height = 1.0
+	mesh.radial_segments = 12
+	mesh.rings = 8
+	bag.mesh = mesh
+	bag.material_override = material
+	bag.position = at
+	bag.scale = dimensions * 2.0
+	add_child(bag)
